@@ -49,6 +49,13 @@ export const categoryQuestions: Record<string, CategoryQuestion[]> = {
       },
     },
   ],
+  // Owner request 2026-12-05: few, tap-to-answer questions; photos plus size let pros price accurately.
+  "turf-installation": [
+    { key: "area", label: "About how big is the area?", short: "Area", options: ["Under 300 sq ft", "300–800 sq ft", "800–1,500 sq ft", "Over 1,500 sq ft"] },
+    { key: "dimensions", label: "Measurements in feet, if you know them", short: "Dimensions", options: [], text: { placeholder: "e.g. 20 x 30", maxLength: 60 } },
+    { key: "surface", label: "What's there now?", short: "Now", options: ["Grass", "Dirt or rock", "Old turf to remove"] },
+    { key: "use", label: "What's it for? (pick all that apply)", short: "For", options: ["Yard", "Pets", "Putting green", "Play area"], multiple: true },
+  ],
   moving: [
     { key: "items", label: "About how many items?", short: "Items", options: ["1–5 items", "6–15 items", "16–30 items", "Whole home (30+ items)"] },
     { key: "pickup_stairs", label: "Stairs at pickup", short: "Pickup stairs", options: ["Ground floor or elevator", "1 flight", "2 flights", "3+ flights"] },
@@ -68,6 +75,7 @@ export const categoryQuestions: Record<string, CategoryQuestion[]> = {
 /** "Bathrooms: 2" style labels for a job's answers (older jobs may use keys no longer asked; those show the answer alone). */
 /** Small grey example text shown under a service tile (owner request: show what "Misc / other" covers). */
 export const categoryExamples: Record<string, string> = {
+  "turf-installation": "Backyards, pet areas, putting greens and replacing old grass",
   misc: "Snow removal, window cleaning, gutter cleaning, furniture assembly, TV mounting, holiday lights and more",
 };
 
