@@ -1022,3 +1022,20 @@ describe("provider website link (owner request 2026-11-28)", () => {
     expect((data as { website: string }).website).toBe("https://example-lawn.com");
   });
 });
+
+describe("bid Quick look (owner request 2026-12-05)", () => {
+  it("shows the homeowner the pro's about, website and latest reviews on each bid", async () => {
+    const pro = await provider();
+    await pro.client.from("businesses").update({ description: "Family lawn crew since 2015.", website: "https://quicklook-lawn.example" }).eq("id", pro.businessId);
+    const c = await customer();
+    const job = (await c.client.from("service_requests").insert({ category_id: await categoryId("lawn-mowing"), description: "Quick look", timing: "this_week", zip: "78745" }).select().single()).data!;
+    await bid(pro, job.id);
+    const { data } = await c.client.rpc("request_bids", { p_request_id: job.id });
+    const biz = (data as { business: { description: string; website: string; recent_reviews: unknown[] } }[])[0].business;
+    expect(biz).toMatchObject({ description: "Family lawn crew since 2015.", website: "https://quicklook-lawn.example" });
+    expect(Array.isArray(biz.recent_reviews)).toBe(true);
+    // Someone else's job: no bids visible.
+    const other = await customer();
+    expect(((await other.client.rpc("request_bids", { p_request_id: job.id })).data as unknown[]) ?? []).toEqual([]);
+  });
+});

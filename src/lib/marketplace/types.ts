@@ -20,6 +20,10 @@ export type BidCardData = {
     accepted_payment_methods: string[];
     portfolio: string[];
     stats: Stats;
+    // Quick look (owner request 2026-12-05)
+    description?: string | null;
+    website?: string | null;
+    recent_reviews?: { rating: number; comment: string | null; photos: string[] | null; created_at: string; author: string }[];
   };
 };
 
