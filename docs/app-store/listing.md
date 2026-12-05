@@ -27,7 +27,7 @@ FOR SERVICE PROS
 • Sealed bids: other pros never see your price.
 • HomeHire Pro adds business tools: customers, calendar, recurring visits, invoices, card payments, reports and your team.
 
-Services include lawn mowing, house cleaning, junk removal, pressure washing, pet waste pickup, car detailing, movers and more.
+Services include lawn mowing, house cleaning, junk removal, pressure washing, pet waste pickup, car detailing, artificial turf, movers and more.
 
 ## Keywords (100 characters max)
 home services,handyman,lawn,cleaning,movers,quotes,bids,local pros,contractor,junk removal,detailing

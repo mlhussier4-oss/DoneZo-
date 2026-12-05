@@ -196,14 +196,13 @@ describe("customers cannot see provider data", () => {
 });
 
 describe("the public (not logged in)", () => {
-  it("can read active service categories, including the launch categories and car detailing", async () => {
+  it("can read active service categories, including the launch categories, car detailing and artificial turf", async () => {
     const { data, error } = await anonClient().from("service_categories").select("slug").order("sort_order");
     expect(error).toBeNull();
     const slugs = data!.map((c) => c.slug);
-    for (const slug of ["junk-removal", "lawn-mowing", "pet-waste-pickup", "pressure-washing", "house-cleaning", "car-detailing", "moving", "misc"]) {
+    for (const slug of ["junk-removal", "lawn-mowing", "pet-waste-pickup", "pressure-washing", "house-cleaning", "car-detailing", "turf-installation", "moving", "misc"]) {
       expect(slugs).toContain(slug);
     }
-    expect(slugs).not.toContain("turf-installation"); // removed as a service (owner request 2026-11-12)
   });
 
   it("cannot read profiles, businesses or the audit log", async () => {
