@@ -28,6 +28,8 @@
   .price small { font-size: 12px; font-weight: 500; color: var(--muted); }
   .plans .plan b { font-size: 13px; }
   table.wide { font-size: 10.6px; } table.wide td, table.wide th { padding: 4px 7px; }
+  table.wide tbody th { width: 14%; } table.wide td.hh { width: 25%; }
+  .plans.pro4 { grid-template-columns: repeat(4, 1fr); gap: 8px; } .plans.pro4 p { font-size: 11px; }
   .plan p { margin: 3px 0 0; color: var(--muted); font-size: 11.6px; }
   table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 10.6px; }
   th, td { padding: 4px 7px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
@@ -58,22 +60,31 @@
 <div class="page">
   <header>
     <div class="brand"><span class="mark" aria-hidden="true">⌂</span> HomeHire for pros</div>
-    <h1>HomeHire vs Angi, Thumbtack and TaskRabbit. <em>Keep more of what you earn.</em></h1>
-    <p class="lede">One flat monthly price. No paying for leads, no racing to call first, and a full business app with Pro.</p>
+    <h1>Built for real businesses. <em>Brand-new to established.</em></h1>
+    <p class="lede">HomeHire vs Angi, Thumbtack and TaskRabbit: a professional marketplace for home-service businesses, at one flat monthly price, with no paying for leads.</p>
   </header>
   <main>
     <section>
+      <h2>Show up like the business you are</h2>
+      <div class="plans pro4">
+        <div class="plan hl"><b>Your business, up front</b><p>Your business name and logo, years in business and service area on every bid.</p></div>
+        <div class="plan hl"><b>Trust badges</b><p>Insured and HomeHire Verified badges, real reviews with photos, and Bronze to Emerald ranks.</p></div>
+        <div class="plan hl"><b>Pro paperwork</b><p>With Pro: estimates and invoices in your business's name; card money to your bank.</p></div>
+        <div class="plan hl"><b>Room to grow</b><p>With Pro: add your team, assign jobs, plan routes and see reports as you grow.</p></div>
+      </div>
+    </section>
+    <section>
       <h2>Side by side, for pros</h2>
       <table class="wide">
-        <thead><tr><th></th><th class="hh">HomeHire</th><th>Angi (formerly Angie's List)</th><th>Thumbtack</th><th>TaskRabbit</th></tr></thead>
+        <thead><tr><th></th><th class="hh">HomeHire</th><th>Angi <small>(was Angie's List)</small></th><th>Thumbtack</th><th>TaskRabbit</th></tr></thead>
         <tbody>
-          <tr><th>What it costs you</th><td class="hh">Flat $9.99, $19.99 or $39.99 a month. Basic's first month is free</td><td>Pay per lead, often about $15–$85+ each, plus a membership often around $300 a year</td><td>Pay per lead, often about $10–$100+ each</td><td>$25 one-time sign-up fee in many cities</td></tr>
+          <tr><th>Built for</th><td class="hh">Home-service businesses, from a just-opened LLC to an established crew</td><td>Contractors and home-service pros</td><td>Local pros and small businesses</td><td>Individual "Taskers" booked by the hour for everyday tasks like furniture assembly and mounting</td></tr>
+          <tr><th>What it costs you</th><td class="hh">Flat $9.99, $19.99 or $39.99 a month</td><td>Per lead, often $15–$85+ each, plus a membership often about $300/year</td><td>Per lead, often $10–$100+ each</td><td>$25 one-time sign-up fee in many cities</td></tr>
           <tr><th>Pay for jobs you don't win?</th><td class="hh">Never. Bid on as many jobs as you want</td><td>Yes: the lead fee is charged when you get the lead</td><td>Yes, for most leads</td><td>No</td></tr>
-          <tr><th>How you price</th><td class="hh">One price for the whole job, set after you see photos and details</td><td>Call the homeowner after paying for the lead</td><td>Send a quote after paying for the lead</td><td>An hourly rate, shown up front</td></tr>
-          <tr><th>Competition</th><td class="hh">Sealed bids: nobody sees your price. The homeowner compares and picks</td><td>One request can go to up to 5 pros</td><td>Several pros may get the same request</td><td>Clients browse a list of Taskers by rate and reviews</td></tr>
+          <tr><th>Competition</th><td class="hh">Sealed bids: nobody sees your price</td><td>One request can go to up to 5 pros</td><td>Several pros may get the same request</td><td>Clients browse a list of Taskers by rate and reviews</td></tr>
           <tr><th>What the homeowner pays</th><td class="hh">Your price. HomeHire adds nothing on top</td><td>Your price</td><td>Your price</td><td>Your rate plus TaskRabbit's service fee</td></tr>
-          <tr><th>Fee on job payments</th><td class="hh">3% only on card payments through HomeHire. $0 on cash, Venmo, Cash App and check</td><td colspan="2">No cut of the job, but you've already paid for the lead</td><td>None taken from your rate</td></tr>
-          <tr><th>Business app</th><td class="hh">Included with Pro: customers, scheduling, estimates, invoices, card payments, team, reports</td><td colspan="3">Not included. Pros usually pay for separate software</td></tr>
+          <tr><th>Fee on job payments</th><td class="hh">3% only on cards through HomeHire. $0 on cash, Venmo, Cash App, check</td><td colspan="2">No cut of the job, but you've already paid for the lead</td><td>None taken from your rate</td></tr>
+          <tr><th>Business app</th><td class="hh">Included with Pro: scheduling, estimates, invoices, team, reports</td><td colspan="3">Not included. Pros usually pay for separate software</td></tr>
         </tbody>
       </table>
     </section>
@@ -81,39 +92,28 @@
       <div>
         <h2>One month, side by side</h2>
         <div class="compare">
-          <div class="box"><div class="big">$600+</div><p>Pay-per-lead example: 20 leads at about $30 each, and you win only some of them.</p></div>
-          <div class="box hl"><div class="big">$19.99</div><p>HomeHire Pro: bid on every job that fits, plus the full business app.</p></div>
+          <div class="box"><div class="big">$600+</div><p>Pay-per-lead example: 20 leads at about $30, and you win only some.</p></div>
+          <div class="box hl"><div class="big">$19.99</div><p>HomeHire Pro: bid on every job, plus the business app.</p></div>
         </div>
       </div>
       <div>
         <h2>Why it's better for your business</h2>
         <ul class="why">
           <li><b>Predictable cost.</b> No surprise lead bills.</li>
-          <li><b>Price the job, not the hour.</b> You set the full price.</li>
-          <li><b>See it before you bid.</b> Photos and details come with every job.</li>
-          <li><b>No phone race.</b> Win on price and reviews, not speed-dialing.</li>
-          <li><b>Paid to your own bank.</b> Card money goes to your Stripe account.</li>
+          <li><b>Price the job, not the hour.</b> One full price, after seeing photos.</li>
+                    <li><b>No phone race.</b> Win on price and reviews, not speed-dialing.</li>
           <li><b>Keep your customers.</b> They land in your CRM and can book you again.</li>
-          <li><b>Grow your rank.</b> Bronze, Silver, Gold and Emerald badges.</li>
-          <li><b>Refer and earn.</b> Every 2 paying referrals = 1 free month.</li>
+          <li><b>Refer and earn.</b> 2 paying referrals = 1 free month.</li>
         </ul>
-      </div>
-    </section>
-    <section>
-      <h2>Plans</h2>
-      <div class="plans">
-        <div class="plan"><b>Basic · $9.99/mo</b><p><b>First month free.</b> Unlimited bids, bookings, chat and reviews.</p></div>
-        <div class="plan hl"><b>Pro · $19.99/mo</b><p>Basic plus the full business app. Use it with or without the marketplace.</p></div>
-        <div class="plan"><b>Priority · $39.99/mo</b><p>Pro plus a 5-minute head start on every new job near you.</p></div>
       </div>
     </section>
   </main>
   <footer>
     <div class="cta">
-      <div><h2>Try Basic free for a month</h2><p>Then $9.99/month. Card required, cancel any time.</p></div>
+      <div><h2>Try Basic free for a month</h2><p>Then $9.99/month. Pro $19.99 · Priority $39.99. Cancel any time.</p></div>
       <div class="url">homehire.us/for-providers</div>
     </div>
-    <p class="fine">Competitor details from public sources as of December 2026; prices vary by market and job type and can change, and none of these companies publish fixed lead prices. Angi lead costs and membership: Housecall Pro and Jobber guides; lead fee timing: Angi billing FAQ; up to 5 pros: Angi Leads FAQ. Thumbtack lead costs and charging: Housecall Pro guide and Thumbtack pro community. TaskRabbit: "What's the Registration Fee?" and "What's the Taskrabbit Service Fee?" (TaskRabbit support). The pay-per-lead month is an illustration, not a quote. Angi, Thumbtack and TaskRabbit are trademarks of their owners; HomeHire is not affiliated with them. HomeHire keeps 3% of card payments made through HomeHire; Stripe's processing fee is paid by the pro. HomeHire LLC · support@homehire.us</p>
+    <p class="fine">Competitor details from public sources as of December 2026; prices vary by market and job type and can change, and none of these companies publish fixed lead prices. Angi lead costs and membership: Housecall Pro and Jobber guides; lead fee timing: Angi billing FAQ; up to 5 pros: Angi Leads FAQ. Thumbtack lead costs and charging: Housecall Pro guide and Thumbtack pro community. TaskRabbit: task categories from taskrabbit.com, "What's the Registration Fee?" and "What's the Taskrabbit Service Fee?" (TaskRabbit support). The pay-per-lead month is an illustration, not a quote. Angi, Thumbtack and TaskRabbit are trademarks of their owners; HomeHire is not affiliated with them. HomeHire keeps 3% of card payments made through HomeHire; Stripe's processing fee is paid by the pro. Insured badges are shown when the pro says they carry liability insurance; Verified badges are given by HomeHire. HomeHire LLC · support@homehire.us</p>
   </footer>
 </div>
 </body>
