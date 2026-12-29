@@ -40,7 +40,7 @@ export default async function ProviderRequestPage({ params }: PageProps<"/provid
   const r = data as unknown as Detail;
   const [photos, { data: bid }, { data: booking }] = await Promise.all([
     signedRequestPhotos(r.photos),
-    supabase.from("bids").select("id, status, price_cents, included, availability, exclusions, additional_charges, message").eq("request_id", id).eq("business_id", business.id).maybeSingle(),
+    supabase.from("bids").select("id, status, price_cents, included, availability, available_on, available_window, exclusions, additional_charges, message").eq("request_id", id).eq("business_id", business.id).maybeSingle(),
     supabase.from("bookings").select("id").eq("request_id", id).eq("business_id", business.id).maybeSingle(),
   ]);
   if (booking) redirect(`/provider/marketplace/bookings/${booking.id}`);
@@ -95,7 +95,7 @@ export default async function ProviderRequestPage({ params }: PageProps<"/provid
               {open ? (
                 <StepHint>{liveVisit
                   ? "Your offer is in. If the homeowner invites you out, you'll get an alert and a chat opens here to set a time."
-                  : "This homeowner wants an in-person quote, so you can't send a price yet. Say when you can come look, then tap Offer a quote visit."}</StepHint>
+                  : "This homeowner wants an in-person quote, so you can't send a price yet. Pick when you can come look, then tap Offer a quote visit."}</StepHint>
               ) : null}
             </CardHeader>
             <CardContent className="space-y-3">
@@ -130,8 +130,8 @@ export default async function ProviderRequestPage({ params }: PageProps<"/provid
                   <StepHint>{bid
                     ? "Your bid is in. If the customer picks you, you'll get an alert and have 5 minutes to confirm with an arrival time."
                     : r.in_person_quote
-                    ? "After you've seen the job, enter your full price, what's included and when you can do it, then tap Send bid."
-                    : "Enter your full price for the job as described, what's included and when you can come, then tap Send bid. Bids are final."}</StepHint>
+                    ? "After you've seen the job, enter your full price and pick when you can do it, then tap Send bid."
+                    : "Enter your full price for the job as described and pick the day and time you can come, then tap Send bid."}</StepHint>
                 ) : null}
               </CardHeader>
               <CardContent className="space-y-3">

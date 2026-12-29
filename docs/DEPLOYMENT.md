@@ -2,7 +2,7 @@
 
 **Domain: homehire.us** (bought by the owner on Cloudflare, 2026-11-11).
 
-## Status (early access: Stripe LIVE since 2026-12-29; banner + no search indexing still on)
+## Status (PUBLIC since 2026-12-29: Stripe live, no banner, search indexing allowed)
 | Step | State |
 |---|---|
 | Supabase project `DoneZo1` (US East) | ✅ all migrations applied (through `20261119000100`); permissions identical to the tested setup; guest sign-in on (30/hour per IP) |

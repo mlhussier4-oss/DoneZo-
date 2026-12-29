@@ -48,7 +48,7 @@ async function postJob(customer: TestUser, opts: { zip?: string; category?: stri
 async function bid(p: Provider, requestId: string, priceCents = 6000) {
   const { data, error } = await p.client
     .from("bids")
-    .insert({ request_id: requestId, business_id: p.businessId, price_cents: priceCents, included: "Mow, edge, blow clippings", availability: "Thursday morning" })
+    .insert({ request_id: requestId, business_id: p.businessId, price_cents: priceCents, available_on: new Date(Date.now() + 86400000).toISOString().slice(0, 10), available_window: "morning" })
     .select()
     .single();
   if (error) throw error;
@@ -218,7 +218,7 @@ describe("accepting a bid", () => {
     expect(error).toBeNull();
     expect(pending.status).toBe("pending");
     expect(pending.agreed_price_cents).toBe(6500);
-    expect(pending.scope).toContain("Mow, edge, blow clippings");
+    expect(pending.scope).toMatch(/^Availability: .* · Morning \(8am–12pm\)$/);
     const secondsLeft = (Date.parse(pending.confirm_by) - Date.now()) / 1000;
     expect(secondsLeft).toBeGreaterThan(280);
     expect(secondsLeft).toBeLessThanOrEqual(301);
@@ -642,7 +642,7 @@ describe("removing a provider from the marketplace (fake bids)", () => {
     expect(after!.status).toBe("withdrawn");
 
     const req2 = await postJob(cust);
-    const blocked = await pro.client.from("bids").insert({ request_id: req2.id, business_id: pro.businessId, price_cents: 6000, included: "Mow", availability: "Friday" });
+    const blocked = await pro.client.from("bids").insert({ request_id: req2.id, business_id: pro.businessId, price_cents: 6000, available_on: new Date(Date.now() + 86400000).toISOString().slice(0, 10), available_window: "morning" });
     expect(blocked.error).not.toBeNull();
     const { data: feed } = await pro.client.rpc("marketplace_feed");
     expect(feed ?? []).toHaveLength(0);
@@ -983,8 +983,8 @@ describe("HomeHire Priority: 5-minute head start (owner decision 2026-11-21)", (
 
     expect(await feedIds(fast)).toContain(job.id);
     expect(await feedIds(regular)).not.toContain(job.id);
-    expect((await regular.client.from("bids").insert({ request_id: job.id, business_id: regular.businessId, price_cents: 9000, included: "Full detail", availability: "Tomorrow" })).error).not.toBeNull();
-    expect((await fast.client.from("bids").insert({ request_id: job.id, business_id: fast.businessId, price_cents: 9500, included: "Interior and exterior", availability: "Tomorrow" })).error).toBeNull();
+    expect((await regular.client.from("bids").insert({ request_id: job.id, business_id: regular.businessId, price_cents: 9000, available_on: new Date(Date.now() + 86400000).toISOString().slice(0, 10), available_window: "morning" })).error).not.toBeNull();
+    expect((await fast.client.from("bids").insert({ request_id: job.id, business_id: fast.businessId, price_cents: 9500, available_on: new Date(Date.now() + 86400000).toISOString().slice(0, 10), available_window: "morning" })).error).toBeNull();
 
     expect((await alerts(fast, job.id))[0]?.body).toMatch(/5-minute head start/);
     expect(await alerts(regular, job.id)).toHaveLength(0);

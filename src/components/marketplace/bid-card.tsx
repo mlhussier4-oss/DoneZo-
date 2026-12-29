@@ -33,8 +33,8 @@ export function BidCard({ bid: b, children }: { bid: BidCardData; children?: Rea
         <p className="text-2xl font-bold tabular-nums text-primary">{formatMoney(b.price_cents)}</p>
       </div>
       <dl className="grid gap-3 text-sm sm:grid-cols-2">
-        <div><dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Included</dt><dd className="whitespace-pre-wrap">{b.included}</dd></div>
-        <div><dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Availability</dt><dd>{b.availability}</dd></div>
+        {b.included ? <div><dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Included</dt><dd className="whitespace-pre-wrap">{b.included}</dd></div> : null}
+        <div><dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Can do it</dt><dd>{b.availability}</dd></div>
         {b.exclusions ? <div><dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Not included</dt><dd>{b.exclusions}</dd></div> : null}
         {b.additional_charges ? <div><dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Possible extra charges</dt><dd>{b.additional_charges}</dd></div> : null}
       </dl>

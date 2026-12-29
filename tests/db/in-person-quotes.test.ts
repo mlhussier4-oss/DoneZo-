@@ -34,7 +34,7 @@ async function postJob(c: TestUser, opts: { category?: string; inPerson?: boolea
 }
 
 const bidRow = (p: Provider, requestId: string, price = 650000) =>
-  ({ request_id: requestId, business_id: p.businessId, price_cents: price, included: "Grade, base, turf, infill", availability: "Next week" });
+  ({ request_id: requestId, business_id: p.businessId, price_cents: price, available_on: new Date(Date.now() + 86400000).toISOString().slice(0, 10), available_window: "morning" });
 
 async function offer(p: Provider, requestId: string) {
   const { data, error } = await p.client.rpc("offer_quote_visit", { p_request_id: requestId, p_business_id: p.businessId, p_availability: "Weekday evenings", p_note: "Free estimate" });

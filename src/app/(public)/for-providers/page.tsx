@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Check, Wrench } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { PlanCard } from "@/components/plans/plan-card";
@@ -9,12 +10,35 @@ export const metadata: Metadata = { title: "For providers" };
 export default function ForProvidersPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <div className="max-w-2xl space-y-3">
-        <h1 className="text-4xl font-bold tracking-tight">Software that runs your business, and jobs when you want them</h1>
-        <p className="text-lg text-muted-foreground">
-          Use the business tools on their own, or add the marketplace to win new customers. It&apos;s one account either
-          way, and you can switch the marketplace on later without moving any data.
-        </p>
+      <div className="grid items-start gap-8 lg:grid-cols-2">
+        <div className="space-y-3">
+          <h1 className="text-4xl font-bold tracking-tight">Software that runs your business, and jobs when you want them</h1>
+          <p className="text-lg text-muted-foreground">
+            Use the business tools on their own, or add the marketplace to win new customers. It&apos;s one account either
+            way, and you can switch the marketplace on later without moving any data.
+          </p>
+        </div>
+        {/* Moved here from the homepage (owner request 2026-12-29). */}
+        <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+          <div className="flex items-center gap-3">
+            <span className="flex size-11 items-center justify-center rounded-lg bg-primary text-cta"><Wrench className="size-6" aria-hidden /></span>
+            <h2 className="text-xl font-semibold">For service pros</h2>
+          </div>
+          <p className="mt-3 font-medium">Find new customers near you and run your whole business from one place.</p>
+          <ul className="mt-4 space-y-2.5">
+            {[
+              "Local jobs with photos and details, sent to your job board as they're posted",
+              "No paying per lead: bid only on the jobs you want, at your price",
+              "Sealed bids, so you compete on your own terms",
+              "Schedule, invoice and take card payments; cash, Venmo, Cash App and check carry no HomeHire fee",
+            ].map((p) => (
+              <li key={p} className="flex gap-2.5 text-sm">
+                <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Why pros choose HomeHire">
