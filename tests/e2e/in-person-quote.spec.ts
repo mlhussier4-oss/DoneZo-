@@ -76,14 +76,16 @@ test("in-person quote: banner for pros, visit offer, homeowner invite, private c
   await pro.goto((await card.getByRole("link").first().getAttribute("href"))!);
   await expect(pro.getByRole("heading", { name: "Offer a quote visit" })).toBeVisible();
   await expect(pro.getByLabel("Your price ($)")).toHaveCount(0);
-  await pro.getByLabel("When you can come out to look").fill("Weekday evenings after 5");
+  await pro.getByLabel("Weekday evenings").check();
+  await pro.getByLabel("Saturdays").check();
+  await expect(pro.locator("form textarea")).toHaveCount(0);
   await pro.getByRole("button", { name: "Offer a quote visit" }).click();
   await expect(pro.getByText("Offer sent.")).toBeVisible();
 
   // The homeowner sees the offer (with Quick look) and invites the pro out; a private chat opens.
   await home.reload();
   const offer = home.getByTestId("quote-visit-card").filter({ hasText: painter.name });
-  await expect(offer).toContainText("Weekday evenings after 5");
+  await expect(offer).toContainText("Weekday evenings, Saturdays");
   await expect(offer.getByTestId("quick-look")).toBeVisible();
   await offer.getByRole("button", { name: `Invite ${painter.name} out` }).click();
   const homeChat = home.getByTestId("quote-chat");
@@ -101,8 +103,9 @@ test("in-person quote: banner for pros, visit offer, homeowner invite, private c
   await expect(proChat.getByText("Tuesday at 6 works. See you then!")).toBeVisible();
   await expect(pro.getByRole("heading", { name: "Send your price after the visit" })).toBeVisible();
   await pro.getByLabel("Your price ($)").fill("8400");
-  await pro.getByLabel("What's included").fill("Remove grass, base, turf, infill and edging");
-  await pro.getByLabel("When you can do it").fill("Next Monday to Wednesday");
+  const d = new Date(); d.setDate(d.getDate() + 5);
+  await pro.getByLabel("Day you can do it").fill(d.toLocaleDateString("en-CA"));
+  await pro.getByLabel("Morning (8am–12pm)").check();
   await pro.getByRole("button", { name: "Send bid" }).click();
   await expect(pro.getByText(/Bid sent/)).toBeVisible();
 

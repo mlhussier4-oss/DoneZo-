@@ -39,14 +39,14 @@ export type Database = {
                   ]
                 },"bids": {
                   Row: {
-                    "additional_charges": string | null,"availability": string,"business_id": string,"created_at": string,"created_by": string | null,"exclusions": string | null,"id": string,"included": string,"message": string | null,"price_cents": number,"request_id": string,"status": Database["public"]['Enums']["bid_status"],"updated_at": string
+                    "additional_charges": string | null,"availability": string,"available_on": string | null,"available_window": string | null,"business_id": string,"created_at": string,"created_by": string | null,"exclusions": string | null,"id": string,"included": string | null,"message": string | null,"price_cents": number,"request_id": string,"status": Database["public"]['Enums']["bid_status"],"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "additional_charges"?: string | null,"availability": string,"business_id": string,"created_at"?: string,"created_by"?: string | null,"exclusions"?: string | null,"id"?: string,"included": string,"message"?: string | null,"price_cents": number,"request_id": string,"status"?: Database["public"]['Enums']["bid_status"],"updated_at"?: string
+                    "additional_charges"?: string | null,"availability"?: string,"available_on"?: string | null,"available_window"?: string | null,"business_id": string,"created_at"?: string,"created_by"?: string | null,"exclusions"?: string | null,"id"?: string,"included"?: string | null,"message"?: string | null,"price_cents": number,"request_id": string,"status"?: Database["public"]['Enums']["bid_status"],"updated_at"?: string
                   }
                   Update: {
-                    "additional_charges"?: string | null,"availability"?: string,"business_id"?: string,"created_at"?: string,"created_by"?: string | null,"exclusions"?: string | null,"id"?: string,"included"?: string,"message"?: string | null,"price_cents"?: number,"request_id"?: string,"status"?: Database["public"]['Enums']["bid_status"],"updated_at"?: string
+                    "additional_charges"?: string | null,"availability"?: string,"available_on"?: string | null,"available_window"?: string | null,"business_id"?: string,"created_at"?: string,"created_by"?: string | null,"exclusions"?: string | null,"id"?: string,"included"?: string | null,"message"?: string | null,"price_cents"?: number,"request_id"?: string,"status"?: Database["public"]['Enums']["bid_status"],"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -2016,6 +2016,9 @@ isOneToOne: false
                            },
 "request_eligible_businesses":
 { Args: { "p_category": string,"p_review": boolean,"p_zip": string }; Returns: string[]
+                           },
+"request_is_in_person":
+{ Args: { "p_request_id": string }; Returns: boolean
                            },
 "request_quote_visits":
 { Args: { "p_request_id": string }; Returns: Json

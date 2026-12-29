@@ -67,10 +67,10 @@ describe("paid access", () => {
     const ids = async (p: Provider) => ((await p.client.rpc("marketplace_feed")).data ?? []).map((x: { id: string }) => x.id);
     expect(await ids(paid)).toContain(r!.id);
     expect(await ids(unpaid)).not.toContain(r!.id);
-    expect((await unpaid.client.from("bids").insert({ request_id: r!.id, business_id: unpaid.businessId, price_cents: 5000, included: "x", availability: "y" })).error).not.toBeNull();
+    expect((await unpaid.client.from("bids").insert({ request_id: r!.id, business_id: unpaid.businessId, price_cents: 5000, available_on: new Date(Date.now() + 86400000).toISOString().slice(0, 10), available_window: "morning" })).error).not.toBeNull();
 
     // A provider who bid, then let the subscription lapse, can't be hired.
-    const { data: bid } = await paid.client.from("bids").insert({ request_id: r!.id, business_id: paid.businessId, price_cents: 5000, included: "x", availability: "y" }).select().single();
+    const { data: bid } = await paid.client.from("bids").insert({ request_id: r!.id, business_id: paid.businessId, price_cents: 5000, available_on: new Date(Date.now() + 86400000).toISOString().slice(0, 10), available_window: "morning" }).select().single();
     await activateSubscription(paid.businessId, "canceled");
     const { error } = await customer.client.rpc("accept_bid", { p_bid_id: bid!.id });
     expect(error?.message).toMatch(/isn't taking marketplace jobs/);

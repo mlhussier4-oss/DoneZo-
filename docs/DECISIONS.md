@@ -233,3 +233,16 @@ All of these appear in the phone app too, since the app shows the website.
 ## 2026-12-29 — Public launch
 - The owner said "Launch it". Production now has `NEXT_PUBLIC_PRIVATE_TEST=false`: no banner, and search engines may index the public pages (signed-in areas, invoices and the API stay disallowed in robots.txt). Preview builds keep the private-test setting.
 - Test data removed from the live database: the November test review on Loosh Services (an FTC fake-review risk), its test-mode subscription record and the matching $9.99 test payment in the revenue box. Loosh Services keeps its profile and can take the Basic free month for real.
+
+## 2026-12-29 — Bids: price and day/time only
+
+Owner request: "when the providers bid on the job, there are no additional text box or anything else other than the price of bid and when they can do the job", so pros can't type contact details or try to arrange in-person meets.
+
+- A bid is now only the price, a day (today to 60 days out) and a time of day (Morning 8am–12pm, Afternoon 12–5pm, Evening 5–8pm, Any time that day). HomeHire builds the "when" text itself.
+- The "What's included", "Not included" and "Message to the customer" boxes are gone. The database refuses any typed text in a bid, even from a pro who goes around the app (migration 20261230000000). Old bids keep the text they already had.
+- Turf quote-visit offers are now tick boxes only (Weekday mornings, Weekday afternoons, Weekday evenings, Saturdays, Sundays), with no note. The private chat after the homeowner invites a pro out stays as approved.
+- Still open: a pro's public profile (About text, website) can contain contact details. Not changed here.
+
+## 2026-12-29 — Homepage shows the homeowner list only
+
+Owner request: the homepage shows only the "For homeowners" bullet list; the "For service pros" list moved to the For providers page.

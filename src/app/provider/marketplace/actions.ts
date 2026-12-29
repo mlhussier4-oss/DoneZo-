@@ -7,6 +7,7 @@ import { requireManager } from "@/lib/auth";
 import { parseMoneyToCents } from "@/lib/format";
 import { dbErrorMessage, zodErrors, type ActionState } from "@/lib/forms";
 import { createClient } from "@/lib/supabase/server";
+import { BID_WINDOWS, VISIT_TIMES } from "@/lib/marketplace/bid-options";
 
 const uuid = z.string().uuid();
 type Result = { error?: string };
@@ -117,13 +118,11 @@ export async function deletePortfolioPhoto(photoId: string): Promise<void> {
 }
 
 // ---------------------------------------------------------------- bids
+// Owner decision 2026-12-29: a bid is only a price plus a day and time of day (see bid-options).
 const bidSchema = z.object({
   price: z.string(),
-  included: z.string().trim().min(1, "Say what the price includes.").max(2000),
-  availability: z.string().trim().min(1, "Say when you could do it.").max(300),
-  exclusions: z.string().trim().max(1000),
-  // Owner decision 2026-11-12: bids no longer list "possible extra charges".
-  message: z.string().trim().max(1000),
+  available_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick the day you can do it."),
+  available_window: z.enum(BID_WINDOWS, { message: "Pick a time of day." }),
 });
 
 export async function saveBid(requestId: string, bidId: string | null, _prev: ActionState, fd: FormData): Promise<ActionState> {
@@ -133,15 +132,7 @@ export async function saveBid(requestId: string, bidId: string | null, _prev: Ac
   if (!parsed.success) return zodErrors(parsed.error);
   const cents = parseMoneyToCents(parsed.data.price);
   if (!cents || cents < 100) return { status: "error", fieldErrors: { price: "Enter your price, e.g. 85 or 85.50." } };
-  const v = parsed.data;
-  const cols = {
-    price_cents: cents,
-    included: v.included,
-    availability: v.availability,
-    exclusions: v.exclusions || null,
-    additional_charges: null,
-    message: v.message || null,
-  };
+  const cols = { price_cents: cents, available_on: parsed.data.available_on, available_window: parsed.data.available_window };
   const supabase = await createClient();
   const { error } = bidId
     ? await supabase.from("bids").update(cols).eq("id", bidId)
@@ -161,18 +152,18 @@ export async function withdrawBid(bidId: string): Promise<Result> {
 }
 
 // ---------------------------------------------------------------- in-person quotes (owner request 2026-12-29)
-const visitSchema = z.object({
-  availability: z.string().trim().min(1, "Say when you can come out to look.").max(300),
-  note: z.string().trim().max(1000).optional().default(""),
-});
+// Same rule for turf quote visits: tap-to-choose times, no note (owner decision 2026-12-29).
+const visitSchema = z.array(z.enum(VISIT_TIMES)).min(1, "Pick when you can come out.");
 
 export async function offerQuoteVisit(requestId: string, _prev: ActionState, fd: FormData): Promise<ActionState> {
   const { business } = await requireMarketplace();
   if (!uuid.safeParse(requestId).success) return { status: "error", message: "Unknown job." };
-  const parsed = visitSchema.safeParse(Object.fromEntries(fd));
-  if (!parsed.success) return zodErrors(parsed.error);
+  const parsed = visitSchema.safeParse(fd.getAll("times"));
+  if (!parsed.success) return { status: "error", fieldErrors: { times: "Pick when you can come out." } };
+  // Kept in the fixed order of the choices; the database accepts only these values.
+  const times = VISIT_TIMES.filter((t) => parsed.data.includes(t)).join(", ");
   const { error } = await (await createClient()).rpc("offer_quote_visit", {
-    p_request_id: requestId, p_business_id: business.id, p_availability: parsed.data.availability, p_note: parsed.data.note,
+    p_request_id: requestId, p_business_id: business.id, p_availability: times, p_note: "",
   });
   if (error) return { status: "error", message: dbErrorMessage(error, "Could not send your offer.") };
   refresh();

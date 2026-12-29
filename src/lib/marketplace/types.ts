@@ -4,7 +4,7 @@ export type BidCardData = {
   id: string;
   status: "submitted" | "accepted";
   price_cents: number;
-  included: string;
+  included: string | null;
   availability: string;
   exclusions: string | null;
   additional_charges: string | null;

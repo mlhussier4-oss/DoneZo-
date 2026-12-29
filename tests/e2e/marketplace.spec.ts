@@ -60,12 +60,17 @@ async function signedInCustomer(page: Page) {
   await expect(page).toHaveURL(atPath("/customer"));
 }
 
-async function sendBid(pro: Page, description: string, price: string, included: string, when: string) {
+/** A yyyy-mm-dd date N days from today. */
+const inDays = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString("en-CA"); };
+
+// Owner decision 2026-12-29: a bid is only the price, a day and a time of day. No text boxes.
+async function sendBid(pro: Page, description: string, price: string, daysAhead = 1, timeOfDay = "Morning (8am–12pm)") {
   await pro.goto("/provider/marketplace");
   await pro.getByRole("link", { name: new RegExp(description) }).click();
   await pro.getByLabel("Your price ($)").fill(price);
-  await pro.getByLabel("What's included").fill(included);
-  await pro.getByLabel("When you can do it").fill(when);
+  await expect(pro.locator("form textarea")).toHaveCount(0);
+  await pro.getByLabel("Day you can do it").fill(inDays(daysAhead));
+  await pro.getByLabel(timeOfDay).check();
   await pro.getByRole("button", { name: "Send bid" }).click();
   await expect(pro.getByText("Bid sent")).toBeVisible();
 }
@@ -100,8 +105,8 @@ test.describe("marketplace: post → bid → accept → message → change → c
     await expect(alpha.getByTestId("new-jobs-badge")).toHaveCount(0, { timeout: 15_000 });
 
     // 3. Sealed bids.
-    await sendBid(alpha, description, "65", "Mow, edge and blow front and back", "Thursday morning");
-    await sendBid(bravo, description, "70", "Mow and edge", "Friday");
+    await sendBid(alpha, description, "65", 2, "Morning (8am–12pm)");
+    await sendBid(bravo, description, "70", 3, "Afternoon (12–5pm)");
     await bravo.reload();
     await expect(bravo.getByText("$65.00")).toHaveCount(0); // never sees Alpha's price
 
@@ -247,8 +252,8 @@ test.describe("marketplace: post → bid → accept → message → change → c
     const backup = await marketplaceProvider(browser, "Backup Lawn Co");
     const description = `Countdown test yard, ref ${Date.now()}`;
     const requestId = await postJobAsNewCustomer(page, description);
-    await sendBid(slow, description, "60", "Mow", "Today");
-    await sendBid(backup, description, "62", "Mow and edge", "Tomorrow");
+    await sendBid(slow, description, "60", 0, "Any time that day");
+    await sendBid(backup, description, "62", 1, "Evening (5–8pm)");
     await expect(page.getByText("Bids (2)")).toBeVisible({ timeout: 15_000 });
     page.once("dialog", (d) => d.accept());
     await page.getByRole("button", { name: "Choose Slow Mow Co" }).click();
