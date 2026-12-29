@@ -49,7 +49,7 @@ export default async function PaymentsPage({ searchParams }: PageProps<"/provide
   if (acct && status === "active") {
     try { payouts = await recentPayouts(acct.stripe_account_id); } catch (err) { console.error(err); }
   }
-  const fee = formatFeePercent(settings?.card_fee_bps ?? 1000);
+  const fee = formatFeePercent(settings?.card_fee_bps ?? 300);
 
   return (
     <>

@@ -35,7 +35,7 @@ function axisLabel(range: RevenueRange, label: string, i: number, n: number): st
 /**
  * Revenue box (owner request 2026-11-22): subscription income each time a provider pays, refreshed with the
  * dashboard every 15 seconds. Subscriptions are Stripe-confirmed payments net of refunds; card fees (HomeHire's
- * 10%) are shown alongside as a number, not stacked, so the chart stays one clear series.
+ * 3%) are shown alongside as a number, not stacked, so the chart stays one clear series.
  */
 export async function RevenueCard({ range, keep = "" }: { range: RevenueRange; keep?: string }) {
   const { data, error } = await (await createClient()).rpc("admin_revenue", { p_range: range });
@@ -74,7 +74,7 @@ export async function RevenueCard({ range, keep = "" }: { range: RevenueRange; k
             <dd className="text-xs text-muted-foreground">{r.payments} {r.payments === 1 ? "payment" : "payments"}, after refunds</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Your 10% card fees</dt>
+            <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Your 3% card fees</dt>
             <dd className="text-2xl font-bold tabular-nums sm:text-3xl">{formatMoney(r.fees_cents)}</dd>
             <dd className="text-xs text-muted-foreground">from card payments to pros</dd>
           </div>

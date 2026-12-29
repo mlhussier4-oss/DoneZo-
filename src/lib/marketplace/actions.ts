@@ -22,6 +22,30 @@ export async function sendMessage(bookingId: string, body: string, photoPath: st
   return {};
 }
 
+/** In-person quote chat: the homeowner and a pro they invited out. The database allows it only while the job is open. */
+export async function sendQuoteMessage(visitId: string, body: string): Promise<{ error?: string }> {
+  const user = await getCurrentUser();
+  if (!user || !uuid.safeParse(visitId).success) return { error: "Please sign in again." };
+  const text = body.trim().slice(0, 4000);
+  if (!text) return { error: "Write a message." };
+  const supabase = await createClient();
+  const { error } = await supabase.from("quote_messages").insert({ visit_id: visitId, body: text });
+  if (error) return { error: error.code === "42501" ? "This chat is closed because the job was booked or closed." : dbErrorMessage(error, "Could not send your message.") };
+  refresh();
+  return {};
+}
+
+/** The homeowner invites a pro out for an in-person quote; this opens their chat. */
+export async function inviteQuoteVisit(visitId: string): Promise<{ error?: string }> {
+  const user = await getCurrentUser();
+  if (!user || !uuid.safeParse(visitId).success) return { error: "Please sign in again." };
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("invite_quote_visit", { p_visit_id: visitId });
+  if (error) return { error: dbErrorMessage(error, "Could not invite this pro.") };
+  refresh();
+  return {};
+}
+
 export async function markAllNotificationsRead(): Promise<void> {
   const user = await getCurrentUser();
   if (!user) return;

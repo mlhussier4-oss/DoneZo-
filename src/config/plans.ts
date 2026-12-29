@@ -62,4 +62,4 @@ export const FREE_MONTH_PLAN = "basic" as const;
 export const freeMonthEndsAt = (): Date => new Date(Date.now() + FREE_TRIAL_DAYS * 86_400_000);
 export const freeMonthNote = "HomeHire Basic: first month free, then $9.99/month. Cancel any time.";
 
-export const cardFeeNote = "HomeHire keeps 10% of card payments your customers make through HomeHire (all plans). No fee on cash, Venmo, Cash App or check.";
+export const cardFeeNote = "HomeHire keeps 3% of card payments your customers make through HomeHire (all plans). No fee on cash, Venmo, Cash App or check.";

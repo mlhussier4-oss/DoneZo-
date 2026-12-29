@@ -119,7 +119,7 @@
       HomeHire LLC
     </div>
     <h1>Growth plan: Austin first, then Texas, then the U.S.</h1>
-    <p class="lede">A 24-month projection built from HomeHire's real prices (Basic $9.99, Pro $19.99, Priority $39.99, a 10% fee on card payments) and a $1,000/month Meta ad budget per city. Every assumption below can be changed, and the numbers update as you go. These are planning estimates, not promises: replace them with your real numbers after the first 60 days.</p>
+    <p class="lede">A 24-month projection built from HomeHire's real prices (Basic $9.99, Pro $19.99, Priority $39.99, a 3% fee on card payments) and a $1,000/month Meta ad budget per city. Every assumption below can be changed, and the numbers update as you go. These are planning estimates, not promises: replace them with your real numbers after the first 60 days.</p>
     <div class="route" aria-label="Launch order"><span class="now">Austin</span><span>Dallas–Fort Worth</span><span>Houston</span><span>San Antonio</span><span>Next U.S. metros</span></div>
   </div>
 </header>
@@ -129,7 +129,7 @@
     <div class="panel-head">
       <div>
         <h2 id="proj-title">24-month projection</h2>
-        <p>Pick a scenario, then fine-tune the assumptions further down. Revenue is subscriptions plus HomeHire's 10% card fee; costs are ads, Stripe fees on subscriptions and the website tools.</p>
+        <p>Pick a scenario, then fine-tune the assumptions further down. Revenue is subscriptions plus HomeHire's 3% card fee; costs are ads, Stripe fees on subscriptions and the website tools.</p>
       </div>
       <div class="seg" role="group" aria-label="Scenario">
         <button type="button" data-scenario="conservative" aria-pressed="false">Conservative</button>
@@ -143,7 +143,7 @@
     <div class="chart-box" id="chart-box">
       <div class="legend" aria-hidden="true">
         <span><i style="background:var(--s1)"></i>Subscriptions</span>
-        <span><i style="background:var(--s2)"></i>10% card fees</span>
+        <span><i style="background:var(--s2)"></i>3% card fees</span>
         <span><i class="line" style="background:var(--cost)"></i>Monthly costs</span>
       </div>
       <svg id="chart" viewBox="0 0 760 270" role="img" aria-labelledby="chart-desc"><desc id="chart-desc">Monthly revenue (subscriptions and card fees, stacked) and monthly costs for 24 months.</desc></svg>
@@ -189,7 +189,7 @@
       <h3>How HomeHire makes money</h3>
       <div class="two">
         <div class="card"><h3>Subscriptions <span class="tag">Recurring</span></h3><ul><li><strong>Basic, $9.99/month:</strong> the marketplace, first month free.</li><li><strong>Pro, $19.99/month:</strong> marketplace plus business tools (CRM).</li><li><strong>Priority, $39.99/month:</strong> everything in Pro plus a 5-minute head start on new jobs.</li><li>Basic and Pro can pay yearly (2 months free).</li></ul></div>
-        <div class="card"><h3>Card fees <span class="tag">Per job</span></h3><ul><li><strong>10% of card payments</strong> customers make through HomeHire, for marketplace and CRM jobs alike.</li><li>No fee on cash, Venmo, Cash App or check.</li><li>Each pro pays Stripe's processing fee from their own account; HomeHire pays none on job payments.</li></ul></div>
+        <div class="card"><h3>Card fees <span class="tag">Per job</span></h3><ul><li><strong>3% of card payments</strong> customers make through HomeHire, for marketplace and CRM jobs alike.</li><li>No fee on cash, Venmo, Cash App or check.</li><li>Each pro pays Stripe's processing fee from their own account; HomeHire pays none on job payments.</li></ul></div>
       </div>
       <p>Subscriptions are the dependable base. Card fees grow with job volume and become a large share of revenue as more customers pay by card.</p>
     </section>
@@ -237,7 +237,7 @@
         <li><strong>Booked jobs per pro per month</strong>: at least 1 keeps pros subscribed. If it drops, shift ad money from pros to customers.</li>
         <li><strong>Cost per new customer</strong> from Meta (posted their first job): compare with the assumption above.</li>
         <li><strong>Free month → paid</strong> rate for Basic, and monthly cancellations by plan (your admin dashboard shows both).</li>
-        <li><strong>Share of jobs paid by card</strong>: each one earns HomeHire 10%.</li>
+        <li><strong>Share of jobs paid by card</strong>: each one earns HomeHire 3%.</li>
       </ul>
     </section>
 
@@ -299,7 +299,7 @@
     { group: "Jobs", key: "jobsPerCustomer", label: "Jobs posted per active homeowner, per month", help: "Lawn and cleaning repeat often; most other jobs don't.", min: 0.1, max: 1.5, step: 0.05, fmt: "dec2" },
     { group: "Jobs", key: "customerChurn", label: "Homeowners going inactive per month", help: "", min: 0.03, max: 0.3, step: 0.01, fmt: "pct" },
     { group: "Jobs", key: "booked", label: "Posted jobs that get booked", help: "A pro is hired and confirms.", min: 0.3, max: 0.95, step: 0.05, fmt: "pct" },
-    { group: "Jobs", key: "cardShare", label: "Booked jobs paid by card through HomeHire", help: "HomeHire earns 10% of each card payment.", min: 0, max: 1, step: 0.05, fmt: "pct" },
+    { group: "Jobs", key: "cardShare", label: "Booked jobs paid by card through HomeHire", help: "HomeHire earns 3% of each card payment.", min: 0, max: 1, step: 0.05, fmt: "pct" },
     { group: "Jobs", key: "avgJob", label: "Average job price", help: "Mowing is lower; moving and cleaning are higher.", min: 50, max: 600, step: 5, fmt: "money0" },
     { group: "Growth", key: "expansion", label: "Expansion pace", help: "When new cities open. Each adds its own ad budget.", type: "select" },
   ];
@@ -352,7 +352,7 @@
         payments += c.basic + c.pro + c.pri;
         const booked = c.cust * p.jobsPerCustomer * p.booked;
         jobs += booked;
-        fees += booked * p.cardShare * p.avgJob * 0.10;
+        fees += booked * p.cardShare * p.avgJob * 0.03;
         pros += c.basic + c.pro + c.pri; cust += c.cust;
       }
       const revenue = subs + fees;

@@ -34,7 +34,7 @@ export async function getOrCreateInvoiceCheckout(inv: InvoiceForPayment, created
   }
 
   const { data: settings } = await db.from("platform_settings").select("card_fee_bps").single();
-  const fee = applicationFeeCents(inv.balanceCents, settings?.card_fee_bps ?? 1000);
+  const fee = applicationFeeCents(inv.balanceCents, settings?.card_fee_bps ?? 300);
   const expiresAt = Math.floor(Date.now() / 1000) + 23 * 3600;
   const description = `Invoice #${inv.number} from ${inv.businessName}`;
 

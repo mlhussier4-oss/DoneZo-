@@ -50,7 +50,7 @@ export function BidCard({ bid: b, children }: { bid: BidCardData; children?: Rea
       {b.business.accepted_payment_methods.length ? (
         <p className="text-xs text-muted-foreground">Accepts: {b.business.accepted_payment_methods.map(paymentMethodName).join(", ")}</p>
       ) : null}
-      <QuickLook bid={b} />
+      <QuickLook business={b.business} />
       {children}
     </div>
   );
@@ -60,8 +60,7 @@ export function BidCard({ bid: b, children }: { bid: BidCardData; children?: Rea
  * "Quick look" (owner request 2026-12-05): the pro's profile right on the bid, so homeowners can decide without
  * leaving the page: about, website, work photos and their latest reviews (with photos).
  */
-function QuickLook({ bid: b }: { bid: BidCardData }) {
-  const biz = b.business;
+export function QuickLook({ business: biz }: { business: BidCardData["business"] }) {
   const reviews = biz.recent_reviews ?? [];
   const hasMore = Boolean(biz.description || biz.website || biz.portfolio.length > 3 || reviews.length);
   return (

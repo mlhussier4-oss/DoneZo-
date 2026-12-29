@@ -20,13 +20,14 @@ const requestSchema = z
     categoryId: z.string().uuid("Choose a service."),
     description: z.string().trim().min(1, "Describe the job in a few words.").max(2000),
     details: z.record(z.string().max(40), z.string().max(80))
-      .refine((d) => Object.keys(d).length <= 6)
+      .refine((d) => Object.keys(d).length <= 8)
       .refine((d) => Object.entries(d).every(([k, v]) => !k.endsWith("_zip") || /^\d{5}$/.test(v)), "Enter 5-digit ZIP codes."),
     timing: z.enum(["asap", "tomorrow", "within_3_days", "this_week", "specific_date"]),
     preferredDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
     zip: z.string().regex(/^\d{5}$/, "Enter a 5-digit ZIP code."),
     photoCount: z.number().int().min(1, "Add at least one photo of the job.").max(10),
     againFrom: z.string().uuid().nullable().optional(),
+    inPersonQuote: z.boolean().optional(),
   })
   .refine((v) => v.timing !== "specific_date" || v.preferredDate, { message: "Choose a date.", path: ["preferredDate"] });
 
@@ -51,6 +52,8 @@ export async function createRequest(input: NewRequest): Promise<{ ok: true; id: 
     timing: v.timing,
     preferred_date: v.timing === "specific_date" ? v.preferredDate : null,
     zip: v.zip,
+    // Only services that offer it (Artificial turf) accept this; the database checks.
+    in_person_quote: v.inPersonQuote ?? false,
   });
   if (error) return { ok: false, message: dbErrorMessage(error, "Could not post your job. Please try again.") };
   // Book again: invite the pro from the earlier job (the database checks it's this customer's finished job).

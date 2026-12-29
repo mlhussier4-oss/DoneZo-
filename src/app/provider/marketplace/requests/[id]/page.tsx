@@ -9,12 +9,14 @@ import { HeadStartBanner } from "@/components/marketplace/head-start";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { timingLabel, detailLines } from "@/config/marketplace";
-import { requireManager } from "@/lib/auth";
+import { getCurrentUser, requireManager } from "@/lib/auth";
 import { uuid } from "@/lib/crm/schemas";
 import { formatDate, formatDateTime, formatMoney } from "@/lib/format";
-import { signedRequestPhotos } from "@/lib/marketplace/queries";
+import { getQuoteThreads, signedRequestPhotos } from "@/lib/marketplace/queries";
+import { MessageThread } from "@/components/marketplace/message-thread";
+import { InPersonBanner } from "@/components/marketplace/in-person-banner";
 import { createClient } from "@/lib/supabase/server";
-import { BidForm, WithdrawBidButton } from "./bid-form";
+import { BidForm, VisitOfferForm, WithdrawBidButton, WithdrawVisitButton } from "./bid-form";
 
 export const metadata: Metadata = { title: "Job request" };
 
@@ -23,6 +25,8 @@ type Detail = {
   timing: string; preferred_date: string | null; zip: string; miles: number; created_at: string; expires_at: string; photos: string[];
   customer: { first_name: string; avatar_path: string | null } | null;
   head_start_until: string | null;
+  in_person_quote: boolean;
+  visit: { id: string; status: "offered" | "invited" | "withdrawn"; availability: string; note: string | null; invited_at: string | null } | null;
 };
 
 export default async function ProviderRequestPage({ params }: PageProps<"/provider/marketplace/requests/[id]">) {
@@ -41,9 +45,14 @@ export default async function ProviderRequestPage({ params }: PageProps<"/provid
   ]);
   if (booking) redirect(`/provider/marketplace/bookings/${booking.id}`);
   const open = r.status === "open" && new Date(r.expires_at) > new Date();
+  const invited = r.in_person_quote && r.visit?.status === "invited";
+  const liveVisit = r.visit && r.visit.status !== "withdrawn" ? r.visit : null;
+  const chatOpen = (r.status === "open" || r.status === "pending") && new Date(r.expires_at) > new Date();
+  const [me, threads] = invited ? await Promise.all([getCurrentUser(), getQuoteThreads([r.visit!.id])]) : [null, {}];
 
   return (
     <>
+      {r.in_person_quote ? <InPersonBanner className="mb-4" /> : null}
       <div className="mb-6 space-y-2">
         <Link href="/provider/marketplace" className="text-sm text-muted-foreground hover:text-foreground">← Job board</Link>
         <div className="flex flex-wrap items-center gap-2">
@@ -78,30 +87,69 @@ export default async function ProviderRequestPage({ params }: PageProps<"/provid
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            {r.head_start_until && !bid ? <HeadStartBanner until={r.head_start_until} serverNow={new Date().toISOString()} className="mb-2" /> : null}
-            <CardTitle>{bid ? "Your bid" : "Send a bid"}</CardTitle>
-            {open && (!bid || bid.status === "submitted") ? (
-              <StepHint>{bid
-                ? "Your bid is in. If the customer picks you, you'll get an alert and have 5 minutes to confirm with an arrival time."
-                : "Enter your full price for the job as described, what's included and when you can come, then tap Send bid. Bids are final."}</StepHint>
+        {r.in_person_quote && !invited && !bid ? (
+          <Card>
+            <CardHeader>
+              {r.head_start_until && !liveVisit ? <HeadStartBanner visit until={r.head_start_until} serverNow={new Date().toISOString()} className="mb-2" /> : null}
+              <CardTitle>{liveVisit ? "Your quote visit offer" : "Offer a quote visit"}</CardTitle>
+              {open ? (
+                <StepHint>{liveVisit
+                  ? "Your offer is in. If the homeowner invites you out, you'll get an alert and a chat opens here to set a time."
+                  : "This homeowner wants an in-person quote, so you can't send a price yet. Say when you can come look, then tap Offer a quote visit."}</StepHint>
+              ) : null}
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {open ? (
+                <>
+                  <VisitOfferForm requestId={r.id} visit={liveVisit} />
+                  {liveVisit ? <WithdrawVisitButton visitId={liveVisit.id} /> : null}
+                </>
+              ) : <Alert tone="info">This job is no longer open.</Alert>}
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="space-y-6">
+            {invited ? (
+              <Card data-testid="quote-chat">
+                <CardHeader>
+                  <CardTitle>Chat with {r.customer?.first_name ?? "the homeowner"}</CardTitle>
+                  {chatOpen ? <StepHint>You were invited out. Set a visit time here; the homeowner shares their address when they&apos;re ready.</StepHint> : null}
+                </CardHeader>
+                <CardContent>
+                  <MessageThread quote bookingId={r.visit!.id} currentUserId={me?.id ?? ""} otherPartyName={r.customer?.first_name ?? "the homeowner"}
+                    messages={(threads as Record<string, never[]>)[r.visit!.id] ?? []} timeZone={business.timezone}
+                    closedNote={chatOpen ? undefined : "This chat is closed because the job was booked or closed."} />
+                </CardContent>
+              </Card>
             ) : null}
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {bid && bid.status !== "submitted" ? (
-              <Alert tone="info">
-                {bid.status === "withdrawn" ? "You withdrew your bid." : bid.status === "closed" ? "The customer chose another provider, or the request closed." : "Your bid was accepted."}
-                {" "}({formatMoney(bid.price_cents)})
-              </Alert>
-            ) : open ? (
-              <>
-                <BidForm requestId={r.id} bid={bid} />
-                {bid ? <WithdrawBidButton bidId={bid.id} /> : null}
-              </>
-            ) : <Alert tone="info">This request is no longer open for bids.</Alert>}
-          </CardContent>
-        </Card>
+            <Card>
+              <CardHeader>
+                {r.head_start_until && !bid && !r.in_person_quote ? <HeadStartBanner until={r.head_start_until} serverNow={new Date().toISOString()} className="mb-2" /> : null}
+                <CardTitle>{bid ? "Your bid" : r.in_person_quote ? "Send your price after the visit" : "Send a bid"}</CardTitle>
+                {open && (!bid || bid.status === "submitted") ? (
+                  <StepHint>{bid
+                    ? "Your bid is in. If the customer picks you, you'll get an alert and have 5 minutes to confirm with an arrival time."
+                    : r.in_person_quote
+                    ? "After you've seen the job, enter your full price, what's included and when you can do it, then tap Send bid."
+                    : "Enter your full price for the job as described, what's included and when you can come, then tap Send bid. Bids are final."}</StepHint>
+                ) : null}
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {bid && bid.status !== "submitted" ? (
+                  <Alert tone="info">
+                    {bid.status === "withdrawn" ? "You withdrew your bid." : bid.status === "closed" ? "The customer chose another provider, or the request closed." : "Your bid was accepted."}
+                    {" "}({formatMoney(bid.price_cents)})
+                  </Alert>
+                ) : open ? (
+                  <>
+                    <BidForm requestId={r.id} bid={bid} afterVisit={r.in_person_quote} />
+                    {bid ? <WithdrawBidButton bidId={bid.id} /> : null}
+                  </>
+                ) : <Alert tone="info">This request is no longer open for bids.</Alert>}
+              </CardContent>
+            </Card>
+          </div>
+        )}
       </div>
     </>
   );

@@ -27,6 +27,18 @@ export type BidCardData = {
   };
 };
 
+/** In-person quotes: a pro's offer to come out and look (owner request 2026-12-29). */
+export type QuoteVisitData = {
+  id: string;
+  status: "offered" | "invited";
+  availability: string;
+  note: string | null;
+  created_at: string;
+  invited_at: string | null;
+  has_bid: boolean;
+  business: BidCardData["business"];
+};
+
 export type CustomerBooking = {
   id: string;
   status: "pending" | "active" | "completed" | "canceled";

@@ -10,8 +10,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { timingLabel } from "@/config/marketplace";
 import { isPast } from "@/lib/crm/time";
 import { formatDate, formatDateTime, formatMoney } from "@/lib/format";
-import type { BidCardData, CustomerBooking } from "@/lib/marketplace/types";
-import { AcceptBidButton, CancelRequestButton, ReviewForm } from "./requests/[id]/request-controls";
+import type { BidCardData, CustomerBooking, QuoteVisitData } from "@/lib/marketplace/types";
+import { QuoteVisitCard } from "@/components/marketplace/quote-visit-card";
+import { AcceptBidButton, CancelRequestButton, InviteVisitButton, ReviewForm } from "./requests/[id]/request-controls";
 import { WaitingPanel } from "./waiting-panel";
 import { CancelRepeatButton, RepeatForm } from "./repeat-panel";
 import { frequencyLabel } from "@/config/marketplace";
@@ -27,6 +28,8 @@ export type LiveRequest = {
   created_at: string;
   expires_at: string;
   zip: string;
+  /** In-person quote requested (owner request 2026-12-29). */
+  in_person_quote?: boolean;
   service_categories: { name: string; icon: string } | null;
 };
 
@@ -34,8 +37,9 @@ export type LiveRequest = {
  * One job on the customer's dashboard (owner decision 2026-11-12): bids arrive live in a drop-down under the job;
  * picking one starts the provider's 5-minute confirmation. The chat opens under the job only once they confirm.
  */
-export function JobCard({ req, bids, booking, thread, userId }: {
+export function JobCard({ req, bids, booking, thread, userId, visits = [], quoteThreads = {} }: {
   req: LiveRequest; bids: BidCardData[]; booking: CustomerBooking | null; thread: ThreadMessage[]; userId: string;
+  visits?: QuoteVisitData[]; quoteThreads?: Record<string, ThreadMessage[]>;
 }) {
   const open = req.status === "open" && !isPast(req.expires_at);
   const waiting = booking?.status === "pending";
@@ -62,14 +66,19 @@ export function JobCard({ req, bids, booking, thread, userId }: {
       </header>
 
       <div className="space-y-4 p-4 sm:p-5">
+        {req.in_person_quote && (open || waiting) ? (
+          <QuoteVisits visits={visits} threads={quoteThreads} userId={userId} chatOpen={open || Boolean(waiting)} />
+        ) : null}
         {open ? (
           <details open className="group">
             <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg bg-primary px-4 py-3 font-semibold text-white marker:hidden">
-              <span>Bids ({available.length})</span>
+              <span>{req.in_person_quote ? "Prices after the visit" : "Bids"} ({available.length})</span>
               <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden />
             </summary>
             <div className="mt-3 space-y-3">
-              <StepHint>{available.length
+              <StepHint>{req.in_person_quote && !available.length
+                ? "Pros you invited out send their price here after the visit. Then compare and tap Choose on the one you want."
+                : available.length
                 ? "Compare the prices, reviews and timing, then tap Choose on the bid you want. You pay only after the work is done."
                 : "Nothing to do right now. Bids pop up here by themselves as pros send them."}</StepHint>
               {/* How picking works (owner request 2026-11-13), shown above the bids. */}
@@ -88,7 +97,9 @@ export function JobCard({ req, bids, booking, thread, userId }: {
               )) : (
                 <div className="flex items-start gap-3 rounded-lg border border-dashed border-border p-4 text-sm">
                   <Inbox className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-                  <p><span className="font-medium">Waiting for bids.</span> <span className="text-muted-foreground">Providers near you have been notified. New bids appear here automatically; no need to refresh or check email.</span></p>
+                  {req.in_person_quote
+                    ? <p><span className="font-medium">No prices yet.</span> <span className="text-muted-foreground">Invite pros out above. After their visit, their prices appear here automatically.</span></p>
+                    : <p><span className="font-medium">Waiting for bids.</span> <span className="text-muted-foreground">Providers near you have been notified. New bids appear here automatically; no need to refresh or check email.</span></p>}
                 </div>
               )}
             </div>
@@ -224,5 +235,45 @@ export function BookAgain({ requestId, businessName }: { requestId: string; busi
       </div>
       <Link href={`/post-job?again=${requestId}`} className={buttonVariants({ size: "sm", variant: "outline" })}>Book {businessName} again</Link>
     </div>
+  );
+}
+
+/** In-person quotes: pros who offered to come out. The homeowner invites any of them; a chat opens with each one invited. */
+function QuoteVisits({ visits, threads, userId, chatOpen }: {
+  visits: QuoteVisitData[]; threads: Record<string, ThreadMessage[]>; userId: string; chatOpen: boolean;
+}) {
+  const invited = visits.filter((v) => v.status === "invited").length;
+  return (
+    <details open className="group" data-testid="quote-visits">
+      <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg bg-primary px-4 py-3 font-semibold text-white marker:hidden">
+        <span>In-person quote visits ({visits.length})</span>
+        <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
+      <div className="mt-3 space-y-3">
+        <StepHint>{visits.length === 0
+          ? "Nothing to do yet. Pros who want to come look at the job show up here with the times they can come."
+          : invited === 0
+          ? "Tap Invite on any pros you'd like to come out (as many as you like). A private chat opens with each one so you can set a time."
+          : "Chat with your invited pros to set a visit time and share your address when you're ready. They send their price after the visit."}</StepHint>
+        {visits.length === 0 ? (
+          <div className="flex items-start gap-3 rounded-lg border border-dashed border-border p-4 text-sm">
+            <Inbox className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+            <p><span className="font-medium">Waiting for pros.</span> <span className="text-muted-foreground">Pros near you have been told you want an in-person quote. Their offers appear here automatically.</span></p>
+          </div>
+        ) : visits.map((v) => (
+          <QuoteVisitCard key={v.id} visit={v}>
+            {v.status === "offered" ? (
+              <InviteVisitButton visitId={v.id} businessName={v.business.name} />
+            ) : (
+              <div className="space-y-2" data-testid="quote-chat">
+                <p className="flex items-center gap-1.5 text-sm font-medium"><MessageSquare className="size-4 text-primary" aria-hidden />Chat with {v.business.name}</p>
+                <MessageThread quote bookingId={v.id} currentUserId={userId} otherPartyName={v.business.name} messages={threads[v.id] ?? []} timeZone={TZ}
+                  closedNote={chatOpen ? undefined : "This chat is closed."} />
+              </div>
+            )}
+          </QuoteVisitCard>
+        ))}
+      </div>
+    </details>
   );
 }

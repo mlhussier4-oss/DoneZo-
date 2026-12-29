@@ -6,22 +6,31 @@ import { ImagePlus, Send } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
-import { sendMessage } from "@/lib/marketplace/actions";
+import { sendMessage, sendQuoteMessage } from "@/lib/marketplace/actions";
 import type { ThreadMessage } from "@/lib/marketplace/queries";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic" };
 
-/** Private chat between a customer and the provider they hired. Updates live via Supabase Realtime. */
+/**
+ * Private chat between a customer and the provider they hired (a booking), or a pro they invited out for an
+ * in-person quote (`quote`: text only). Updates live via Supabase Realtime.
+ */
 export function MessageThread({
   bookingId,
   currentUserId,
   otherPartyName,
   messages,
   timeZone,
+  quote = false,
+  closedNote,
 }: {
+  /** The booking id, or the quote visit id when `quote` is set. */
   bookingId: string;
+  quote?: boolean;
+  /** Shown instead of the message box once the chat is closed. */
+  closedNote?: string;
   currentUserId: string;
   otherPartyName: string;
   messages: ThreadMessage[];
@@ -45,8 +54,9 @@ export function MessageThread({
       if (stopped) return;
       if (data.session) await supabase.realtime.setAuth(data.session.access_token);
       channel = supabase
-        .channel(`messages:${bookingId}`)
-        .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `booking_id=eq.${bookingId}` }, () => router.refresh())
+        .channel(`${quote ? "quote_messages" : "messages"}:${bookingId}`)
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: quote ? "quote_messages" : "messages",
+          filter: `${quote ? "visit_id" : "booking_id"}=eq.${bookingId}` }, () => router.refresh())
         .subscribe();
     })();
     // Safety net if the live connection drops (e.g. a phone switching networks).
@@ -56,7 +66,7 @@ export function MessageThread({
       clearInterval(poll);
       if (channel) supabase.removeChannel(channel);
     };
-  }, [bookingId, router]);
+  }, [bookingId, quote, router]);
 
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "nearest" });
@@ -64,7 +74,7 @@ export function MessageThread({
 
   function send(photoPath: string | null = null) {
     start(async () => {
-      const r = await sendMessage(bookingId, text, photoPath);
+      const r = quote ? await sendQuoteMessage(bookingId, text) : await sendMessage(bookingId, text, photoPath);
       if (r.error) setError(r.error);
       else { setText(""); setError(undefined); }
     });
@@ -103,21 +113,27 @@ export function MessageThread({
         })}
         <div ref={bottom} />
       </div>
+      {closedNote ? <p className="rounded-lg border border-dashed border-border p-3 text-sm text-muted-foreground">{closedNote}</p> : (
       <form
         className="flex items-end gap-2"
         onSubmit={(e) => { e.preventDefault(); send(); }}
       >
-        <Button type="button" variant="outline" aria-label="Attach a photo" disabled={pending} onClick={() => fileInput.current?.click()}>
-          <ImagePlus />
-        </Button>
-        <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,image/heic" className="sr-only" aria-label="Photo to send"
-          onChange={(e) => { sendPhoto(e.target.files?.[0]); e.target.value = ""; }} />
+        {quote ? null : (
+          <>
+            <Button type="button" variant="outline" aria-label="Attach a photo" disabled={pending} onClick={() => fileInput.current?.click()}>
+              <ImagePlus />
+            </Button>
+            <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,image/heic" className="sr-only" aria-label="Photo to send"
+              onChange={(e) => { sendPhoto(e.target.files?.[0]); e.target.value = ""; }} />
+          </>
+        )}
         <label htmlFor={`msg-${bookingId}`} className="sr-only">Message</label>
         <Textarea id={`msg-${bookingId}`} value={text} onChange={(e) => setText(e.target.value)} maxLength={4000} placeholder={`Message ${otherPartyName}`}
           className="min-h-11 flex-1 resize-none" rows={1}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (text.trim()) send(); } }} />
         <Button type="submit" disabled={pending || !text.trim()} aria-label="Send"><Send /></Button>
       </form>
+      )}
       {error ? <Alert tone="error">{error}</Alert> : null}
     </div>
   );

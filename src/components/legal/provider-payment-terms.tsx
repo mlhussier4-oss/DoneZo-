@@ -35,7 +35,7 @@ export function ProviderPaymentTerms() {
           </li>
           <li>
             <strong>Card payments run through Stripe.</strong> When a customer pays by card through HomeHire, Stripe processes
-            the payment and sends it to your own Stripe account. HomeHire keeps its 10% fee. A card payment counts as paid once
+            the payment and sends it to your own Stripe account. HomeHire keeps its 3% fee. A card payment counts as paid once
             Stripe confirms it. Refunds and card disputes are handled between you, your customer and Stripe.
           </li>
           <li>

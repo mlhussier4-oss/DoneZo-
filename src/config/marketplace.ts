@@ -56,6 +56,20 @@ export const categoryQuestions: Record<string, CategoryQuestion[]> = {
     { key: "surface", label: "What's there now?", short: "Now", options: ["Grass", "Dirt or rock", "Old turf to remove"] },
     { key: "use", label: "What's it for? (pick all that apply)", short: "For", options: ["Yard", "Pets", "Putting green", "Play area"], multiple: true },
   ],
+  // Owner request 2026-12-29: the usual painting questions, all optional and tap-to-answer.
+  painting: [
+    { key: "paint_where", label: "Inside or outside?", short: "Where", options: ["Interior", "Exterior", "Both"] },
+    { key: "paint_surfaces", label: "What needs painting? (pick all that apply)", short: "Paint", multiple: true,
+      options: ["Walls", "Ceilings", "Trim/baseboards", "Doors", "Cabinets", "Siding", "Fence or deck"] },
+    // Owner request 2026-12-29: which rooms, so pros know how much interior there is.
+    { key: "paint_rooms", label: "Which rooms? (inside, pick all that apply)", short: "Rooms", multiple: true,
+      options: ["Whole home", "Living room", "Kitchen", "Dining room", "Bedrooms", "Bathrooms", "Hallways", "Office"] },
+    { key: "paint_bedrooms", label: "How many bedrooms to paint?", short: "Bedrooms to paint", options: ["1", "2", "3", "4", "5+"] },
+    { key: "paint_bathrooms", label: "How many bathrooms to paint?", short: "Bathrooms to paint", options: ["1", "2", "3", "4+"] },
+    { key: "size", label: "Home size", short: "Home size", options: ["Under 1,000 sq ft", "1,000–1,500 sq ft", "1,500–2,500 sq ft", "2,500–3,500 sq ft", "Over 3,500 sq ft"] },
+    { key: "paint_stories", label: "Stories (outside)", short: "Stories", options: ["1 story", "2 stories", "3+ stories"] },
+    { key: "paint_supply", label: "Paint", short: "Paint supply", options: ["Painter supplies paint", "I have the paint", "Not sure yet"] },
+  ],
   moving: [
     { key: "items", label: "About how many items?", short: "Items", options: ["1–5 items", "6–15 items", "16–30 items", "Whole home (30+ items)"] },
     { key: "pickup_stairs", label: "Stairs at pickup", short: "Pickup stairs", options: ["Ground floor or elevator", "1 flight", "2 flights", "3+ flights"] },
@@ -76,6 +90,7 @@ export const categoryQuestions: Record<string, CategoryQuestion[]> = {
 /** Small grey example text shown under a service tile (owner request: show what "Misc / other" covers). */
 export const categoryExamples: Record<string, string> = {
   "turf-installation": "Backyards, pet areas, putting greens and replacing old grass",
+  painting: "Rooms, ceilings, trim, cabinets, exterior, fences and decks",
   misc: "Snow removal, window cleaning, gutter cleaning, furniture assembly, TV mounting, holiday lights and more",
 };
 

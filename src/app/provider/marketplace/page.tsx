@@ -11,6 +11,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StepHint } from "@/components/ui/step-hint";
 import { HeadStartBanner } from "@/components/marketplace/head-start";
+import { InPersonBanner } from "@/components/marketplace/in-person-banner";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { timingLabel } from "@/config/marketplace";
@@ -126,9 +127,10 @@ export default async function ProviderMarketplacePage({ searchParams }: PageProp
           <ul className="space-y-3">
             {openJobs.map((j) => (
               <li key={j.id} className="relative">
-                <div className="absolute top-3 right-3 z-10"><HideJobButton requestId={j.id} hidden={showHidden} /></div>
+                <div className={cn("absolute right-3 z-10", j.in_person_quote ? "top-12" : "top-3")}><HideJobButton requestId={j.id} hidden={showHidden} /></div>
                 <Link href={`/provider/marketplace/requests/${j.id}`}>
-                  <Card className="flex gap-3 p-4 pr-28 transition-colors hover:border-primary sm:p-5 sm:pr-28">
+                  {j.in_person_quote ? <InPersonBanner compact className="rounded-b-none" /> : null}
+                  <Card className={cn("flex gap-3 p-4 pr-28 transition-colors hover:border-primary sm:p-5 sm:pr-28", j.in_person_quote && "rounded-t-none")}>
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary text-cta">
                       <CategoryIcon name={j.category_icon} className="size-6" />
                     </span>
@@ -136,8 +138,9 @@ export default async function ProviderMarketplacePage({ searchParams }: PageProp
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="font-semibold">{j.category_name}</p>
                         <Badge tone="primary">{timingLabel(j.timing)}{j.preferred_date ? `: ${formatDate(j.preferred_date)}` : ""}</Badge>
+                        {j.my_visit_status === "invited" ? <Badge tone="success">Invited out: chat open</Badge> : j.my_visit_status === "offered" ? <Badge>Visit offered</Badge> : null}
                       </div>
-                      {j.head_start_until ? <HeadStartBanner compact until={j.head_start_until} serverNow={now} className="w-fit" /> : null}
+                      {j.head_start_until ? <HeadStartBanner compact until={j.head_start_until} serverNow={now} className="w-fit" visit={Boolean(j.in_person_quote)} /> : null}
                       <p className="line-clamp-2 text-sm">{j.description}</p>
                       <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                         <CustomerTag customer={j.customer} />

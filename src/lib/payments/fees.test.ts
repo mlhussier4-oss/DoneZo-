@@ -8,6 +8,11 @@ describe("HomeHire card fee", () => {
     expect(applicationFeeCents(1, 1000)).toBe(0);
     expect(applicationFeeCents(12345, 1000)).toBe(1235); // 1234.5 rounds up
   });
+  it("is 3% at today's rate (owner decision 2026-12-29)", () => {
+    expect(applicationFeeCents(10000, 300)).toBe(300);
+    expect(applicationFeeCents(12000, 300)).toBe(360);
+    expect(formatFeePercent(300)).toBe("3%");
+  });
   it("rejects nonsense amounts", () => {
     expect(() => applicationFeeCents(0, 1000)).toThrow();
     expect(() => applicationFeeCents(100.5, 1000)).toThrow();

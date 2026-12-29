@@ -176,7 +176,7 @@ test("legal pages are reachable from every footer and clearly marked as drafts",
   await page.getByRole("navigation", { name: "Footer" }).getByRole("link", { name: "Terms" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Terms of service" })).toBeVisible();
   await expect(page.getByText("$9.99 per month")).toBeVisible();
-  await expect(page.getByText("10% of the payment")).toBeVisible();
+  await expect(page.getByText("3% of the payment")).toBeVisible();
   await page.goto("/signup/provider");
   await expect(page.getByRole("link", { name: "Terms" }).filter({ visible: true })).toBeVisible();
 });

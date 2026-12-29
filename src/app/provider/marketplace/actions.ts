@@ -160,6 +160,34 @@ export async function withdrawBid(bidId: string): Promise<Result> {
   return {};
 }
 
+// ---------------------------------------------------------------- in-person quotes (owner request 2026-12-29)
+const visitSchema = z.object({
+  availability: z.string().trim().min(1, "Say when you can come out to look.").max(300),
+  note: z.string().trim().max(1000).optional().default(""),
+});
+
+export async function offerQuoteVisit(requestId: string, _prev: ActionState, fd: FormData): Promise<ActionState> {
+  const { business } = await requireMarketplace();
+  if (!uuid.safeParse(requestId).success) return { status: "error", message: "Unknown job." };
+  const parsed = visitSchema.safeParse(Object.fromEntries(fd));
+  if (!parsed.success) return zodErrors(parsed.error);
+  const { error } = await (await createClient()).rpc("offer_quote_visit", {
+    p_request_id: requestId, p_business_id: business.id, p_availability: parsed.data.availability, p_note: parsed.data.note,
+  });
+  if (error) return { status: "error", message: dbErrorMessage(error, "Could not send your offer.") };
+  refresh();
+  return { status: "success", message: "Offer sent. The homeowner will be notified." };
+}
+
+export async function withdrawQuoteVisit(visitId: string): Promise<Result> {
+  await requireMarketplace();
+  if (!uuid.safeParse(visitId).success) return { error: "Unknown offer." };
+  const { error } = await (await createClient()).rpc("withdraw_quote_visit", { p_visit_id: visitId });
+  if (error) return { error: dbErrorMessage(error, "Could not take back the offer.") };
+  refresh();
+  return {};
+}
+
 // ---------------------------------------------------------------- bookings
 export async function proposeChangeOrder(bookingId: string, _prev: ActionState, fd: FormData): Promise<ActionState> {
   await requireManager();
