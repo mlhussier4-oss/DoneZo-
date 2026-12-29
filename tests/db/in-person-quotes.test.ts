@@ -164,11 +164,14 @@ describe("all jobs: losing bidders are told", () => {
 });
 
 describe("painting (owner request 2026-12-29)", () => {
-  it("is a live service that also offers in-person quotes", async () => {
+  it("is a live service with regular bids only (in-person quotes are turf-only)", async () => {
     const { data } = await anonClient().from("service_categories").select("name, is_active, allows_in_person_quote").eq("slug", "painting").single();
-    expect(data).toEqual({ name: "Painting", is_active: true, allows_in_person_quote: true });
+    expect(data).toEqual({ name: "Painting", is_active: true, allows_in_person_quote: false });
     const c = await customer();
-    const r = await postJob(c, { category: "painting" });
-    expect(r.in_person_quote).toBe(true);
+    const { error } = await c.client.from("service_requests")
+      .insert({ category_id: await categoryId("painting"), description: "Repaint", timing: "this_week", zip: "78745", in_person_quote: true });
+    expect(error?.message).toMatch(/aren't available/);
+    const r = await postJob(c, { category: "painting", inPerson: false });
+    expect(r.in_person_quote).toBe(false);
   });
 });

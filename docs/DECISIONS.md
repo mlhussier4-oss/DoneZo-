@@ -205,8 +205,8 @@ All of these appear in the phone app too, since the app shows the website.
 ## 2026-12-05 — Pro profile on every bid ("Quick look")
 - Each bid shows the pro's logo, name, badges (Verified, Insured, Responds fast), rating, jobs completed, years in business, 3 work photos and payment methods. A **"Quick look"** panel opens right on the bid with their About text, website, up to 9 work photos and their 3 latest reviews (with review photos), plus a link to the full profile (opens in a new tab so the bids stay put). It's a tap/click panel rather than hover, so it works the same on phones.
 
-## 2026-12-29 — In-person quotes (Artificial turf and Painting)
-- When posting a turf or painting job, homeowners choose **"Get bids from my photos"** (the default) or **"Request an in-person quote"**. The choice can't be changed after posting. In-person quote jobs stay open **14 days** instead of 7, because visits take time.
+## 2026-12-29 — In-person quotes (Artificial turf only)
+- When posting an Artificial turf job, homeowners choose **"Get bids from my photos"** (the default) or **"Request an in-person quote"**. The choice can't be changed after posting. In-person quote jobs stay open **14 days** instead of 7, because visits take time.
 - On the job board and the job page, these jobs carry a yellow banner: **"In-person quote requested"**. Pros **can't send a price from photos**. They tap **Offer a quote visit** and say when they can come look.
 - The homeowner sees each offer with the same profile details as a bid (Quick look) and can **invite as many pros as they like** (owner decision). A **private chat** opens with each invited pro only; pros who aren't invited can't message the homeowner. The homeowner shares their address in the chat when they choose. Chats are text only.
 - After the visit, an invited pro sends a normal sealed bid ("Send your price after the visit"). The homeowner picks one the usual way (5-minute confirmation). Once the pro confirms, the job is booked, **closes for everyone** and leaves the board, and the quote chats close.
@@ -217,7 +217,7 @@ All of these appear in the phone app too, since the app shows the website.
 - When the homeowner's chosen pro confirms a job, every other pro who bid, or offered a quote visit, is told: **"Thanks for your bid. Unfortunately, another provider was selected for this job."** (A pro who only offered a visit gets "Thanks for your interest".) It replaces the earlier "A job you bid on was booked" wording. Nobody is told before the chosen pro confirms, because if they don't confirm in time the homeowner can still pick another bid.
 
 ## 2026-12-29 — Painting added
-- New service **Painting** (gray examples: "Rooms, ceilings, trim, cabinets, exterior, fences and decks"). Optional tap-to-answer questions: Inside or outside? · What needs painting? (walls, ceilings, trim/baseboards, doors, cabinets, siding, fence or deck: pick several) · How many rooms? · Home size (shared with House cleaning, so a saved home fills it in) · Stories (outside) · Paint (painter supplies / I have it / not sure). In-person quotes allowed. No Texas state license is needed for painters.
+- New service **Painting** (gray examples: "Rooms, ceilings, trim, cabinets, exterior, fences and decks"). Optional tap-to-answer questions: Inside or outside? · What needs painting? (walls, ceilings, trim/baseboards, doors, cabinets, siding, fence or deck: pick several) · How many rooms? · Home size (shared with House cleaning, so a saved home fills it in) · Stories (outside) · Paint (painter supplies / I have it / not sure). **Regular bids only:** the owner decided in-person quotes stay turf-only. No Texas state license is needed for painters.
 - **Roofing** is suggested next (in-person quotes only, insurance required). **Plumbing** waits until there's a license check (Texas requires a TSBPE license). Both are still on hold until the owner says go.
 
 ## 2026-12-29 — Card fee lowered to 3%
