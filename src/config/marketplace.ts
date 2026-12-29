@@ -61,7 +61,11 @@ export const categoryQuestions: Record<string, CategoryQuestion[]> = {
     { key: "paint_where", label: "Inside or outside?", short: "Where", options: ["Interior", "Exterior", "Both"] },
     { key: "paint_surfaces", label: "What needs painting? (pick all that apply)", short: "Paint", multiple: true,
       options: ["Walls", "Ceilings", "Trim/baseboards", "Doors", "Cabinets", "Siding", "Fence or deck"] },
-    { key: "paint_rooms", label: "How many rooms? (inside)", short: "Rooms", options: ["1 room", "2–3 rooms", "4–6 rooms", "Whole home"] },
+    // Owner request 2026-12-29: which rooms, so pros know how much interior there is.
+    { key: "paint_rooms", label: "Which rooms? (inside, pick all that apply)", short: "Rooms", multiple: true,
+      options: ["Whole home", "Living room", "Kitchen", "Dining room", "Bedrooms", "Bathrooms", "Hallways", "Office"] },
+    { key: "paint_bedrooms", label: "How many bedrooms to paint?", short: "Bedrooms to paint", options: ["1", "2", "3", "4", "5+"] },
+    { key: "paint_bathrooms", label: "How many bathrooms to paint?", short: "Bathrooms to paint", options: ["1", "2", "3", "4+"] },
     { key: "size", label: "Home size", short: "Home size", options: ["Under 1,000 sq ft", "1,000–1,500 sq ft", "1,500–2,500 sq ft", "2,500–3,500 sq ft", "Over 3,500 sq ft"] },
     { key: "paint_stories", label: "Stories (outside)", short: "Stories", options: ["1 story", "2 stories", "3+ stories"] },
     { key: "paint_supply", label: "Paint", short: "Paint supply", options: ["Painter supplies paint", "I have the paint", "Not sure yet"] },

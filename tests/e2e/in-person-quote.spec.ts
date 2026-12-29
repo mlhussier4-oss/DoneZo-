@@ -126,6 +126,30 @@ test("painting takes regular bids only: no in-person quote option", async ({ pag
   await expect(page.getByRole("button", { name: "Interior", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Walls" }).click();
   await expect(page.getByRole("button", { name: "Walls" })).toHaveAttribute("aria-pressed", "true");
+  // Room by room, so pros know how much interior there is.
+  await page.getByRole("button", { name: "Living room" }).click();
+  await page.getByRole("button", { name: "Kitchen", exact: true }).click();
+  await page.getByRole("button", { name: "Bedrooms", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Kitchen", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("How many bedrooms to paint?")).toBeVisible();
+  await expect(page.getByText("How many bathrooms to paint?")).toBeVisible();
   await expect(page.getByText("How do you want prices?")).toHaveCount(0);
   await expect(page.getByRole("radio", { name: "Request an in-person quote" })).toHaveCount(0);
+  // Every question answered still posts fine, and the pro sees the rooms spelled out.
+  await page.getByRole("button", { name: "Ceilings" }).click();
+  await page.getByRole("button", { name: "3", exact: true }).first().click();
+  await page.getByRole("button", { name: "2", exact: true }).nth(1).click();
+  await page.getByRole("button", { name: "1,500–2,500 sq ft" }).click();
+  await page.getByRole("button", { name: "1 story" }).click();
+  await page.getByRole("button", { name: "Painter supplies paint" }).click();
+  await page.getByLabel("What needs to be done?").fill("Repaint the main living areas and three bedrooms");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("radio", { name: "Later this week" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel("ZIP code", { exact: true }).fill("78745");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByText(/Rooms: Living room, Kitchen, Bedrooms/)).toHaveCount(0); // review shows plain answers
+  await expect(page.getByText(/Living room, Kitchen, Bedrooms/)).toBeVisible();
+  await page.getByRole("button", { name: "Post job" }).click();
+  await expect(page.getByText("Your job is posted.")).toBeVisible({ timeout: 15_000 });
 });
