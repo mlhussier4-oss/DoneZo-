@@ -184,7 +184,7 @@ All of these appear in the phone app too, since the app shows the website.
 - The owner confirmed: a referred provider counts **only once they're actually charged** for their subscription (a free month doesn't count until it ends and they pay), on **any plan**. Every 2 that count = **1 free month of the referrer's own plan, whichever plan they're on** (Basic, Pro or Priority). This is how it already works (Stripe `invoice.paid` with an amount above $0). The wording on Refer & earn, For providers, the FAQ, the Terms and the pitch sheet now says it plainly.
 
 ## 2026-11-22 — Admin revenue box
-- The admin dashboard has a **Subscription revenue** box: totals for subscriptions (net of refunds), HomeHire's 10% card fees and total income; a chart filtered by **Today** (by hour), **7 days**, **30 days** (by day) and **Year** (last 12 months, by month), in Central time; and the latest subscription payments. It refreshes with the dashboard every 15 seconds.
+- The admin dashboard has a **Subscription revenue** box: totals for subscriptions (net of refunds), HomeHire's card fees and total income; a chart filtered by **Today** (by hour), **7 days**, **30 days** (by day) and **Year** (last 12 months, by month), in Central time; and the latest subscription payments. It refreshes with the dashboard every 15 seconds.
 - Each subscription payment Stripe confirms (platform `invoice.paid` above $0) is saved once in `subscription_payments` (duplicate webhooks are ignored); refunds are subtracted. Free-month ($0) invoices aren't income. Only admins can read it (`admin_revenue`). Review accounts are left out.
 - Recording starts when this is published; earlier test-mode payments aren't backfilled.
 
@@ -204,3 +204,22 @@ All of these appear in the phone app too, since the app shows the website.
 
 ## 2026-12-05 — Pro profile on every bid ("Quick look")
 - Each bid shows the pro's logo, name, badges (Verified, Insured, Responds fast), rating, jobs completed, years in business, 3 work photos and payment methods. A **"Quick look"** panel opens right on the bid with their About text, website, up to 9 work photos and their 3 latest reviews (with review photos), plus a link to the full profile (opens in a new tab so the bids stay put). It's a tap/click panel rather than hover, so it works the same on phones.
+
+## 2026-12-29 — In-person quotes (Artificial turf and Painting)
+- When posting a turf or painting job, homeowners choose **"Get bids from my photos"** (the default) or **"Request an in-person quote"**. The choice can't be changed after posting. In-person quote jobs stay open **14 days** instead of 7, because visits take time.
+- On the job board and the job page, these jobs carry a yellow banner: **"In-person quote requested"**. Pros **can't send a price from photos**. They tap **Offer a quote visit** and say when they can come look.
+- The homeowner sees each offer with the same profile details as a bid (Quick look) and can **invite as many pros as they like** (owner decision). A **private chat** opens with each invited pro only; pros who aren't invited can't message the homeowner. The homeowner shares their address in the chat when they choose. Chats are text only.
+- After the visit, an invited pro sends a normal sealed bid ("Send your price after the visit"). The homeowner picks one the usual way (5-minute confirmation). Once the pro confirms, the job is booked, **closes for everyone** and leaves the board, and the quote chats close.
+- This is the one exception to "no customer–provider messaging before a bid is accepted", approved by the owner. The homeowner always decides who can message them.
+- Priority pros get their 5-minute head start on the visit offer too ("You have a 5-minute head start on your quote visit offer!").
+
+## 2026-12-29 — "Another provider was selected" (all jobs)
+- When the homeowner's chosen pro confirms a job, every other pro who bid, or offered a quote visit, is told: **"Thanks for your bid. Unfortunately, another provider was selected for this job."** (A pro who only offered a visit gets "Thanks for your interest".) It replaces the earlier "A job you bid on was booked" wording. Nobody is told before the chosen pro confirms, because if they don't confirm in time the homeowner can still pick another bid.
+
+## 2026-12-29 — Painting added
+- New service **Painting** (gray examples: "Rooms, ceilings, trim, cabinets, exterior, fences and decks"). Optional tap-to-answer questions: Inside or outside? · What needs painting? (walls, ceilings, trim/baseboards, doors, cabinets, siding, fence or deck: pick several) · How many rooms? · Home size (shared with House cleaning, so a saved home fills it in) · Stories (outside) · Paint (painter supplies / I have it / not sure). In-person quotes allowed. No Texas state license is needed for painters.
+- **Roofing** is suggested next (in-person quotes only, insurance required). **Plumbing** waits until there's a license check (Texas requires a TSBPE license). Both are still on hold until the owner says go.
+
+## 2026-12-29 — Card fee lowered to 3%
+- **HomeHire's fee is now 3% of card payments made through HomeHire** (was 10%), for marketplace and CRM jobs alike. Still **no fee on cash, Venmo, Cash App or check**. Stripe's processing fee is still paid by the pro. A refund still returns HomeHire's fee.
+- Applies to card payments started from now on; payments already made keep the fee they were charged. The rate is the admin setting `card_fee_bps` (now 300), which the Admin → Payments page can change. The Terms, provider payment terms, FAQ, plans page, admin dashboard and marketing sheets now say 3%. The growth plan's card-fee income now uses 3%.

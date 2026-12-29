@@ -14,7 +14,7 @@ import { requireRole } from "@/lib/auth";
 import { jobStatus } from "@/lib/crm/labels";
 import { uuid } from "@/lib/crm/schemas";
 import { formatDate, formatDateTime, formatMoney } from "@/lib/format";
-import { getThread, signedRequestPhotos } from "@/lib/marketplace/queries";
+import { getCustomerQuoteVisits, getThread, signedRequestPhotos } from "@/lib/marketplace/queries";
 import type { BidCardData, CustomerBooking } from "@/lib/marketplace/types";
 import { createClient } from "@/lib/supabase/server";
 import { LiveRefresh } from "@/components/marketplace/live-refresh";
@@ -59,6 +59,7 @@ export default async function CustomerRequestPage({ params, searchParams }: Page
   const bids = (bidsJson ?? []) as unknown as BidCardData[];
   const booking = bookingJson as unknown as CustomerBooking | null;
   const thread = booking ? await getThread(booking.id) : [];
+  const { visits, quoteThreads } = await getCustomerQuoteVisits(req);
   const pendingChange = booking?.change_orders.find((c) => c.status === "pending");
 
   return (
@@ -67,14 +68,16 @@ export default async function CustomerRequestPage({ params, searchParams }: Page
         <Link href="/customer/requests" className="text-sm text-muted-foreground hover:text-foreground">← My requests</Link>
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-semibold tracking-tight">{req.service_categories?.name}</h1>
-          {statusBadge[status]}
+          {req.in_person_quote && status === "open" ? <Badge tone="primary">In-person quote</Badge> : statusBadge[status]}
         </div>
         <p className="text-sm text-muted-foreground">Posted {formatDate(req.created_at, TZ)} · {timingLabel(req.timing)}{req.preferred_date ? ` (${formatDate(req.preferred_date)})` : ""}</p>
       </div>
 
       {posted && req.status === "open" ? (
         <Alert tone="success" className="mb-6">
-          Your job is posted. Nearby providers have been notified, and you&apos;ll see their bids here. We&apos;ll also notify you in HomeHire.
+          {req.in_person_quote
+            ? <>Your job is posted. Nearby pros have been told you want an in-person quote; their offers to come out appear here. We&apos;ll also notify you in HomeHire.</>
+            : <>Your job is posted. Nearby providers have been notified, and you&apos;ll see their bids here. We&apos;ll also notify you in HomeHire.</>}
         </Alert>
       ) : null}
 
@@ -84,7 +87,7 @@ export default async function CustomerRequestPage({ params, searchParams }: Page
           {(req.status === "open" && !expired) || req.status === "pending" ? (
             <>
               <LiveRefresh everyMs={4000} />
-              <JobCard req={req} bids={bids} booking={booking} thread={thread} userId={user.id} />
+              <JobCard req={req} bids={bids} booking={booking} thread={thread} userId={user.id} visits={visits} quoteThreads={quoteThreads} />
             </>
           ) : null}
           {status === "expired" ? <Alert tone="info">This request expired without a booking. You can post it again any time.</Alert> : null}

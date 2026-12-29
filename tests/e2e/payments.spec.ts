@@ -90,7 +90,7 @@ test.describe("subscription required for providers", () => {
   });
 });
 
-test.describe("card payments with HomeHire's 10% fee", () => {
+test.describe("card payments with HomeHire's 3% fee", () => {
   test("connect Stripe → card link → customer pays → verified webhook → paid → refund", async ({ page, browser }) => {
     test.setTimeout(120_000);
     await stubStripePages(page);
@@ -131,7 +131,7 @@ test.describe("card payments with HomeHire's 10% fee", () => {
     await expect(page.getByText(/Payment link sent/)).toBeVisible();
     const invoiceId = new URL(page.url()).pathname.split("/").pop()!;
     const { data: request } = await db().from("payment_requests").select("checkout_session_id, amount_cents, application_fee_cents, stripe_account_id").eq("invoice_id", invoiceId).single();
-    expect(request).toMatchObject({ amount_cents: 12000, application_fee_cents: 1200, stripe_account_id: acct.stripe_account_id });
+    expect(request).toMatchObject({ amount_cents: 12000, application_fee_cents: 360, stripe_account_id: acct.stripe_account_id });
 
     // 4. The customer opens the invoice link and taps Pay by card (no sign-in).
     const link = await page.getByLabel("Customer link").inputValue();
@@ -168,7 +168,7 @@ test.describe("card payments with HomeHire's 10% fee", () => {
     await anon.close();
 
     await page.goto("/provider/payments");
-    await expect(page.getByRole("cell", { name: "$12.00" })).toBeVisible(); // HomeHire's 10% fee
+    await expect(page.getByRole("cell", { name: "$3.60" })).toBeVisible(); // HomeHire's 3% fee
 
     // 7. Refund (HomeHire's fee refunded too), confirmed by Stripe's webhook.
     page.once("dialog", (d) => d.accept());
@@ -251,7 +251,7 @@ test.describe("marketplace completion payment (Blueprint §18)", () => {
     const { data: inv } = await admin.from("invoices").select("id, status, total_cents, source").eq("job_id", booking!.job_id!).single();
     expect(inv).toMatchObject({ status: "sent", total_cents: 8000, source: "marketplace" });
     const { data: pr } = await admin.from("payment_requests").select("checkout_session_id, application_fee_cents").eq("invoice_id", inv!.id).single();
-    expect(pr?.application_fee_cents).toBe(800);
+    expect(pr?.application_fee_cents).toBe(240); // HomeHire's 3% fee
 
     // Stripe confirms the card payment.
     const res = await sendWebhook(page, {

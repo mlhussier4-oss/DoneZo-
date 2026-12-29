@@ -12,7 +12,7 @@ import { PushToggle } from "@/components/push/push-toggle";
 import { requireRole } from "@/lib/auth";
 import { isPast } from "@/lib/crm/time";
 import { formatMoney } from "@/lib/format";
-import { getThread } from "@/lib/marketplace/queries";
+import { getCustomerQuoteVisits, getThread } from "@/lib/marketplace/queries";
 import type { BidCardData, CustomerBooking } from "@/lib/marketplace/types";
 import { createClient } from "@/lib/supabase/server";
 import { JobCard, type LiveRequest } from "./job-card";
@@ -26,7 +26,7 @@ export default async function CustomerHomePage({ searchParams }: PageProps<"/cus
   const supabase = await createClient();
   const [{ data: reqs }, { data: invoices }, { data: record }] = await Promise.all([
     supabase.from("service_requests")
-      .select("id, status, description, timing, created_at, expires_at, zip, service_categories(name, icon)")
+      .select("id, status, description, timing, created_at, expires_at, zip, in_person_quote, service_categories(name, icon)")
       .eq("customer_id", user.id).in("status", ["open", "pending", "booked"])
       .order("created_at", { ascending: false }).limit(10),
     supabase.rpc("customer_invoices"),
@@ -42,7 +42,8 @@ export default async function CustomerHomePage({ searchParams }: PageProps<"/cus
     ]);
     const booking = bookingJson as unknown as CustomerBooking | null;
     const thread = booking && booking.status !== "canceled" ? await getThread(booking.id) : [];
-    return { req, bids: (bidsJson ?? []) as unknown as BidCardData[], booking, thread };
+    const { visits, quoteThreads } = await getCustomerQuoteVisits(req);
+    return { req, bids: (bidsJson ?? []) as unknown as BidCardData[], booking, thread, visits, quoteThreads };
   }));
   // Booked jobs stay here until the work is done and rated; after that they live under "All my jobs".
   const current = jobs.filter((j) => j.req.status !== "booked" || j.booking?.status === "active"
@@ -85,7 +86,7 @@ export default async function CustomerHomePage({ searchParams }: PageProps<"/cus
       ) : null}
       {current.length ? (
         <div className="space-y-6">
-          {current.map((j) => <JobCard key={j.req.id} req={j.req} bids={j.bids} booking={j.booking} thread={j.thread} userId={user.id} />)}
+          {current.map((j) => <JobCard key={j.req.id} req={j.req} bids={j.bids} booking={j.booking} thread={j.thread} userId={user.id} visits={j.visits} quoteThreads={j.quoteThreads} />)}
         </div>
       ) : (
         <EmptyState icon={ClipboardList} title="No jobs in progress" action={<Link href="/post-job" className={buttonVariants({ size: "sm" })}>Post a job</Link>}>

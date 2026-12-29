@@ -27,6 +27,7 @@ const requestSchema = z
     zip: z.string().regex(/^\d{5}$/, "Enter a 5-digit ZIP code."),
     photoCount: z.number().int().min(1, "Add at least one photo of the job.").max(10),
     againFrom: z.string().uuid().nullable().optional(),
+    inPersonQuote: z.boolean().optional(),
   })
   .refine((v) => v.timing !== "specific_date" || v.preferredDate, { message: "Choose a date.", path: ["preferredDate"] });
 
@@ -51,6 +52,8 @@ export async function createRequest(input: NewRequest): Promise<{ ok: true; id: 
     timing: v.timing,
     preferred_date: v.timing === "specific_date" ? v.preferredDate : null,
     zip: v.zip,
+    // Only services that offer it (Artificial turf) accept this; the database checks.
+    in_person_quote: v.inPersonQuote ?? false,
   });
   if (error) return { ok: false, message: dbErrorMessage(error, "Could not post your job. Please try again.") };
   // Book again: invite the pro from the earlier job (the database checks it's this customer's finished job).

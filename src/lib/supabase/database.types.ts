@@ -835,6 +835,52 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"quote_messages": {
+                  Row: {
+                    "body": string,"created_at": string,"id": string,"sender_id": string,"visit_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"created_at"?: string,"id"?: string,"sender_id"?: string,"visit_id": string
+                  }
+                  Update: {
+                    "body"?: string,"created_at"?: string,"id"?: string,"sender_id"?: string,"visit_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "quote_messages_visit_id_fkey"
+      columns: ["visit_id"]
+isOneToOne: false
+      referencedRelation: "quote_visits"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"quote_visits": {
+                  Row: {
+                    "availability": string,"business_id": string,"created_at": string,"created_by": string | null,"id": string,"invited_at": string | null,"note": string | null,"request_id": string,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "availability": string,"business_id": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"invited_at"?: string | null,"note"?: string | null,"request_id": string,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "availability"?: string,"business_id"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"invited_at"?: string | null,"note"?: string | null,"request_id"?: string,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "quote_visits_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "quote_visits_request_id_fkey"
+      columns: ["request_id"]
+isOneToOne: false
+      referencedRelation: "service_requests"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"recurring_schedules": {
                   Row: {
                     "address_id": string | null,"business_id": string,"category_id": string | null,"created_at": string,"created_by": string | null,"customer_id": string,"default_assignee": string | null,"description": string | null,"duration_minutes": number,"end_date": string | null,"frequency": Database["public"]['Enums']["recurrence_frequency"],"generated_through": string | null,"id": string,"interval_days": number | null,"price_cents": number,"start_date": string,"start_time": string,"status": Database["public"]['Enums']["recurrence_status"],"title": string,"updated_at": string
@@ -1031,14 +1077,14 @@ isOneToOne: false
                   ]
                 },"service_categories": {
                   Row: {
-                    "created_at": string,"default_on": boolean,"description": string | null,"icon": string,"id": string,"is_active": boolean,"name": string,"slug": string,"sort_order": number,"updated_at": string
+                    "allows_in_person_quote": boolean,"created_at": string,"default_on": boolean,"description": string | null,"icon": string,"id": string,"is_active": boolean,"name": string,"slug": string,"sort_order": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"default_on"?: boolean,"description"?: string | null,"icon"?: string,"id"?: string,"is_active"?: boolean,"name": string,"slug": string,"sort_order"?: number,"updated_at"?: string
+                    "allows_in_person_quote"?: boolean,"created_at"?: string,"default_on"?: boolean,"description"?: string | null,"icon"?: string,"id"?: string,"is_active"?: boolean,"name": string,"slug": string,"sort_order"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"default_on"?: boolean,"description"?: string | null,"icon"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"slug"?: string,"sort_order"?: number,"updated_at"?: string
+                    "allows_in_person_quote"?: boolean,"created_at"?: string,"default_on"?: boolean,"description"?: string | null,"icon"?: string,"id"?: string,"is_active"?: boolean,"name"?: string,"slug"?: string,"sort_order"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -1071,14 +1117,14 @@ isOneToOne: true
                   ]
                 },"service_requests": {
                   Row: {
-                    "booked_at": string | null,"canceled_at": string | null,"category_id": string,"created_at": string,"customer_id": string,"description": string,"details": NonNullable<Json>,"expires_at": string,"head_start_until": string | null,"id": string,"invited_business_id": string | null,"others_notified_at": string | null,"preferred_date": string | null,"status": Database["public"]['Enums']["request_status"],"timing": Database["public"]['Enums']["request_timing"],"updated_at": string,"zip": string
+                    "booked_at": string | null,"canceled_at": string | null,"category_id": string,"created_at": string,"customer_id": string,"description": string,"details": NonNullable<Json>,"expires_at": string,"head_start_until": string | null,"id": string,"in_person_quote": boolean,"invited_business_id": string | null,"others_notified_at": string | null,"preferred_date": string | null,"status": Database["public"]['Enums']["request_status"],"timing": Database["public"]['Enums']["request_timing"],"updated_at": string,"zip": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "booked_at"?: string | null,"canceled_at"?: string | null,"category_id": string,"created_at"?: string,"customer_id"?: string,"description": string,"details"?: NonNullable<Json>,"expires_at"?: string,"head_start_until"?: string | null,"id"?: string,"invited_business_id"?: string | null,"others_notified_at"?: string | null,"preferred_date"?: string | null,"status"?: Database["public"]['Enums']["request_status"],"timing": Database["public"]['Enums']["request_timing"],"updated_at"?: string,"zip": string
+                    "booked_at"?: string | null,"canceled_at"?: string | null,"category_id": string,"created_at"?: string,"customer_id"?: string,"description": string,"details"?: NonNullable<Json>,"expires_at"?: string,"head_start_until"?: string | null,"id"?: string,"in_person_quote"?: boolean,"invited_business_id"?: string | null,"others_notified_at"?: string | null,"preferred_date"?: string | null,"status"?: Database["public"]['Enums']["request_status"],"timing": Database["public"]['Enums']["request_timing"],"updated_at"?: string,"zip": string
                   }
                   Update: {
-                    "booked_at"?: string | null,"canceled_at"?: string | null,"category_id"?: string,"created_at"?: string,"customer_id"?: string,"description"?: string,"details"?: NonNullable<Json>,"expires_at"?: string,"head_start_until"?: string | null,"id"?: string,"invited_business_id"?: string | null,"others_notified_at"?: string | null,"preferred_date"?: string | null,"status"?: Database["public"]['Enums']["request_status"],"timing"?: Database["public"]['Enums']["request_timing"],"updated_at"?: string,"zip"?: string
+                    "booked_at"?: string | null,"canceled_at"?: string | null,"category_id"?: string,"created_at"?: string,"customer_id"?: string,"description"?: string,"details"?: NonNullable<Json>,"expires_at"?: string,"head_start_until"?: string | null,"id"?: string,"in_person_quote"?: boolean,"invited_business_id"?: string | null,"others_notified_at"?: string | null,"preferred_date"?: string | null,"status"?: Database["public"]['Enums']["request_status"],"timing"?: Database["public"]['Enums']["request_timing"],"updated_at"?: string,"zip"?: string
                   }
                   Relationships: [
                     {
@@ -1428,7 +1474,8 @@ isOneToOne: false
       } },
 "admin_upsert_service_category":
 { Args: { "p_description": string,"p_icon": string,"p_id": string,"p_is_active": boolean,"p_name": string,"p_slug": string,"p_sort_order": number }; Returns: {
-              "created_at": string,
+              "allows_in_person_quote": boolean,
+"created_at": string,
 "default_on": boolean,
 "description": string | null,
 "icon": string,
@@ -1533,6 +1580,7 @@ isOneToOne: false
 "expires_at": string,
 "head_start_until": string | null,
 "id": string,
+"in_person_quote": boolean,
 "invited_business_id": string | null,
 "others_notified_at": string | null,
 "preferred_date": string | null,
@@ -1796,6 +1844,25 @@ isOneToOne: false
 "invite_past_provider":
 { Args: { "p_new_request": string,"p_past_request": string }; Returns: boolean
                            },
+"invite_quote_visit":
+{ Args: { "p_visit_id": string }; Returns: {
+              "availability": string,
+"business_id": string,
+"created_at": string,
+"created_by": string | null,
+"id": string,
+"invited_at": string | null,
+"note": string | null,
+"request_id": string,
+"status": string,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "quote_visits"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "invoice_for_payment":
 { Args: { "p_token": string }; Returns: {
               "balance_cents": number,"business_id": string,"business_name": string,"invoice_id": string,"number": number,"source": Database["public"]['Enums']["job_source"],"status": Database["public"]['Enums']["invoice_status"],"stripe_account_id": string,"stripe_status": Database["public"]['Enums']["stripe_account_status"]
@@ -1836,7 +1903,7 @@ isOneToOne: false
                            },
 "marketplace_feed":
 { Args: Record<PropertyKey, never>; Returns: {
-              "category_icon": string,"category_name": string,"created_at": string,"customer": Json,"description": string,"details": Json,"expires_at": string,"head_start_until": string,"id": string,"miles": number,"my_bid_cents": number,"my_bid_status": Database["public"]['Enums']["bid_status"],"photo_count": number,"preferred_date": string,"timing": Database["public"]['Enums']["request_timing"],"zip": string
+              "category_icon": string,"category_name": string,"created_at": string,"customer": Json,"description": string,"details": Json,"expires_at": string,"head_start_until": string,"id": string,"in_person_quote": boolean,"miles": number,"my_bid_cents": number,"my_bid_status": Database["public"]['Enums']["bid_status"],"my_visit_status": string,"photo_count": number,"preferred_date": string,"timing": Database["public"]['Enums']["request_timing"],"zip": string
             }[]
                            },
 "marketplace_request_detail":
@@ -1868,8 +1935,36 @@ isOneToOne: false
 "notify_business":
 { Args: { "p_body": string,"p_business_id": string,"p_kind": string,"p_link": string,"p_title": string }; Returns: undefined
                            },
+"offer_quote_visit":
+{ Args: { "p_availability": string,"p_business_id": string,"p_note": string,"p_request_id": string }; Returns: {
+              "availability": string,
+"business_id": string,
+"created_at": string,
+"created_by": string | null,
+"id": string,
+"invited_at": string | null,
+"note": string | null,
+"request_id": string,
+"status": string,
+"updated_at": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "quote_visits"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "plan_has_feature":
 { Args: { "p_business_id": string,"p_feature": string }; Returns: boolean
+                           },
+"quote_chat_open":
+{ Args: { "p_visit_id": string }; Returns: boolean
+                           },
+"quote_visit_invited":
+{ Args: { "p_business_id": string,"p_request_id": string }; Returns: boolean
+                           },
+"quote_visit_party":
+{ Args: { "p_visit_id": string }; Returns: string
                            },
 "record_cancellation_strike":
 { Args: { "p_booking": string,"p_business": string,"p_customer": string,"p_party": string,"p_report"?: string,"p_source": string }; Returns: undefined
@@ -1921,6 +2016,9 @@ isOneToOne: false
                            },
 "request_eligible_businesses":
 { Args: { "p_category": string,"p_review": boolean,"p_zip": string }; Returns: string[]
+                           },
+"request_quote_visits":
+{ Args: { "p_request_id": string }; Returns: Json
                            },
 "request_repeat":
 { Args: { "p_booking_id": string,"p_first_date": string,"p_frequency": string,"p_visits": number }; Returns: {
@@ -2123,6 +2221,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"withdraw_quote_visit":
+{ Args: { "p_visit_id": string }; Returns: undefined
+                           },
 "zip_in_service_area":
 { Args: { "p_zip": string }; Returns: boolean
                            }

@@ -26,7 +26,7 @@ async function paymentRequest(p: Provider, invoiceId: string, amount: number) {
   const session = `cs_test_${crypto.randomUUID().replaceAll("-", "")}`;
   const { error } = await adminClient().from("payment_requests").insert({
     business_id: p.businessId, invoice_id: invoiceId, stripe_account_id: "acct_test123", checkout_session_id: session,
-    checkout_url: "https://checkout.stripe.com/c/pay/test", amount_cents: amount, application_fee_cents: Math.round(amount * 0.1),
+    checkout_url: "https://checkout.stripe.com/c/pay/test", amount_cents: amount, application_fee_cents: Math.round(amount * 0.03),
   });
   if (error) throw error;
   return session;
@@ -85,7 +85,7 @@ describe("paid access", () => {
 });
 
 describe("Stripe-verified payments", () => {
-  it("a paid Checkout Session records a verified card payment with HomeHire's 10% fee, once", async () => {
+  it("a paid Checkout Session records a verified card payment with HomeHire's 3% fee, once", async () => {
     const p = await provider();
     const { invoiceId, jobId } = await sentInvoice(p, 10000);
     const session = await paymentRequest(p, invoiceId, 10000);
@@ -98,7 +98,7 @@ describe("Stripe-verified payments", () => {
     expect(second.data).toBe(first.data);
 
     const { data: records } = await p.client.from("payment_records").select("method, verification, amount_cents, application_fee_cents").eq("invoice_id", invoiceId);
-    expect(records).toEqual([{ method: "card", verification: "stripe_verified", amount_cents: 10000, application_fee_cents: 1000 }]);
+    expect(records).toEqual([{ method: "card", verification: "stripe_verified", amount_cents: 10000, application_fee_cents: 300 }]);
     expect((await p.client.from("invoices").select("status").eq("id", invoiceId).single()).data?.status).toBe("paid");
     expect((await p.client.from("payment_requests").select("status").eq("checkout_session_id", session).single()).data?.status).toBe("paid");
     // "Mark Complete & Send Payment" left the job awaiting payment; the verified payment completes it.
@@ -165,12 +165,12 @@ describe("Stripe-verified payments", () => {
 });
 
 describe("platform fee setting", () => {
-  it("is 10% by default, readable by everyone and changeable only by admins (logged)", async () => {
-    expect((await anonClient().from("platform_settings").select("card_fee_bps").single()).data?.card_fee_bps).toBe(1000);
+  it("is 3% by default (owner decision 2026-12-29), readable by everyone and changeable only by admins (logged)", async () => {
+    expect((await anonClient().from("platform_settings").select("card_fee_bps").single()).data?.card_fee_bps).toBe(300);
     const p = await provider();
     expect((await p.client.rpc("admin_set_card_fee", { p_bps: 0 })).error).not.toBeNull();
     const admin = await createAdmin();
-    expect((await admin.client.rpc("admin_set_card_fee", { p_bps: 1000 })).error).toBeNull();
+    expect((await admin.client.rpc("admin_set_card_fee", { p_bps: 300 })).error).toBeNull();
     const { data: log } = await admin.client.from("admin_audit_log").select("action").eq("action", "platform.card_fee");
     expect(log!.length).toBeGreaterThan(0);
   });

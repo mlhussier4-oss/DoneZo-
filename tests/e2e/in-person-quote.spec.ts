@@ -1,0 +1,118 @@
+/**
+ * In-person quotes (owner request 2026-12-29), clicked through as a homeowner and a pro:
+ * the homeowner asks for an in-person quote on a painting job; the pro sees the banner, can't bid, offers a visit;
+ * the homeowner invites them, a chat opens, and after the "visit" the pro sends a sealed price.
+ */
+import { expect, test, type Page } from "@playwright/test";
+import { randomUUID } from "node:crypto";
+import { createCustomer, serviceClient, uniqueEmail } from "./helpers";
+import { PAYMENT_TERMS_VERSION } from "../../src/config/legal";
+
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
+const ZIP = "78653";
+
+async function makePainter() {
+  const db = serviceClient();
+  const email = uniqueEmail("painter"), password = `Pw-${randomUUID()}1`;
+  const name = `Brush ${randomUUID().slice(0, 4)} Painting`;
+  // Priority, so the 5-minute head start never delays this test.
+  const { data, error } = await db.auth.admin.createUser({ email, password, email_confirm: true,
+    user_metadata: { role: "provider", business_name: name, full_name: "Pat", marketplace_enabled: true, plan: "priority", payment_terms_version: PAYMENT_TERMS_VERSION } });
+  if (error) throw error;
+  const { data: m } = await db.from("business_members").select("business_id").eq("user_id", data.user.id).single();
+  await db.from("business_subscriptions").upsert({ business_id: m!.business_id, status: "active" });
+  await db.from("businesses").update({ home_zip: ZIP, service_radius_miles: 5 }).eq("id", m!.business_id);
+  const { data: cat } = await db.from("service_categories").select("id").eq("slug", "painting").single();
+  await db.from("provider_categories").upsert({ business_id: m!.business_id, category_id: cat!.id }, { ignoreDuplicates: true });
+  return { email, password, name };
+}
+
+async function signIn(page: Page, who: { email: string; password: string }, tab: "Customer" | "Provider or admin") {
+  await page.goto("/login");
+  await page.getByRole("tab", { name: tab }).click();
+  await page.getByLabel("Email").fill(who.email);
+  await page.getByLabel("Password").fill(who.password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith("/login"));
+}
+
+test("in-person quote: banner for pros, visit offer, homeowner invite, private chat, then a sealed price", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const painter = await makePainter();
+  const homeowner = await createCustomer(uniqueEmail("paint-cust"), "Jordan");
+  const description = `Repaint the whole downstairs ${randomUUID().slice(0, 6)}`;
+
+  // Homeowner posts a painting job and asks for an in-person quote.
+  const home = await (await browser.newContext()).newPage();
+  await signIn(home, homeowner, "Customer");
+  await home.goto("/post-job");
+  const tile = home.getByRole("button", { name: /^Painting/ });
+  await expect(tile).toContainText("Rooms, ceilings, trim");
+  await tile.click();
+  await home.getByTestId("request-photos").setInputFiles({ name: "room.png", mimeType: "image/png", buffer: PNG });
+  await expect(home.getByRole("button", { name: "Continue" })).toBeEnabled({ timeout: 20_000 });
+  await home.getByRole("button", { name: "Continue" }).click();
+  await home.getByLabel("What needs to be done?").fill(description);
+  await home.getByRole("button", { name: "Interior", exact: true }).click();
+  await home.getByRole("button", { name: "Walls" }).click();
+  await home.getByRole("button", { name: "Ceilings" }).click();
+  await home.getByRole("button", { name: "4–6 rooms" }).click();
+  await home.getByRole("button", { name: "Painter supplies paint" }).click();
+  await home.getByRole("radio", { name: "Request an in-person quote" }).click();
+  await expect(home.getByRole("radio", { name: "Request an in-person quote" })).toHaveAttribute("aria-checked", "true");
+  await home.getByRole("button", { name: "Continue" }).click();
+  await home.getByRole("radio", { name: "Later this week" }).click();
+  await home.getByRole("button", { name: "Continue" }).click();
+  await home.getByLabel("ZIP code", { exact: true }).fill(ZIP);
+  await home.getByRole("button", { name: "Continue" }).click();
+  await expect(home.getByText("In-person quote: pros offer to come look first")).toBeVisible();
+  await home.getByRole("button", { name: "Post job" }).click();
+  await expect(home.getByTestId("quote-visits")).toBeVisible({ timeout: 15_000 });
+  await expect(home.getByText("Waiting for pros.")).toBeVisible();
+
+  // The pro sees the banner on the job board and can only offer a visit.
+  const pro = await (await browser.newContext()).newPage();
+  await signIn(pro, painter, "Provider or admin");
+  await pro.goto("/provider/marketplace");
+  const card = pro.getByRole("listitem").filter({ hasText: description });
+  await expect(card.getByTestId("in-person-banner")).toContainText("In-person quote requested");
+  await expect(card.getByTestId("head-start")).toContainText("head start on your quote visit offer!");
+  await pro.goto((await card.getByRole("link").first().getAttribute("href"))!);
+  await expect(pro.getByRole("heading", { name: "Offer a quote visit" })).toBeVisible();
+  await expect(pro.getByLabel("Your price ($)")).toHaveCount(0);
+  await pro.getByLabel("When you can come out to look").fill("Weekday evenings after 5");
+  await pro.getByRole("button", { name: "Offer a quote visit" }).click();
+  await expect(pro.getByText("Offer sent.")).toBeVisible();
+
+  // The homeowner sees the offer (with Quick look) and invites the pro out; a private chat opens.
+  await home.reload();
+  const offer = home.getByTestId("quote-visit-card").filter({ hasText: painter.name });
+  await expect(offer).toContainText("Weekday evenings after 5");
+  await expect(offer.getByTestId("quick-look")).toBeVisible();
+  await offer.getByRole("button", { name: `Invite ${painter.name} out` }).click();
+  const homeChat = home.getByTestId("quote-chat");
+  await expect(homeChat).toBeVisible();
+  await homeChat.getByPlaceholder(`Message ${painter.name}`).fill("Could you come Tuesday at 6?");
+  await homeChat.getByRole("button", { name: "Send" }).click();
+  await expect(homeChat.getByText("Could you come Tuesday at 6?")).toBeVisible();
+
+  // The pro gets the chat, replies, and after the visit sends a sealed price.
+  await pro.reload();
+  const proChat = pro.getByTestId("quote-chat");
+  await expect(proChat.getByText("Could you come Tuesday at 6?")).toBeVisible();
+  await proChat.getByPlaceholder("Message Jordan").fill("Tuesday at 6 works. See you then!");
+  await proChat.getByRole("button", { name: "Send" }).click();
+  await expect(proChat.getByText("Tuesday at 6 works. See you then!")).toBeVisible();
+  await expect(pro.getByRole("heading", { name: "Send your price after the visit" })).toBeVisible();
+  await pro.getByLabel("Your price ($)").fill("2400");
+  await pro.getByLabel("What's included").fill("Walls and ceilings in 5 rooms, 2 coats, paint included");
+  await pro.getByLabel("When you can do it").fill("Next Monday to Wednesday");
+  await pro.getByRole("button", { name: "Send bid" }).click();
+  await expect(pro.getByText(/Bid sent/)).toBeVisible();
+
+  // The homeowner sees the reply and the price, ready to choose.
+  await home.reload();
+  await expect(home.getByText("Tuesday at 6 works. See you then!")).toBeVisible();
+  await expect(home.getByText("Prices after the visit (1)")).toBeVisible();
+  await expect(home.getByTestId("bid-card").filter({ hasText: "$2,400" })).toBeVisible();
+});

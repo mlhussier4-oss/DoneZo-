@@ -34,10 +34,10 @@ export default async function AdminPaymentsPage() {
         <StatTile label="Active subscriptions" value={String(active.length)} context={`${formatMoney(active.reduce((sum, s) => sum + (s.businesses?.plans?.price_cents ?? 0), 0))} / month · ${active.filter((s) => s.businesses?.plans?.price_cents === 1999).length} Pro, ${active.filter((s) => s.businesses?.plans?.price_cents === 999).length} Basic`} />
         <StatTile label="Card volume" value={formatMoney(cardVolume)} context="after refunds, last 200 payments" />
         <StatTile label="HomeHire card fees" value={formatMoney(feesEarned)} context="after refunds" />
-        <StatTile label="Card fee rate" value={`${(settings?.card_fee_bps ?? 1000) / 100}%`} />
+        <StatTile label="Card fee rate" value={`${(settings?.card_fee_bps ?? 300) / 100}%`} />
       </div>
       <Card className="mt-6">
-        <CardContent><FeeForm percent={(settings?.card_fee_bps ?? 1000) / 100} /></CardContent>
+        <CardContent><FeeForm percent={(settings?.card_fee_bps ?? 300) / 100} /></CardContent>
       </Card>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Card className="overflow-x-auto">

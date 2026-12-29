@@ -1,4 +1,4 @@
-import { Boxes, Car, Droplets, LandPlot, PawPrint, Sparkles, Sprout, Truck, Wrench, type LucideIcon } from "lucide-react";
+import { Boxes, Car, Droplets, LandPlot, PaintRoller, PawPrint, Sparkles, Sprout, Truck, Wrench, type LucideIcon } from "lucide-react";
 
 const icons: Record<string, LucideIcon> = {
   truck: Truck,
@@ -9,6 +9,7 @@ const icons: Record<string, LucideIcon> = {
   droplets: Droplets,
   sparkles: Sparkles,
   "land-plot": LandPlot,
+  "paint-roller": PaintRoller,
   wrench: Wrench,
 };
 

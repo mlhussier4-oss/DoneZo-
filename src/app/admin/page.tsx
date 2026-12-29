@@ -65,7 +65,7 @@ export default async function AdminDashboardPage({ searchParams }: PageProps<"/a
 
       <section aria-label="Money and support" className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatTile label="Card payments (30 days)" value={formatMoney(d.card_volume_30d_cents)} context="paid through HomeHire" href="/admin/payments" />
-        <StatTile label="Your 10% fees (30 days)" value={formatMoney(d.card_fees_30d_cents)} />
+        <StatTile label="Your 3% fees (30 days)" value={formatMoney(d.card_fees_30d_cents)} />
         <StatTile label="Bids (7 days)" value={String(d.bids_7d)} />
         <StatTile label="Open support reports" value={String(d.open_reports)} href="/admin/reports" />
       </section>

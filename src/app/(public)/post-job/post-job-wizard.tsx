@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { cancelRequest } from "../../customer/requests/actions";
 import { checkZip, createRequest, registerRequestPhotos } from "./actions";
 
-type Category = { id: string; slug: string; name: string; icon: string; description: string | null };
+type Category = { id: string; slug: string; name: string; icon: string; description: string | null; allows_in_person_quote?: boolean };
 type Photo = { file: File; url: string };
 
 const STEPS = ["Service", "Photos", "Details", "Timing", "Location", "Review"] as const;
@@ -49,6 +49,8 @@ export function PostJobWizard({
   const [timing, setTiming] = useState<Timing | "">("");
   const [preferredDate, setPreferredDate] = useState("");
   const [zip, setZip] = useState(again?.zip ?? home?.zip ?? "");
+  const [inPerson, setInPerson] = useState(false);
+  const inPersonQuote = inPerson && Boolean(category?.allows_in_person_quote);
   const [error, setError] = useState<string>();
   const [status, setStatus] = useState<string>();
   const [pending, start] = useTransition();
@@ -95,6 +97,7 @@ export function PostJobWizard({
       zip: zip.trim(),
       photoCount: photos.length,
       againFrom: again?.id ?? null,
+      inPersonQuote,
     });
     if (!result.ok) { setStatus(undefined); setError(result.message); return; }
 
@@ -219,7 +222,7 @@ export function PostJobWizard({
           <StepHint>Write a sentence or two and answer the questions, then tap Continue.</StepHint>
           <Field label="What needs to be done?" htmlFor="description" hint="A sentence or two is plenty.">
             <Textarea id="description" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} autoFocus
-              placeholder={category?.slug === "turf-installation" ? "E.g. backyard, about 20 x 30 ft, pet-friendly, gate on the left side" : category?.slug === "misc" ? "E.g. assemble a bookshelf, hang curtains, or clean out the gutters" : category?.slug === "moving" ? "E.g. 2-bedroom apartment: couch, bed, dresser and about 20 boxes" : category?.slug === "junk-removal" ? "E.g. old couch and a mattress in the garage" : "E.g. front and back yard, about a quarter acre"} />
+              placeholder={category?.slug === "painting" ? "E.g. living room and hallway walls, light gray, a few nail holes to patch" : category?.slug === "turf-installation" ? "E.g. backyard, about 20 x 30 ft, pet-friendly, gate on the left side" : category?.slug === "misc" ? "E.g. assemble a bookshelf, hang curtains, or clean out the gutters" : category?.slug === "moving" ? "E.g. 2-bedroom apartment: couch, bed, dresser and about 20 boxes" : category?.slug === "junk-removal" ? "E.g. old couch and a mattress in the garage" : "E.g. front and back yard, about a quarter acre"} />
           </Field>
           {(categoryQuestions[category?.slug ?? ""] ?? []).map((q) => q.text ? (
             <Field key={q.key} label={`${q.label} (optional)`} htmlFor={`q-${q.key}`}
@@ -260,6 +263,25 @@ export function PostJobWizard({
               </div>
             </fieldset>
           ))}
+          {category?.allows_in_person_quote ? (
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-medium">How do you want prices?</legend>
+              <div className="grid gap-2">
+                {([
+                  [false, "Get bids from my photos", "Pros send prices from your photos and answers. Fastest for smaller jobs."],
+                  [true, "Request an in-person quote", "Pros offer to come look first. You invite the ones you want and chat to set a time; they send their price after the visit. Best for big jobs."],
+                ] as const).map(([value, label, note]) => (
+                  <button key={label} type="button" role="radio" aria-checked={inPerson === value} aria-label={label}
+                    aria-describedby={`price-way-${value}`} onClick={() => setInPerson(value)}
+                    className={cn("min-h-11 cursor-pointer rounded-lg border px-4 py-2.5 text-left text-sm font-medium",
+                      inPerson === value ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card hover:bg-muted")}>
+                    {label}
+                    <span id={`price-way-${value}`} className={cn("mt-0.5 block text-xs leading-snug font-normal", inPerson === value ? "text-white/75" : "text-muted-foreground/80")}>{note}</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
         </section>
       ) : null}
 
@@ -302,12 +324,15 @@ export function PostJobWizard({
       {step === 5 ? (
         <section className="space-y-5">
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Review and post</h1>
-          <StepHint>Check everything and tap Post job. Nearby pros are notified right away, and their bids show up on your dashboard.</StepHint>
+          <StepHint>{inPersonQuote
+            ? "Check everything and tap Post job. Nearby pros are notified right away; their offers to come out show up on your dashboard, and you choose who to invite."
+            : "Check everything and tap Post job. Nearby pros are notified right away, and their bids show up on your dashboard."}</StepHint>
           <dl className="divide-y divide-border rounded-lg border border-border bg-card text-sm">
             {[
               ["Service", category?.name, 0],
               ["Photos", photos.length ? `${photos.length} added` : "None", 1],
               ["Details", [description, ...Object.values(details)].filter(Boolean).join(" · "), 2],
+              ...(inPersonQuote ? [["Prices", "In-person quote: pros offer to come look first", 2]] : []),
               ["When", timing === "specific_date" ? preferredDate : timingLabel(timing), 3],
               ["Where", `ZIP ${zip}`, 4],
             ].map(([label, value, s]) => (

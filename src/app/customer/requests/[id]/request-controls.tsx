@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Textarea } from "@/components/ui/input";
 import { formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { inviteQuoteVisit } from "@/lib/marketplace/actions";
 import { acceptBid, cancelBookingAsCustomer, cancelRequest, decideChangeOrder, submitReview } from "../actions";
 
 function useRun() {
@@ -31,6 +32,18 @@ export function AcceptBidButton({ bidId, businessName, priceCents }: { bidId: st
         }}
       >
         {pending ? "Notifying them…" : `Choose ${businessName}`}
+      </Button>
+      {error ? <Alert tone="error">{error}</Alert> : null}
+    </div>
+  );
+}
+
+export function InviteVisitButton({ visitId, businessName }: { visitId: string; businessName: string }) {
+  const { pending, error, run } = useRun();
+  return (
+    <div className="space-y-2">
+      <Button className="w-full" disabled={pending} onClick={() => run(() => inviteQuoteVisit(visitId))}>
+        {pending ? "Inviting…" : `Invite ${businessName} out`}
       </Button>
       {error ? <Alert tone="error">{error}</Alert> : null}
     </div>
