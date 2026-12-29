@@ -229,3 +229,7 @@ All of these appear in the phone app too, since the app shows the website.
 - Vercel and Supabase are on their Pro plans. Preview builds stay on Stripe test mode.
 - The **testing banner and no-search-indexing stay on** until the owner picks launch day. The banner now reads "HomeHire is in early access ahead of our public launch" (it no longer says payments are test-only, since they aren't).
 - Still to do: a real $1 payment + refund, a real pro sign-up check, and the lawyer review of the Terms, Privacy and provider payment terms.
+
+## 2026-12-29 — Public launch
+- The owner said "Launch it". Production now has `NEXT_PUBLIC_PRIVATE_TEST=false`: no banner, and search engines may index the public pages (signed-in areas, invoices and the API stay disallowed in robots.txt). Preview builds keep the private-test setting.
+- Test data removed from the live database: the November test review on Loosh Services (an FTC fake-review risk), its test-mode subscription record and the matching $9.99 test payment in the revenue box. Loosh Services keeps its profile and can take the Basic free month for real.
