@@ -17,7 +17,7 @@ DoneZo is a home-services marketplace (customers post jobs, providers send seale
 6. A payment is "paid" only after a verified Stripe webhook. Handle duplicate webhooks safely. Keep provider-recorded external payments clearly distinct from Stripe-verified ones.
 7. No fake data or mock functionality in place of real features; clearly label anything that is a placeholder.
 8. Enforce permissions in the database (Row Level Security) and on the server, never only in the UI. One provider must never see another provider's data.
-9. Never commit secrets. Stripe stays in test mode. Never deploy publicly, enable live payments, or spend money on external services without the owner's explicit approval.
+9. Never commit secrets. Stripe live payments were approved by the owner on 2026-12-29 (preview builds stay on test mode). Never deploy publicly, enable live payments, or spend money on external services without the owner's explicit approval.
 10. Build in phases. Do not mark a phase complete until it is tested.
 
 ## Working with the owner

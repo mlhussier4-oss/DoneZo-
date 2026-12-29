@@ -35,7 +35,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <OfflineBanner />
         {privateTest ? (
           <div role="note" className="bg-warning px-4 py-1.5 text-center text-xs font-medium text-white">
-            HomeHire is in private testing. Payments are test-only: no real money is charged.
+            {process.env.STRIPE_ALLOW_LIVE === "true"
+              ? "HomeHire is in early access ahead of our public launch."
+              : "HomeHire is in private testing. Payments are test-only: no real money is charged."}
           </div>
         ) : null}
         {children}

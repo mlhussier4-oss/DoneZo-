@@ -2,14 +2,17 @@
 
 **Domain: homehire.us** (bought by the owner on Cloudflare, 2026-11-11).
 
-## Status (private test, free plans, Stripe test mode)
+## Status (early access: Stripe LIVE since 2026-12-29; banner + no search indexing still on)
 | Step | State |
 |---|---|
 | Supabase project `DoneZo1` (US East) | ✅ all migrations applied (through `20261119000100`); permissions identical to the tested setup; guest sign-in on (30/hour per IP) |
 | Supabase sign-in settings | ✅ site URL, password rules, 15-min codes, DoneZo email templates |
 | Vercel project `donezo-` | ✅ builds from `main`; settings added (Supabase, webhook secrets, private-test mode) |
-| Stripe test-mode webhooks for https://homehire.us/api/stripe/webhook | ✅ subscriptions + connected accounts |
-| `STRIPE_SECRET_KEY` in Vercel | ✅ test key |
+| Stripe **live** webhooks for https://homehire.us/api/stripe/webhook | ✅ subscriptions (`we_1Us8eQL6gKeTvTDHIqrEpGZ0`) + connected accounts (`we_1Us8eQL6gKeTvTDH6X0AqFNw`), API version 2026-10-28.endive |
+| Stripe live plans | ✅ Basic $9.99/mo + $99.90/yr, Pro $19.99/mo + $199.90/yr, Priority $39.99/mo (same lookup keys as test) |
+| `STRIPE_SECRET_KEY` in Vercel | ✅ **Production: live key** (full access, "HomeHire website"); Preview: test key |
+| `STRIPE_ALLOW_LIVE`, webhook secrets | ✅ Production: `true` + live secrets; Preview: `false` + test secrets |
+| Vercel / Supabase plans | ✅ both Pro (2026-12-29) |
 | DNS in Cloudflare | ✅ homehire.us live; www redirects |
 | Live end-to-end check (2026-11-12) | ✅ post → bid → pick → confirm → chat |
 | Resend sending domain + Supabase SMTP | ✅ no-reply@homehire.us via smtp.resend.com; live provider sign-up email verified 2026-11-12 |
