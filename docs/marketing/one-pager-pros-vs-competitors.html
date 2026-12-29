@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeHire vs Angi, Thumbtack and TaskRabbit: for pros</title>
+<style>
+  /* One letter-size page for pros: navy masthead, plans, a comparison with lead apps (HomeHire highlighted),
+     a cost example, reasons to switch and a call to action. Print look, colors set explicitly. */
+  :root { --navy:#14213d; --yellow:#f5c21b; --ink:#1a2235; --muted:#4f5a73; --mist:#eef1f7; --line:#d9deea; --soft:#fff7d6; color-scheme: light; }
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font: 12px/1.38 "Inter", "Segoe UI", Arial, sans-serif; }
+  .page { width: 8.5in; height: 11in; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; }
+  header { background: var(--navy); color: #fff; padding: 0.24in 0.5in 0.2in; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: var(--yellow); color: var(--navy); display: grid; place-items: center; }
+  h1 { margin: 6px 0 0; font-size: 23px; line-height: 1.1; }
+  h1 em { font-style: normal; color: var(--yellow); }
+  .lede { margin: 5px 0 0; color: #d6dcea; font-size: 13px; max-width: 62ch; }
+  main { flex: 1; padding: 0.12in 0.5in 0; display: flex; flex-direction: column; gap: 0.08in; }
+  h2 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .plan { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+  .plan.hl { background: var(--soft); border-color: #f0d77a; }
+  .plan b { color: var(--navy); font-size: 13.5px; }
+  .price { font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .price small { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .plans .plan b { font-size: 13px; }
+  table.wide { font-size: 10.6px; } table.wide td, table.wide th { padding: 4px 7px; }
+  .plan p { margin: 3px 0 0; color: var(--muted); font-size: 11.6px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 10.6px; }
+  th, td { padding: 4px 7px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  thead th { background: var(--mist); color: var(--navy); font-size: 12px; }
+  thead th.hh { background: var(--navy); color: #fff; }
+  tbody th { width: 17%; color: var(--navy); background: #fbfcfe; }
+  td.hh { background: var(--soft); font-weight: 600; width: 23%; }
+  td { color: var(--muted); }
+  .row { display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .box { border-radius: 12px; padding: 10px 12px; background: var(--mist); }
+  .box.hl { background: var(--soft); }
+  .box .big { font-size: 23px; font-weight: 800; color: var(--navy); }
+  .box p { margin: 2px 0 0; color: var(--muted); font-size: 11.4px; }
+  ul.why { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+  ul.why li { font-size: 11.2px; color: var(--muted); }
+  ul.why b { color: var(--navy); }
+  footer { background: var(--navy); color: #fff; padding: 0.15in 0.5in 0.14in; margin-top: 0.08in; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .cta h2 { color: #fff; font-size: 19px; margin: 0 0 3px; }
+  .cta p { margin: 0; color: #d6dcea; }
+  .url { background: var(--yellow); color: var(--navy); font-weight: 800; font-size: 17px; padding: 10px 16px; border-radius: 12px; white-space: nowrap; }
+  .fine { margin-top: 5px; color: #aab4cc; font-size: 8.6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">⌂</span> HomeHire for pros</div>
+    <h1>HomeHire vs Angi, Thumbtack and TaskRabbit. <em>Keep more of what you earn.</em></h1>
+    <p class="lede">One flat monthly price. No paying for leads, no racing to call first, and a full business app with Pro.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Side by side, for pros</h2>
+      <table class="wide">
+        <thead><tr><th></th><th class="hh">HomeHire</th><th>Angi (formerly Angie's List)</th><th>Thumbtack</th><th>TaskRabbit</th></tr></thead>
+        <tbody>
+          <tr><th>What it costs you</th><td class="hh">Flat $9.99, $19.99 or $39.99 a month. Basic's first month is free</td><td>Pay per lead, often about $15–$85+ each, plus a membership often around $300 a year</td><td>Pay per lead, often about $10–$100+ each</td><td>$25 one-time sign-up fee in many cities</td></tr>
+          <tr><th>Pay for jobs you don't win?</th><td class="hh">Never. Bid on as many jobs as you want</td><td>Yes: the lead fee is charged when you get the lead</td><td>Yes, for most leads</td><td>No</td></tr>
+          <tr><th>How you price</th><td class="hh">One price for the whole job, set after you see photos and details</td><td>Call the homeowner after paying for the lead</td><td>Send a quote after paying for the lead</td><td>An hourly rate, shown up front</td></tr>
+          <tr><th>Competition</th><td class="hh">Sealed bids: nobody sees your price. The homeowner compares and picks</td><td>One request can go to up to 5 pros</td><td>Several pros may get the same request</td><td>Clients browse a list of Taskers by rate and reviews</td></tr>
+          <tr><th>What the homeowner pays</th><td class="hh">Your price. HomeHire adds nothing on top</td><td>Your price</td><td>Your price</td><td>Your rate plus TaskRabbit's service fee</td></tr>
+          <tr><th>Fee on job payments</th><td class="hh">3% only on card payments through HomeHire. $0 on cash, Venmo, Cash App and check</td><td colspan="2">No cut of the job, but you've already paid for the lead</td><td>None taken from your rate</td></tr>
+          <tr><th>Business app</th><td class="hh">Included with Pro: customers, scheduling, estimates, invoices, card payments, team, reports</td><td colspan="3">Not included. Pros usually pay for separate software</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="row">
+      <div>
+        <h2>One month, side by side</h2>
+        <div class="compare">
+          <div class="box"><div class="big">$600+</div><p>Pay-per-lead example: 20 leads at about $30 each, and you win only some of them.</p></div>
+          <div class="box hl"><div class="big">$19.99</div><p>HomeHire Pro: bid on every job that fits, plus the full business app.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2>Why it's better for your business</h2>
+        <ul class="why">
+          <li><b>Predictable cost.</b> No surprise lead bills.</li>
+          <li><b>Price the job, not the hour.</b> You set the full price.</li>
+          <li><b>See it before you bid.</b> Photos and details come with every job.</li>
+          <li><b>No phone race.</b> Win on price and reviews, not speed-dialing.</li>
+          <li><b>Paid to your own bank.</b> Card money goes to your Stripe account.</li>
+          <li><b>Keep your customers.</b> They land in your CRM and can book you again.</li>
+          <li><b>Grow your rank.</b> Bronze, Silver, Gold and Emerald badges.</li>
+          <li><b>Refer and earn.</b> Every 2 paying referrals = 1 free month.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>Plans</h2>
+      <div class="plans">
+        <div class="plan"><b>Basic · $9.99/mo</b><p><b>First month free.</b> Unlimited bids, bookings, chat and reviews.</p></div>
+        <div class="plan hl"><b>Pro · $19.99/mo</b><p>Basic plus the full business app. Use it with or without the marketplace.</p></div>
+        <div class="plan"><b>Priority · $39.99/mo</b><p>Pro plus a 5-minute head start on every new job near you.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="cta">
+      <div><h2>Try Basic free for a month</h2><p>Then $9.99/month. Card required, cancel any time.</p></div>
+      <div class="url">homehire.us/for-providers</div>
+    </div>
+    <p class="fine">Competitor details from public sources as of December 2026; prices vary by market and job type and can change, and none of these companies publish fixed lead prices. Angi lead costs and membership: Housecall Pro and Jobber guides; lead fee timing: Angi billing FAQ; up to 5 pros: Angi Leads FAQ. Thumbtack lead costs and charging: Housecall Pro guide and Thumbtack pro community. TaskRabbit: "What's the Registration Fee?" and "What's the Taskrabbit Service Fee?" (TaskRabbit support). The pay-per-lead month is an illustration, not a quote. Angi, Thumbtack and TaskRabbit are trademarks of their owners; HomeHire is not affiliated with them. HomeHire keeps 3% of card payments made through HomeHire; Stripe's processing fee is paid by the pro. HomeHire LLC · support@homehire.us</p>
+  </footer>
+</div>
+</body>
+</html>

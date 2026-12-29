@@ -10,3 +10,4 @@ Files (2026-12-29):
 - `HomeHire-business-overview.pptx`: 17-slide business overview (how it works, every feature, plans, money flow, competitors, status, launch plan).
 - `HomeHire-one-pager-homeowners.pdf` (source `one-pager-homeowners.html`): vs Angi, Thumbtack and calling around.
 - `HomeHire-one-pager-pros.pdf` (source `one-pager-pros.html`): vs Thumbtack, Angi Leads and Google Local Services. Competitors are named here, with sources in the fine print.
+- `one-pager-pros-vs-competitors.html` / `HomeHire-one-pager-pros-vs-competitors.pdf`: for pros, HomeHire vs Angi, Thumbtack and TaskRabbit (sources in the fine print, December 2026).
