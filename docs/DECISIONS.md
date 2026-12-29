@@ -223,3 +223,9 @@ All of these appear in the phone app too, since the app shows the website.
 ## 2026-12-29 — Card fee lowered to 3%
 - **HomeHire's fee is now 3% of card payments made through HomeHire** (was 10%), for marketplace and CRM jobs alike. Still **no fee on cash, Venmo, Cash App or check**. Stripe's processing fee is still paid by the pro. A refund still returns HomeHire's fee.
 - Applies to card payments started from now on; payments already made keep the fee they were charged. The rate is the admin setting `card_fee_bps` (now 300), which the Admin → Payments page can change. The Terms, provider payment terms, FAQ, plans page, admin dashboard and marketing sheets now say 3%. The growth plan's card-fee income now uses 3%.
+
+## 2026-12-29 — Live payments switched on (early access)
+- The owner approved **live Stripe payments** so real pros can sign up normally: subscribe to a plan and connect their own bank through Stripe. HomeHire LLC's Stripe account is activated (card payments and payouts enabled), Connect is set up as **direct charges** to each pro's own account, **Stripe-hosted onboarding**, **full Stripe dashboard** for pros, and **Stripe covers losses** if a pro can't repay a chargeback.
+- Vercel and Supabase are on their Pro plans. Preview builds stay on Stripe test mode.
+- The **testing banner and no-search-indexing stay on** until the owner picks launch day. The banner now reads "HomeHire is in early access ahead of our public launch" (it no longer says payments are test-only, since they aren't).
+- Still to do: a real $1 payment + refund, a real pro sign-up check, and the lawyer review of the Terms, Privacy and provider payment terms.

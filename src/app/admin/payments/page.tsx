@@ -29,7 +29,7 @@ export default async function AdminPaymentsPage() {
 
   return (
     <>
-      <PageHeader title="Payments" description="Stripe test mode. Card payments go to each provider's own Stripe account; HomeHire receives its fee." />
+      <PageHeader title="Payments" description={`${process.env.STRIPE_ALLOW_LIVE === "true" ? "Stripe live mode" : "Stripe test mode"}. Card payments go to each provider's own Stripe account; HomeHire receives its fee.`} />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatTile label="Active subscriptions" value={String(active.length)} context={`${formatMoney(active.reduce((sum, s) => sum + (s.businesses?.plans?.price_cents ?? 0), 0))} / month · ${active.filter((s) => s.businesses?.plans?.price_cents === 1999).length} Pro, ${active.filter((s) => s.businesses?.plans?.price_cents === 999).length} Basic`} />
         <StatTile label="Card volume" value={formatMoney(cardVolume)} context="after refunds, last 200 payments" />
