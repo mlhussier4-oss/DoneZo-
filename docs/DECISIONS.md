@@ -246,3 +246,7 @@ Owner request: "when the providers bid on the job, there are no additional text 
 ## 2026-12-29 — Homepage shows the homeowner list only
 
 Owner request: the homepage shows only the "For homeowners" bullet list; the "For service pros" list moved to the For providers page.
+
+## 2026-12-29 — For providers page: "Built for real businesses"
+
+Owner request: make it clear HomeHire is a professional marketplace for businesses, brand-new to established. Added as its own section on /for-providers (four points: business name and logo on every bid, trust badges, professional paperwork with Pro, room to grow with Pro), and on the pros comparison one-pager. Kept factual and respectful toward competitors' workers.

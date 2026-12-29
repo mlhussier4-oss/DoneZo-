@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Check, Wrench } from "lucide-react";
+import { BadgeCheck, Building2, Check, FileText, Users, Wrench } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { PlanCard } from "@/components/plans/plan-card";
@@ -55,7 +55,32 @@ export default function ForProvidersPage() {
         ))}
       </ul>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {/* Professional positioning (owner request 2026-12-29), given its own section so it reads cleanly. */}
+      <section className="mt-16 rounded-2xl bg-muted/60 px-6 py-10 sm:px-10" aria-labelledby="real-businesses">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 id="real-businesses" className="text-3xl font-bold tracking-tight text-balance">Built for real businesses. Brand&#8209;new to established.</h2>
+          <p className="mt-3 text-muted-foreground">
+            HomeHire is a professional marketplace for home-service businesses, whether you just opened your LLC or have run a crew for years.
+          </p>
+        </div>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: Building2, title: "Your business, up front", text: "Your business name and logo, years of experience and jobs completed appear on every bid." },
+            { icon: BadgeCheck, title: "Trust badges", text: "Insured and HomeHire Verified badges, reviews with photos, and Bronze to Emerald ranks." },
+            { icon: FileText, title: "Professional paperwork", text: "With Pro, estimates and invoices go out in your business's name, and card payments go to your bank." },
+            { icon: Users, title: "Room to grow", text: "With Pro, add your team, assign jobs, plan routes and see reports as you grow." },
+          ].map((item) => (
+            <li key={item.title} className="rounded-xl bg-card p-5 shadow-sm">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-primary text-cta"><item.icon className="size-5" aria-hidden /></span>
+              <p className="mt-4 font-semibold">{item.title}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <h2 className="mt-16 text-center text-3xl font-bold tracking-tight">Pick your plan</h2>
+      <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         <PlanCard plan="basic">
           <p className="mb-3 text-sm text-muted-foreground">No fees per lead. You choose which jobs to bid on.</p>
           <Link href="/signup/provider?plan=basic" className={buttonVariants({ variant: "outline", className: "w-full" })}>Start with Basic</Link>
