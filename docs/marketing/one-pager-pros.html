@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeHire for pros: one-pager</title>
+<style>
+  /* One letter-size page for pros: navy masthead, plans, a comparison with lead apps (HomeHire highlighted),
+     a cost example, reasons to switch and a call to action. Print look, colors set explicitly. */
+  :root { --navy:#14213d; --yellow:#f5c21b; --ink:#1a2235; --muted:#4f5a73; --mist:#eef1f7; --line:#d9deea; --soft:#fff7d6; color-scheme: light; }
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font: 12px/1.38 "Inter", "Segoe UI", Arial, sans-serif; }
+  .page { width: 8.5in; height: 11in; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; }
+  header { background: var(--navy); color: #fff; padding: 0.3in 0.5in 0.26in; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: var(--yellow); color: var(--navy); display: grid; place-items: center; }
+  h1 { margin: 10px 0 0; font-size: 27px; line-height: 1.1; }
+  h1 em { font-style: normal; color: var(--yellow); }
+  .lede { margin: 7px 0 0; color: #d6dcea; font-size: 13px; max-width: 62ch; }
+  main { flex: 1; padding: 0.18in 0.5in 0; display: flex; flex-direction: column; gap: 0.12in; }
+  h2 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .plan { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+  .plan.hl { background: var(--soft); border-color: #f0d77a; }
+  .plan b { color: var(--navy); font-size: 13.5px; }
+  .price { font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+  .price small { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .plan p { margin: 3px 0 0; color: var(--muted); font-size: 11.6px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 10.6px; }
+  th, td { padding: 4px 7px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  thead th { background: var(--mist); color: var(--navy); font-size: 12px; }
+  thead th.hh { background: var(--navy); color: #fff; }
+  tbody th { width: 17%; color: var(--navy); background: #fbfcfe; }
+  td.hh { background: var(--soft); font-weight: 600; width: 23%; }
+  td { color: var(--muted); }
+  .row { display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .box { border-radius: 12px; padding: 10px 12px; background: var(--mist); }
+  .box.hl { background: var(--soft); }
+  .box .big { font-size: 26px; font-weight: 800; color: var(--navy); }
+  .box p { margin: 2px 0 0; color: var(--muted); font-size: 11.4px; }
+  ul.why { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  ul.why li { font-size: 11.8px; color: var(--muted); }
+  ul.why b { color: var(--navy); }
+  footer { background: var(--navy); color: #fff; padding: 0.2in 0.5in 0.22in; margin-top: 0.12in; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .cta h2 { color: #fff; font-size: 19px; margin: 0 0 3px; }
+  .cta p { margin: 0; color: #d6dcea; }
+  .url { background: var(--yellow); color: var(--navy); font-weight: 800; font-size: 17px; padding: 10px 16px; border-radius: 12px; white-space: nowrap; }
+  .fine { margin-top: 7px; color: #aab4cc; font-size: 9px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">⌂</span> HomeHire for pros</div>
+    <h1>Stop paying for leads. <em>Start winning jobs.</em></h1>
+    <p class="lede">Lead apps charge you every time a homeowner's contact lands in your inbox, whether you win or not. HomeHire is one flat monthly price, and you bid on as many jobs as you want.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Pick a plan</h2>
+      <div class="plans">
+        <div class="plan"><b>Basic</b><div class="price">$9.99<small>/month</small></div><p><b>First month free.</b> Bid on unlimited jobs, chat, bookings and reviews. Or $99.90/year. 10 services in the Austin area, including turf and painting.</p></div>
+        <div class="plan hl"><b>Pro</b><div class="price">$19.99<small>/month</small></div><p>Everything in Basic plus the full business app: customers, scheduling, estimates, invoices, card payments, team, reports. Or $199.90/year.</p></div>
+        <div class="plan"><b>Priority</b><div class="price">$39.99<small>/month</small></div><p>Everything in Pro plus a <b>5-minute head start</b> on every new job near you.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>How HomeHire compares</h2>
+      <table>
+        <thead><tr><th></th><th class="hh">HomeHire</th><th>Thumbtack</th><th>Angi Leads</th><th>Google Local Services</th></tr></thead>
+        <tbody>
+          <tr><th>How you pay</th><td class="hh">Flat plan: $9.99, $19.99 or $39.99 a month</td><td>Per lead, often about $10–$80+ each</td><td>Per lead (or a lead budget)</td><td>Per lead, often about $25–$100+</td></tr>
+          <tr><th>Pay for jobs you don't win?</th><td class="hh">No. Bid on unlimited jobs</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th>Competition</th><td class="hh">Sealed bids: the homeowner compares and picks. No race to call first</td><td>Several pros may get the same request</td><td>Each request can go to up to 5 pros</td><td>You compete in Google results</td></tr>
+          <tr><th>Business app</th><td class="hh">Included with Pro</td><td>Separate software needed</td><td>Separate software needed</td><td>Separate software needed</td></tr>
+          <tr><th>Fee on job payments</th><td class="hh">3% only on card payments through HomeHire. $0 on cash, Venmo, Cash App, check</td><td colspan="3">No cut of the job, but you've already paid for the lead</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="row">
+      <div>
+        <h2>One month, side by side</h2>
+        <div class="compare">
+          <div class="box"><div class="big">$600+</div><p>Pay-per-lead example: 20 leads at about $30, and you win only some of them.</p></div>
+          <div class="box hl"><div class="big">$19.99</div><p>HomeHire Pro: bid on every job that fits, plus the full business app.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2>Why pros switch</h2>
+        <ul class="why">
+          <li><b>Predictable cost.</b> No surprise lead bills.</li>
+          <li><b>Real jobs with photos.</b> Price accurately without a visit.</li>
+          <li><b>Win on your terms.</b> Nobody sees your price.</li>
+          <li><b>Chat opens when hired.</b> Confirm an arrival time and go.</li>
+          <li><b>Paid to your own bank.</b> Card money goes to your Stripe account.</li>
+          <li><b>Turf quote visits.</b> Big turf jobs: offer a visit, then bid.</li>
+          <li><b>Grow your rank.</b> Bronze, Silver, Gold, Emerald badges.</li>
+          <li><b>Refer & earn.</b> Every 2 paying referrals = 1 free month.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="cta">
+      <div><h2>Basic: first month free</h2><p>Then $9.99/month. Card required, cancel any time.</p></div>
+      <div class="url">homehire.us/for-providers</div>
+    </div>
+    <p class="fine">Competitor details from public sources as of November 2026; prices vary by market and job type and can change. Lead pricing: Housecall Pro lead-cost guide; Angi matching (up to 5 pros): Angi Leads FAQ; Google: "How leads work". The pay-per-lead month is an illustration, not a quote. Thumbtack, Angi and Google are trademarks of their owners; HomeHire is not affiliated with them. HomeHire keeps 3% of card payments made through HomeHire; Stripe's processing fee is paid by the pro. HomeHire LLC · support@homehire.us</p>
+  </footer>
+</div>
+</body>
+</html>

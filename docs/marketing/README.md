@@ -5,3 +5,8 @@ Published (private) artifacts, pinned in the owner's claude.ai sidebar:
 - Homeowner flyer: https://claude.ai/artifact/XB1zpqFBPmtAVL1WL7VRte (source: homeowner-flyer.html)
 
 Keep the wording in step with the site (plans, fees, referral rule). Competitors are not named on purpose.
+
+Files (2026-12-29):
+- `HomeHire-business-overview.pptx`: 17-slide business overview (how it works, every feature, plans, money flow, competitors, status, launch plan).
+- `HomeHire-one-pager-homeowners.pdf` (source `one-pager-homeowners.html`): vs Angi, Thumbtack and calling around.
+- `HomeHire-one-pager-pros.pdf` (source `one-pager-pros.html`): vs Thumbtack, Angi Leads and Google Local Services. Competitors are named here, with sources in the fine print.

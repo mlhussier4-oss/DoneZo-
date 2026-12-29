@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeHire for homeowners: one-pager</title>
+<style>
+  /* One letter-size page for homeowners: navy masthead, a four-way comparison with HomeHire highlighted,
+     three steps, services and a call to action. Print look, colors set explicitly. */
+  :root { --navy:#14213d; --yellow:#f5c21b; --ink:#1a2235; --muted:#4f5a73; --mist:#eef1f7; --line:#d9deea; --soft:#fff7d6; color-scheme: light; }
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font: 12px/1.38 "Inter", "Segoe UI", Arial, sans-serif; }
+  .page { width: 8.5in; height: 11in; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; }
+  header { background: var(--navy); color: #fff; padding: 0.3in 0.5in 0.26in; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; background: var(--yellow); color: var(--navy); display: grid; place-items: center; }
+  h1 { margin: 10px 0 0; font-size: 27px; line-height: 1.1; letter-spacing: -0.01em; }
+  h1 em { font-style: normal; color: var(--yellow); }
+  .lede { margin: 7px 0 0; color: #d6dcea; font-size: 13px; max-width: 60ch; }
+  main { flex: 1; padding: 0.2in 0.5in 0; display: flex; flex-direction: column; gap: 0.14in; }
+  h2 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 10.6px; }
+  th, td { padding: 4px 7px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  thead th { background: var(--mist); color: var(--navy); font-size: 12.5px; }
+  thead th.hh { background: var(--navy); color: #fff; }
+  tbody th { width: 17%; color: var(--navy); background: #fbfcfe; }
+  td.hh { background: var(--soft); font-weight: 600; width: 27%; }
+  td { color: var(--muted); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .step { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+  .num { width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); color: var(--navy); display: grid; place-items: center; font-weight: 800; }
+  .step strong { display: block; margin-top: 6px; color: var(--navy); font-size: 14px; }
+  .step span { color: var(--muted); }
+  .services { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--mist); color: var(--navy); border-radius: 999px; padding: 4px 11px; font-weight: 600; font-size: 12px; }
+  .chip.hl { background: var(--soft); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  footer { background: var(--navy); color: #fff; padding: 0.2in 0.5in 0.22in; margin-top: 0.12in; }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .cta h2 { color: #fff; font-size: 20px; margin: 0 0 4px; }
+  .cta p { margin: 0; color: #d6dcea; }
+  .url { background: var(--yellow); color: var(--navy); font-weight: 800; font-size: 20px; padding: 10px 18px; border-radius: 12px; white-space: nowrap; }
+  .fine { margin-top: 12px; color: #aab4cc; font-size: 9.5px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand"><span class="mark" aria-hidden="true">⌂</span> HomeHire</div>
+    <h1>Real prices from local pros. <em>No phone tag.</em></h1>
+    <p class="lede">Post your job once with a few photos. Local pros send sealed bids, you compare them side by side, and you book in minutes. Nobody gets your phone number unless you choose.</p>
+  </header>
+  <main>
+    <section>
+      <h2>How HomeHire compares</h2>
+      <table>
+        <thead><tr><th></th><th class="hh">HomeHire</th><th>Angi</th><th>Thumbtack</th><th>Calling around</th></tr></thead>
+        <tbody>
+          <tr><th>Your phone and email</th><td class="hh">Never shared. Pros see your first name and ZIP only</td><td>Your request goes to up to 5 pros, who follow up</td><td>Pros pay to respond, so expect messages from several</td><td>Given to every company you call</td></tr>
+          <tr><th>Calls and texts</th><td class="hh">None. Pros can't message you until you pick one</td><td>Quick calls and messages are common</td><td>Messages from pros who paid for your lead</td><td>Call-backs, voicemails and sales follow-ups</td></tr>
+          <tr><th>Getting a price</th><td class="hh">Real bids from your photos, side by side</td><td>Often needs a call or a visit first</td><td>Estimates vary; the final price often needs a conversation</td><td>Often "we'll need to come out"</td></tr>
+          <tr><th>Big jobs</th><td class="hh">Artificial turf: request an in-person quote and invite only the pros you want</td><td>Arranged by phone</td><td>Arranged by message or phone</td><td>Arranged by phone</td></tr>
+          <tr><th>Booking</th><td class="hh">Tap a bid. The pro confirms an arrival time within 5 minutes</td><td>Arrange it with the pro</td><td>Arrange it with the pro</td><td>Arrange it by phone</td></tr>
+          <tr><th>Your address</th><td class="hh">You share it in a private chat, after your pro confirms</td><td>Usually asked up front</td><td>Usually shared to book</td><td>Usually asked up front</td></tr>
+                    <tr><th>Reviews</th><td class="hh">Only from customers who booked through HomeHire, with photos</td><td>Varies</td><td>Varies</td><td>Whatever you can find</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Three steps</h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><strong>Post your job</strong><span>Pick a service, tap a few answers, add photos. About a minute.</span></div>
+        <div class="step"><span class="num">2</span><strong>Compare sealed bids</strong><span>See each pro's price, what's included, rating, photos and when they can come.</span></div>
+        <div class="step"><span class="num">3</span><strong>Book and pay when done</strong><span>Card through HomeHire, or cash, Venmo, Cash App or check. Then book again in two taps.</span></div>
+      </div>
+    </section>
+    <section>
+      <h2>Services in the Austin area</h2>
+      <div class="services">
+        <span class="chip">Lawn mowing</span><span class="chip">House cleaning</span><span class="chip">Junk removal</span><span class="chip">Pressure washing</span><span class="chip">Pet waste pickup</span><span class="chip">Car detailing</span><span class="chip hl">Artificial turf</span><span class="chip hl">Painting</span><span class="chip">Movers</span><span class="chip">Other jobs</span>
+      </div>
+      <p class="note">Painting: choose inside or outside, what to paint, which rooms and how many bedrooms and bathrooms, so pros can price it right.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="cta">
+      <div><h2>Post your first job, free</h2><p>No card needed to get bids. No calls, no spam.</p></div>
+      <div class="url">homehire.us</div>
+    </div>
+    <p class="fine">Competitor details from public sources as of November 2026 and can change; experiences vary by site and company. Angi matches each request with up to 5 pros (Angi Leads FAQ); Angi and Thumbtack pros pay per lead (Housecall Pro lead-cost guide). Angi and Thumbtack are trademarks of their owners; HomeHire is not affiliated with them. HomeHire LLC, Austin, TX · support@homehire.us</p>
+  </footer>
+</div>
+</body>
+</html>
