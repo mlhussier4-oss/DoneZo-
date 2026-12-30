@@ -116,7 +116,7 @@ test.describe("who can open what", () => {
 
 test("only admins can open any admin page (owner request 2026-11-20)", async ({ browser }) => {
   test.setTimeout(180_000);
-  const adminPages = adminNav.map((i) => i.href);
+  const adminPages = adminNav().map((i) => i.href);
   const pro = await makeProvider("Snoop Co");
   const customerEmail = uniqueEmail("snoop-cust");
   const customer = await createCustomer(customerEmail);

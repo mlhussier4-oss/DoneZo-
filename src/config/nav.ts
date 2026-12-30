@@ -45,8 +45,9 @@ export function providerNav(marketplaceEnabled: boolean, unread = 0, hasCrm = tr
   return items;
 }
 
-export const adminNav: NavItem[] = [
+export const adminNav = (unread = 0): NavItem[] => [
   { href: "/admin", label: "Dashboard", icon: "gauge", exact: true, tab: "Dashboard" },
+  { href: "/admin/notifications", label: "Notifications", icon: "bell", badge: unread, tab: "Alerts" },
   { href: "/admin/users", label: "Users", icon: "users", tab: "Users" },
   { href: "/admin/businesses", label: "Businesses", icon: "store" },
   { href: "/admin/categories", label: "Service categories", icon: "tags" },

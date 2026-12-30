@@ -7,7 +7,7 @@ test.describe("public site", () => {
   test("homepage shows the promise and every service", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Post a job. Receive bids. Choose your provider.");
-    for (const name of ["Junk removal", "Lawn mowing", "Pet waste pickup", "Pressure washing", "House cleaning", "Car detailing", "Movers", "Misc / other"]) {
+    for (const name of ["Junk removal", "Landscaping", "Pet waste pickup", "Pressure washing", "House cleaning", "Car detailing", "Movers", "Misc / other"]) {
       await expect(page.getByRole("link", { name: new RegExp(name) })).toBeVisible();
     }
     await expect(page.getByRole("link", { name: /Turf installation/ })).toHaveCount(0);
@@ -235,6 +235,12 @@ test.describe("administrators", () => {
     await expect(page.getByTestId("activity-today")).toContainText("Providers logged in");
     await expect(page.getByTestId("activity-all-time")).toContainText("Homeowners who have logged in");
     await expect(page.getByTestId("activity-feed").locator("li")).toHaveCount(30);
+    // Admin notifications (owner request 2026-12-30): new pro sign-ups show up here and on the admin's phone.
+    await page.getByRole("link", { name: "Notifications" }).first().click();
+    await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
+    await expect(page.getByText("A new one appears every time a pro subscribes.")).toBeVisible();
+    if (process.env.ALERT_SHOT) await page.screenshot({ path: process.env.ALERT_SHOT });
+    await page.goto("/admin");
     if (process.env.ACTIVITY_SHOT) await page.getByTestId("activity").screenshot({ path: process.env.ACTIVITY_SHOT });
 
     const name = `Gutter cleaning ${Date.now()}`;

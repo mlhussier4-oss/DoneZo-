@@ -1039,3 +1039,37 @@ describe("bid Quick look (owner request 2026-12-05)", () => {
     expect(((await other.client.rpc("request_bids", { p_request_id: job.id })).data as unknown[]) ?? []).toEqual([]);
   });
 });
+
+describe("paid receipt (owner request 2026-12-30)", () => {
+  it("when the invoice is fully paid, the homeowner gets a receipt message in the chat and one notification", async () => {
+    const c = await customer();
+    const p = await provider({ name: "Receipt Lawn" });
+    const r = await postJob(c);
+    const b = await bid(p, r.id, 6500);
+    const booking = await hire(c, p, b.id);
+    const { data: bk } = await p.client.from("bookings").select("job_id").eq("id", booking.id).single();
+    const { data: inv, error } = await p.client.rpc("create_invoice_for_job", { p_job_id: bk!.job_id });
+    expect(error).toBeNull();
+    await p.client.rpc("send_invoice", { p_invoice_id: inv.id });
+    const { data: full } = await p.client.from("invoices").select("total_cents, customer_id, number, public_token").eq("id", inv.id).single();
+
+    // A partial payment doesn't send a receipt yet.
+    await p.client.from("payment_records").insert({ business_id: p.businessId, customer_id: full!.customer_id, invoice_id: inv.id, amount_cents: 1000, method: "cash" });
+    const receipts = async () => (await c.client.from("notifications").select("title, body, link").eq("kind", "payment_receipt")).data ?? [];
+    expect(await receipts()).toHaveLength(0);
+
+    // Paying the rest does: one notification linking to the paid invoice, and a chat message from the pro.
+    expect((await p.client.from("payment_records").insert({ business_id: p.businessId, customer_id: full!.customer_id, invoice_id: inv.id, amount_cents: full!.total_cents - 1000, method: "venmo" })).error).toBeNull();
+    const got = await receipts();
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatchObject({ title: "Paid, thank you!", link: `/i/${full!.public_token}` });
+    const { data: msgs } = await c.client.from("messages").select("body, sender_id").eq("booking_id", booking.id);
+    const receipt = msgs!.find((m) => m.body?.startsWith("Payment received"));
+    expect(receipt?.body).toContain(`Invoice #${full!.number}`);
+    expect(receipt?.body).toContain(`/i/${full!.public_token}`);
+    expect(receipt?.sender_id).toBe(p.id);
+    // No extra "New message from your provider" alert for the receipt itself.
+    const { data: msgAlerts } = await c.client.from("notifications").select("body").eq("kind", "message").like("body", "Payment received%");
+    expect(msgAlerts).toHaveLength(0);
+  });
+});

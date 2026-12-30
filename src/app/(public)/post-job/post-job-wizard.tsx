@@ -45,6 +45,9 @@ export function PostJobWizard({
   const [category, setCategory] = useState<Category | undefined>(preset);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [description, setDescription] = useState(again?.description ?? "");
+  const questions = categoryQuestions[category?.slug ?? ""] ?? [];
+  // Landscaping (owner request 2026-12-30): pick common jobs first, then describe the specific job.
+  const landscaping = category?.slug === "lawn-mowing";
   const [details, setDetails] = useState<Record<string, string>>(again?.details ?? homePrefill(preset?.slug, home?.details));
   const [timing, setTiming] = useState<Timing | "">("");
   const [preferredDate, setPreferredDate] = useState("");
@@ -220,11 +223,50 @@ export function PostJobWizard({
         <section className="space-y-4">
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Describe the job</h1>
           <StepHint>Write a sentence or two and answer the questions, then tap Continue.</StepHint>
-          <Field label="What needs to be done?" htmlFor="description" hint="A sentence or two is plenty.">
-            <Textarea id="description" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} autoFocus
-              placeholder={category?.slug === "painting" ? "E.g. living room and hallway walls, light gray, a few nail holes to patch" : category?.slug === "turf-installation" ? "E.g. backyard, about 20 x 30 ft, pet-friendly, gate on the left side" : category?.slug === "misc" ? "E.g. assemble a bookshelf, hang curtains, or clean out the gutters" : category?.slug === "moving" ? "E.g. 2-bedroom apartment: couch, bed, dresser and about 20 boxes" : category?.slug === "junk-removal" ? "E.g. old couch and a mattress in the garage" : "E.g. front and back yard, about a quarter acre"} />
+          {(landscaping ? questions.slice(0, 1) : []).map((q) => q.text ? (
+            <Field key={q.key} label={`${q.label} (optional)`} htmlFor={`q-${q.key}`}
+              hint={areaFromDimensions(details[q.key] ?? "") ? `≈ ${areaFromDimensions(details[q.key] ?? "")!.toLocaleString("en-US")} sq ft` : undefined}>
+              <Input id={`q-${q.key}`} value={details[q.key] ?? ""} maxLength={q.text.zip ? undefined : q.text.maxLength} placeholder={q.text.placeholder} inputMode={q.text.zip ? "numeric" : "text"} autoComplete={q.text.zip ? "off" : undefined}
+                onChange={(e) => { const v = q.text?.zip ? e.target.value.replace(/\D/g, "").slice(0, 5) : e.target.value; setDetails((d) => { const n = { ...d }; if (v.trim()) n[q.key] = v; else delete n[q.key]; return n; }); }} />
+            </Field>
+          ) : (
+            <fieldset key={q.key} className="space-y-2">
+              <legend className="text-sm font-medium">{q.label} <span className="font-normal text-muted-foreground">(optional)</span></legend>
+              <div className={q.optionNotes ? "grid gap-2" : "flex flex-wrap gap-2"}>
+                {q.options.map((o) => {
+                  const picked = (details[q.key] ?? "").split(", ").filter(Boolean);
+                  const on = picked.includes(o);
+                  return (
+                    <button key={o} type="button" aria-pressed={on}
+                      aria-label={q.optionNotes?.[o] ? o : undefined}
+                      aria-describedby={q.optionNotes?.[o] ? `note-${q.key}-${q.options.indexOf(o)}` : undefined}
+                      onClick={() => setDetails((d) => {
+                        const n = { ...d };
+                        // Multi-choice questions keep every picked answer, in the order shown.
+                        const next = q.multiple ? q.options.filter((x) => (x === o ? !on : picked.includes(x))) : on ? [] : [o];
+                        if (next.length) n[q.key] = next.join(", "); else delete n[q.key];
+                        return n;
+                      })}
+                      className={cn(
+                        "min-h-11 cursor-pointer border text-sm font-medium",
+                        q.optionNotes ? "rounded-lg px-4 py-2.5 text-left" : "rounded-full px-4",
+                        on ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card hover:bg-muted",
+                      )}>
+                      {o}
+                      {q.optionNotes?.[o] ? (
+                        <span id={`note-${q.key}-${q.options.indexOf(o)}`} className={cn("mt-0.5 block text-xs leading-snug font-normal", on ? "text-white/75" : "text-muted-foreground/80")}>{q.optionNotes[o]}</span>
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ))}
+          <Field label={landscaping ? "Describe the specific job" : "What needs to be done?"} htmlFor="description" hint={landscaping ? "Pick from the list above, then add anything specific: which areas, what to trim, any problem spots." : "A sentence or two is plenty."}>
+            <Textarea id="description" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} autoFocus={!landscaping}
+              placeholder={category?.slug === "painting" ? "E.g. living room and hallway walls, light gray, a few nail holes to patch" : category?.slug === "turf-installation" ? "E.g. backyard, about 20 x 30 ft, pet-friendly, gate on the left side" : category?.slug === "misc" ? "E.g. assemble a bookshelf, hang curtains, or clean out the gutters" : category?.slug === "moving" ? "E.g. 2-bedroom apartment: couch, bed, dresser and about 20 boxes" : category?.slug === "junk-removal" ? "E.g. old couch and a mattress in the garage" : "E.g. mow front and back, trim the hedges along the driveway, fresh mulch in the front beds"} />
           </Field>
-          {(categoryQuestions[category?.slug ?? ""] ?? []).map((q) => q.text ? (
+          {(landscaping ? questions.slice(1) : questions).map((q) => q.text ? (
             <Field key={q.key} label={`${q.label} (optional)`} htmlFor={`q-${q.key}`}
               hint={areaFromDimensions(details[q.key] ?? "") ? `≈ ${areaFromDimensions(details[q.key] ?? "")!.toLocaleString("en-US")} sq ft` : undefined}>
               <Input id={`q-${q.key}`} value={details[q.key] ?? ""} maxLength={q.text.zip ? undefined : q.text.maxLength} placeholder={q.text.placeholder} inputMode={q.text.zip ? "numeric" : "text"} autoComplete={q.text.zip ? "off" : undefined}
