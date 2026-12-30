@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { requireRole } from "@/lib/auth";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
+import { AccountCounts } from "./account-counts";
 import { ActivityCard } from "./activity-card";
 import { RevenueCard, isRevenueRange } from "./revenue-card";
 import { SignupSourcesCard, parseSourcePeriod } from "./signup-sources-card";
@@ -37,7 +38,8 @@ export default async function AdminDashboardPage({ searchParams }: PageProps<"/a
   const { rev, src } = await searchParams;
   const range = isRevenueRange(rev) ? rev : "30d";
   const sourceDays = parseSourcePeriod(src);
-  const { data, error } = await (await createClient()).rpc("admin_dashboard");
+  const supabase = await createClient();
+  const [{ data, error }, { data: counts }] = await Promise.all([supabase.rpc("admin_dashboard"), supabase.rpc("admin_account_counts")]);
   if (error || !data) throw new Error("Could not load the dashboard.");
   const d = data as unknown as Dash;
   const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -46,6 +48,8 @@ export default async function AdminDashboardPage({ searchParams }: PageProps<"/a
     <>
       <LiveRefresh everyMs={15000} />
       <PageHeader title="Business dashboard" description="Everything on HomeHire at a glance. Updates by itself every 15 seconds." />
+
+      {counts && <AccountCounts initial={counts as unknown as Parameters<typeof AccountCounts>[0]["initial"]} />}
 
       <section aria-label="Customers and providers" className="grid grid-cols-2 gap-4 lg:grid-cols-4" data-testid="admin-kpis">
         <StatTile label="Customers (with logins)" value={String(d.customers)} context={`+${d.customers_7d} this week`} href="/admin/users" />

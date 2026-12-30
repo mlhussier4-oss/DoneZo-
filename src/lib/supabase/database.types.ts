@@ -1317,6 +1317,9 @@ isOneToOne: false
 "accept_payment_terms":
 { Args: { "p_business_id": string,"p_version": string }; Returns: undefined
                            },
+"admin_account_counts":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "admin_activity":
 { Args: { "p_days"?: number }; Returns: Json
                            },
@@ -1803,6 +1806,9 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "document_branding":
+{ Args: { "p_business_id": string }; Returns: Json
+                           },
+"document_branding_for":
 { Args: { "p_business_id": string }; Returns: Json
                            },
 "drop_pending_booking":

@@ -292,3 +292,7 @@ Owner request: HomeHire Pro (and Priority) pros can brand their invoices and est
 ## 2026-12-30 — Sealed bids re-checked
 
 Owner question: confirmed pros never see who else bid on a job, other bids or prices; the job board shows only their own bid, and pros who aren't chosen are told only that "the customer chose another provider". Extra automated checks added.
+
+## 2026-12-30 — Live account counters on the admin dashboard
+
+Owner request: two big counters at the top of the admin dashboard, "Pro accounts" (navy) and "Homeowner accounts" (yellow). Filters: Today and Last 30 days (Austin time), with the all-time total underneath. They check every 5 seconds and flash "New sign-up just now!" when a number goes up. Counted: provider logins (business owners and team members) and homeowner logins created with an email; guest posters without an email and Apple review accounts are not counted. Admin-only in the database.
