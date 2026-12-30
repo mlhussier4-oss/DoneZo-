@@ -229,6 +229,19 @@ test.describe("administrators", () => {
   test("admin signs in, manages a category (shown on the homepage) and sees it in the audit log", async ({ page }) => {
     await signInAsAdmin(page, await createAdminUser());
     await expect(page.getByRole("heading", { name: "Business dashboard" })).toBeVisible();
+    // Live account counters (owner request 2026-12-30): pro and homeowner accounts, going up by themselves.
+    const homeowners = page.getByTestId("count-homeowners");
+    await expect(page.getByTestId("count-pros")).toContainText("Pro accounts");
+    await expect(homeowners).toContainText("Homeowner accounts");
+    const value = page.getByTestId("count-homeowners-value");
+    const before = Number((await value.innerText()).replace(/,/g, ""));
+    await createCustomer(uniqueEmail("counter"));
+    await expect(value).toHaveText((before + 1).toLocaleString("en-US"), { timeout: 15_000 });
+    await expect(homeowners).toContainText("New sign-up just now!");
+    await page.getByRole("button", { name: "Last 30 days" }).click();
+    await expect(homeowners).toContainText("created in the last 30 days");
+    await expect(page.getByRole("button", { name: "Last 30 days" })).toHaveAttribute("aria-pressed", "true");
+    if (process.env.COUNTS_SHOT) await page.getByTestId("account-counts").screenshot({ path: process.env.COUNTS_SHOT });
     await expect(page.getByTestId("admin-kpis")).toContainText("Customers (with logins)");
     await expect(page.getByTestId("admin-kpis")).toContainText("Subscribed providers");
     // Who's using HomeHire (owner request 2026-12-30): today and all time, next to the totals, plus a daily feed.
