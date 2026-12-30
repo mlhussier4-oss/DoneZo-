@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { requireRole } from "@/lib/auth";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
+import { ActivityCard } from "./activity-card";
 import { RevenueCard, isRevenueRange } from "./revenue-card";
 import { SignupSourcesCard, parseSourcePeriod } from "./signup-sources-card";
 
@@ -53,6 +54,7 @@ export default async function AdminDashboardPage({ searchParams }: PageProps<"/a
         <StatTile label="Provider sign-ups" value={String(d.providers)} context={`+${d.providers_7d} this week`} href="/admin/businesses" />
       </section>
 
+      <ActivityCard />
       <RevenueCard range={range} keep={`&src=${sourceDays}`} />
       <SignupSourcesCard days={sourceDays} revParam={range} />
 

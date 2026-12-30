@@ -250,3 +250,12 @@ Owner request: the homepage shows only the "For homeowners" bullet list; the "Fo
 ## 2026-12-29 — For providers page: "Built for real businesses"
 
 Owner request: make it clear HomeHire is a professional marketplace for businesses, brand-new to established. Added as its own section on /for-providers (four points: business name and logo on every bid, trust badges, professional paperwork with Pro, room to grow with Pro), and on the pros comparison one-pager. Kept factual and respectful toward competitors' workers.
+
+## 2026-12-30 — Admin dashboard: who is using HomeHire
+
+Owner request: show providers and homeowners logged in today and over all time, next to the totals, plus a live per-day feed.
+
+- "Logged in" means used the site while signed in that day (Austin time). Recorded at most once per person, per browser, per day (`user_daily_activity`, read only by admins through `admin_activity()`).
+- Visitors who are not signed in are not counted (they cannot be told apart).
+- Past days were back-filled from each account's most recent sign-in only; full counting starts 2026-12-29.
+- Admins and App Store review accounts are left out; homeowners are counted only with a real login (email), matching the dashboard's customer count. "Providers" counts provider accounts (owners and team members).

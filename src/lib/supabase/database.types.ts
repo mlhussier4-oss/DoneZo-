@@ -1247,6 +1247,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"user_daily_activity": {
+                  Row: {
+                    "day": string,"role": Database["public"]['Enums']["app_role"],"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day": string,"role": Database["public"]['Enums']["app_role"],"user_id": string
+                  }
+                  Update: {
+                    "day"?: string,"role"?: Database["public"]['Enums']["app_role"],"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"zip_codes": {
                   Row: {
                     "latitude": number,"longitude": number,"zip": string
@@ -1302,6 +1316,9 @@ isOneToOne: false
                            },
 "accept_payment_terms":
 { Args: { "p_business_id": string,"p_version": string }; Returns: undefined
+                           },
+"admin_activity":
+{ Args: { "p_days"?: number }; Returns: Json
                            },
 "admin_dashboard":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -1925,6 +1942,9 @@ isOneToOne: false
                            },
 "next_document_number":
 { Args: { "p_business_id": string,"p_kind": string }; Returns: number
+                           },
+"note_activity":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "notify":
 { Args: { "p_body": string,"p_kind": string,"p_link": string,"p_title": string,"p_user_id": string }; Returns: undefined

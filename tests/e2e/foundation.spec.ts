@@ -231,6 +231,11 @@ test.describe("administrators", () => {
     await expect(page.getByRole("heading", { name: "Business dashboard" })).toBeVisible();
     await expect(page.getByTestId("admin-kpis")).toContainText("Customers (with logins)");
     await expect(page.getByTestId("admin-kpis")).toContainText("Subscribed providers");
+    // Who's using HomeHire (owner request 2026-12-30): today and all time, next to the totals, plus a daily feed.
+    await expect(page.getByTestId("activity-today")).toContainText("Providers logged in");
+    await expect(page.getByTestId("activity-all-time")).toContainText("Homeowners who have logged in");
+    await expect(page.getByTestId("activity-feed").locator("li")).toHaveCount(30);
+    if (process.env.ACTIVITY_SHOT) await page.getByTestId("activity").screenshot({ path: process.env.ACTIVITY_SHOT });
 
     const name = `Gutter cleaning ${Date.now()}`;
     const slug = `e2e-gutter-cleaning-${Date.now()}`;
