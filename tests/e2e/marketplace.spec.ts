@@ -125,9 +125,24 @@ test.describe("marketplace: post → bid → accept → message → change → c
     // 4. Bids appear live in the drop-down under the job, without reloading. The customer picks one.
     await expect(page.getByText("Bids (2)")).toBeVisible({ timeout: 15_000 });
     await expect(page.getByTestId("pick-note")).toContainText("that provider has 5 minutes to confirm your job");
-    await expect(page.getByRole("link", { name: /^Alpha Lawn Co/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /^Bravo Yard Pros/ })).toBeVisible();
-    await expect(page.getByText("Insured", { exact: true })).toHaveCount(1); // only Alpha said they're insured
+    // The bid line-up (owner request 2026-12-30): earliest bid first, with how long ago each was sent.
+    const lineup = page.getByTestId("bid-lineup");
+    const rows = lineup.getByTestId("bid-card");
+    await expect(rows.first()).toContainText("Alpha Lawn Co");
+    await expect(rows.first()).toContainText("First bid");
+    await expect(rows.nth(1)).toContainText("Bravo Yard Pros");
+    await expect(rows.first().getByTestId("bid-age")).toContainText(/Sent .* ago · .* after you posted/);
+    // Hovering a pro's picture pops up their profile; only Alpha said they're insured.
+    await lineup.scrollIntoViewIfNeeded();
+    await page.mouse.wheel(0, 250);
+    if (process.env.LINEUP_SHOT) await page.screenshot({ path: process.env.LINEUP_SHOT.replace(".png", "-clean.png") });
+    await rows.first().getByTestId("profile-bubble").hover();
+    await expect(rows.first().getByTestId("profile-popup")).toContainText("Insured");
+    if (process.env.LINEUP_SHOT) await page.screenshot({ path: process.env.LINEUP_SHOT, fullPage: false });
+    await rows.nth(1).getByTestId("profile-bubble").hover();
+    await expect(rows.nth(1).getByTestId("profile-popup")).toBeVisible();
+    await expect(rows.nth(1).getByTestId("profile-popup")).not.toContainText("Insured");
+    await page.mouse.move(0, 0);
     page.once("dialog", (d) => d.accept());
     await page.getByRole("button", { name: "Choose Alpha Lawn Co" }).click();
     const waiting = page.getByTestId("waiting-panel");

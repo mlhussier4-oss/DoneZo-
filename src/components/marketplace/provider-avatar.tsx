@@ -1,4 +1,4 @@
-import { publicMediaUrl } from "@/lib/marketplace/queries";
+import { publicMediaUrl } from "@/lib/marketplace/public-media";
 import { cn } from "@/lib/utils";
 
 export function ProviderAvatar({ name, logoPath, size = "md" }: { name: string; logoPath: string | null; size?: "md" | "lg" }) {

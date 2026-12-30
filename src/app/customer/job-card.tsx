@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CalendarCheck, ChevronDown, Inbox, MessageSquare, Timer } from "lucide-react";
 import { CategoryIcon } from "@/components/brand/category-icon";
-import { BidCard } from "@/components/marketplace/bid-card";
+import { BidLineup } from "@/components/marketplace/bid-lineup";
 import { MessageThread } from "@/components/marketplace/message-thread";
 import type { ThreadMessage } from "@/lib/marketplace/queries";
 import { Badge } from "@/components/ui/badge";
@@ -47,7 +47,7 @@ export function JobCard({ req, bids, booking, thread, userId, visits = [], quote
   const available = bids.filter((b) => b.status === "submitted");
 
   return (
-    <article className="overflow-hidden rounded-xl border border-border bg-card shadow-sm" data-testid="job-card">
+    <article className="rounded-xl border border-border bg-card shadow-sm" data-testid="job-card">
       <header className="flex items-start gap-3 border-b border-border p-4 sm:p-5">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary text-cta">
           <CategoryIcon name={req.service_categories?.icon ?? "wrench"} className="size-6" />
@@ -79,7 +79,7 @@ export function JobCard({ req, bids, booking, thread, userId, visits = [], quote
               <StepHint>{req.in_person_quote && !available.length
                 ? "Pros you invited out send their price here after the visit. Then compare and tap Choose on the one you want."
                 : available.length
-                ? "Compare the prices, reviews and timing, then tap Choose on the bid you want. You pay only after the work is done."
+                ? "Compare the prices and how fast each pro bid. Hover over or tap a picture to see that pro's profile, then tap Choose on the bid you want. You pay only after the work is done."
                 : "Nothing to do right now. Bids pop up here by themselves as pros send them."}</StepHint>
               {/* How picking works (owner request 2026-11-13), shown above the bids. */}
               <div className="flex items-start gap-3 rounded-lg border border-cta/60 bg-accent-soft p-3 text-sm" data-testid="pick-note">
@@ -90,11 +90,10 @@ export function JobCard({ req, bids, booking, thread, userId, visits = [], quote
                   you can pick any of your other bids, so you don&apos;t waste time.
                 </p>
               </div>
-              {available.length ? available.map((b) => (
-                <BidCard key={b.id} bid={b}>
-                  <AcceptBidButton bidId={b.id} businessName={b.business.name} priceCents={b.price_cents} />
-                </BidCard>
-              )) : (
+              {available.length ? (
+                <BidLineup bids={available} postedAt={req.created_at}
+                  actions={Object.fromEntries(available.map((b) => [b.id, <AcceptBidButton key={b.id} bidId={b.id} businessName={b.business.name} priceCents={b.price_cents} />]))} />
+              ) : (
                 <div className="flex items-start gap-3 rounded-lg border border-dashed border-border p-4 text-sm">
                   <Inbox className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
                   {req.in_person_quote
@@ -153,7 +152,7 @@ export function JobCard({ req, bids, booking, thread, userId, visits = [], quote
               <span>Other bids ({available.length}), available if you drop this provider</span>
               <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
             </summary>
-            <div className="mt-3 space-y-3">{available.map((b) => <BidCard key={b.id} bid={b} />)}</div>
+            <div className="mt-3"><BidLineup bids={available} postedAt={req.created_at} /></div>
           </details>
         ) : null}
 

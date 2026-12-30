@@ -53,7 +53,4 @@ export async function signedRequestPhotos(paths: string[]): Promise<string[]> {
   return (data ?? []).map((d) => d.signedUrl).filter(Boolean) as string[];
 }
 
-export function publicMediaUrl(path: string | null | undefined): string | null {
-  if (!path) return null;
-  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/business-media/${path}`;
-}
+export { publicMediaUrl } from "./public-media";
