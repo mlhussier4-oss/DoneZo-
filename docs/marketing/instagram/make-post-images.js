@@ -50,7 +50,7 @@ function body(p, t) {
     await pg.setContent(body(p, t)); await pg.evaluate(() => document.fonts.ready);
     const of = await pg.evaluate(() => { const m = document.querySelector('.mid'); return m.scrollHeight - m.clientHeight; });
     if (of > 0) console.log('overflow', p.n, of);
-    await pg.screenshot({ path: `' + __dirname + '/posts/post-${String(p.n).padStart(2, '0')}.png` });
+    await pg.screenshot({ path: `${__dirname}/posts/post-${String(p.n).padStart(2, '0')}.png` });
   }
   await b.close();
 })();
