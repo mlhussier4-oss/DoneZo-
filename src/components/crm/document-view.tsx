@@ -1,4 +1,9 @@
 import { formatDate, formatMoney } from "@/lib/format";
+import { publicMediaUrl } from "@/lib/marketplace/public-media";
+import { signatureFont } from "@/lib/fonts";
+
+/** HomeHire Pro branding (owner request 2026-12-30); null on Basic. */
+export type DocumentBranding = { display_name: string | null; logo_path: string | null; signer_name: string | null; signer_title: string | null } | null;
 
 export type DocumentViewData = {
   kind: "invoice" | "estimate";
@@ -12,7 +17,7 @@ export type DocumentViewData = {
   tax_cents: number;
   total_cents: number;
   amount_paid_cents?: number;
-  business: { name: string; email: string | null; phone: string | null };
+  business: { name: string; email: string | null; phone: string | null; branding?: DocumentBranding };
   customer_name: string;
   line_items: { description: string; quantity: number | string; unit_price_cents: number; amount_cents: number }[];
 };
@@ -20,12 +25,18 @@ export type DocumentViewData = {
 /** The invoice/estimate as the customer sees it. Used on the provider's page and the customer's link. */
 export function DocumentView({ doc }: { doc: DocumentViewData }) {
   const balance = doc.total_cents - (doc.amount_paid_cents ?? 0);
+  const brand = doc.business.branding ?? null;
+  const logo = brand?.logo_path ? publicMediaUrl(brand.logo_path) : null;
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
-        <div>
-          <p className="text-lg font-semibold">{doc.business.name}</p>
-          <p className="text-sm text-muted-foreground">{[doc.business.phone, doc.business.email].filter(Boolean).join(" · ")}</p>
+        <div className="flex items-center gap-3" data-testid="doc-business">
+          {/* eslint-disable-next-line @next/next/no-img-element -- the pro's public logo */}
+          {logo ? <img src={logo} alt={`${brand?.display_name || doc.business.name} logo`} className="max-h-16 max-w-32 rounded-md object-contain" /> : null}
+          <div>
+            <p className="text-lg font-semibold">{brand?.display_name || doc.business.name}</p>
+            <p className="text-sm text-muted-foreground">{[doc.business.phone, doc.business.email].filter(Boolean).join(" · ")}</p>
+          </div>
         </div>
         <div className="text-sm sm:text-right">
           <p className="text-lg font-semibold capitalize">{doc.kind} #{doc.number}</p>
@@ -69,6 +80,17 @@ export function DocumentView({ doc }: { doc: DocumentViewData }) {
         ) : null}
       </div>
       {doc.notes ? <p className="whitespace-pre-wrap rounded-lg bg-muted p-3 text-sm">{doc.notes}</p> : null}
+      {brand?.signer_name ? <Signature name={brand.signer_name} title={brand.signer_title} /> : null}
+    </div>
+  );
+}
+
+/** The pro's signature at the bottom of a Pro invoice or estimate. */
+export function Signature({ name, title }: { name: string; title: string | null }) {
+  return (
+    <div className="ml-auto w-fit min-w-56 pt-4 text-right" data-testid="doc-signature">
+      <p className={`${signatureFont.className} border-b border-foreground/40 px-2 pb-1 text-3xl leading-tight text-primary`}>{name}</p>
+      <p className="mt-1 text-xs text-muted-foreground">{title ? `${name}, ${title}` : name}</p>
     </div>
   );
 }

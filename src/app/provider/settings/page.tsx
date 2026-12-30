@@ -6,6 +6,7 @@ import { PushToggle } from "@/components/push/push-toggle";
 import { PageHeader } from "@/components/ui/page-header";
 import { requireManager } from "@/lib/auth";
 import { BusinessDetailsForm, MarketplaceToggle } from "./settings-forms";
+import { BrandingForm } from "./branding-form";
 import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { DeleteAccount } from "@/components/account/delete-account";
@@ -16,11 +17,11 @@ export const metadata: Metadata = { title: "Business settings" };
 export default async function ProviderSettingsPage() {
   const { business } = await requireManager();
   const canManage = business.memberRole !== "employee";
-  const { data: sub } = await (await createClient())
-    .from("business_subscriptions")
-    .select("status, current_period_end, cancel_at_period_end")
-    .eq("business_id", business.id)
-    .maybeSingle();
+  const supabase = await createClient();
+  const [{ data: sub }, { data: brand }] = await Promise.all([
+    supabase.from("business_subscriptions").select("status, current_period_end, cancel_at_period_end").eq("business_id", business.id).maybeSingle(),
+    supabase.from("businesses").select("doc_display_name, doc_signer_name, doc_signer_title, logo_path").eq("id", business.id).single(),
+  ]);
 
   return (
     <>
@@ -42,6 +43,19 @@ export default async function ProviderSettingsPage() {
             <BusinessDetailsForm business={business} />
           </CardContent>
         </Card>
+
+        {business.hasCrm && canManage ? (
+          <Card data-testid="branding">
+            <CardHeader>
+              <div className="flex items-center gap-3"><CardTitle>Invoice &amp; estimate branding</CardTitle><Badge tone="primary">Pro</Badge></div>
+              <CardDescription>Make your invoices and estimates look like your business: your name, logo and signature.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <BrandingForm businessId={business.id} businessName={business.name} phone={business.phone} email={business.email}
+                initial={{ displayName: brand?.doc_display_name ?? null, logoPath: brand?.logo_path ?? null, signerName: brand?.doc_signer_name ?? null, signerTitle: brand?.doc_signer_title ?? null }} />
+            </CardContent>
+          </Card>
+        ) : null}
 
         <Card>
           <CardHeader>

@@ -284,3 +284,11 @@ Owner request: the category is now "Landscaping". Homeowners pick from the commo
 ## 2026-12-30 — Automatic paid receipt
 
 Owner request: when a marketplace job's invoice becomes fully paid (Stripe-verified card payment, or the pro recording cash/Venmo/Cash App/check), the homeowner gets a "Payment received … Thank you!" message in the job chat with a tappable link to the paid invoice, and one "Paid, thank you!" notification (phone alert if on). Partial payments don't send one. Card and pro-recorded payments are worded differently.
+
+## 2026-12-30 — Pro invoice & estimate branding
+
+Owner request: HomeHire Pro (and Priority) pros can brand their invoices and estimates from Business settings: the business name to print, their logo (same logo as the marketplace profile) and a signature (name, optional title) shown in handwriting style at the bottom. Live preview on the settings page. HomeHire Basic is unchanged; the database refuses branding on Basic and only shows it while the business is on a plan with business tools. Another pro can't look up a business's branding settings.
+
+## 2026-12-30 — Sealed bids re-checked
+
+Owner question: confirmed pros never see who else bid on a job, other bids or prices; the job board shows only their own bid, and pros who aren't chosen are told only that "the customer chose another provider". Extra automated checks added.

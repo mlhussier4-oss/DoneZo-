@@ -16,10 +16,12 @@ async function EstimateContent({ params }: { params: PageProps<"/e/[token]">["pa
   const { data } = await createPublicClient().rpc("get_public_estimate", { p_token: token });
   if (!data) notFound();
   const doc = data as unknown as DocumentViewData & { status: string };
+  // Pro branding (owner request 2026-12-30) can print a different business name.
+  const shownName = (doc.business as { branding?: { display_name?: string | null } | null }).branding?.display_name || doc.business.name;
   return (
     <>
       <div className="mb-4 flex items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">Estimate from {doc.business.name}</h1>
+        <h1 className="text-xl font-semibold">Estimate from {shownName}</h1>
         {doc.status === "accepted" || doc.status === "converted" ? <Badge tone="success">Accepted</Badge> : doc.status === "declined" ? <Badge tone="danger">Declined</Badge> : null}
       </div>
       <Card>
@@ -28,7 +30,7 @@ async function EstimateContent({ params }: { params: PageProps<"/e/[token]">["pa
         </CardContent>
       </Card>
       <p className="mt-4 text-center text-sm text-muted-foreground">
-        To accept this estimate, contact {doc.business.name}{doc.business.phone ? ` at ${doc.business.phone}` : ""}.
+        To accept this estimate, contact {shownName}{doc.business.phone ? ` at ${doc.business.phone}` : ""}.
       </p>
     </>
   );

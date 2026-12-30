@@ -62,6 +62,22 @@ test.describe("CRM-only provider runs their business without the marketplace", (
     await page.getByTestId("photo-input").setInputFiles({ name: "after.png", mimeType: "image/png", buffer: PNG });
     await expect(page.getByRole("img", { name: "After" })).toBeVisible();
 
+    // Pro branding (owner request 2026-12-30): logo, name on invoices and a signature, with a live preview.
+    const jobUrl = page.url();
+    await page.goto("/provider/settings");
+    await page.waitForLoadState("networkidle");
+    const brand = page.getByTestId("branding");
+    await brand.getByTestId("logo-input").setInputFiles(process.env.BRAND_LOGO ?? { name: "logo.png", mimeType: "image/png", buffer: PNG });
+    await expect(brand.getByRole("img", { name: "Your logo" })).toBeVisible({ timeout: 15_000 });
+    await brand.getByLabel("Business name on invoices").fill("Green Blade Lawn & Landscape");
+    await brand.getByLabel("Signature: your name").fill("Marcus Lee");
+    await brand.getByLabel("Your title (optional)").fill("Owner");
+    await expect(brand.getByTestId("branding-preview").getByTestId("doc-signature")).toContainText("Marcus Lee, Owner");
+    await brand.getByRole("button", { name: "Save branding" }).click();
+    await expect(brand.getByText("Saved. Your invoices and estimates now show this.")).toBeVisible();
+    if (process.env.BRAND_SHOT) await brand.screenshot({ path: `${process.env.BRAND_SHOT}-settings.png` });
+    await page.goto(jobUrl);
+
     // 5. Invoice the job, send it.
     await page.getByRole("button", { name: "Create invoice" }).click();
     await expect(page.getByRole("heading", { level: 1, name: /Invoice #1/ })).toBeVisible();
@@ -74,8 +90,11 @@ test.describe("CRM-only provider runs their business without the marketplace", (
     const anon = await browser.newContext();
     const customerView = await anon.newPage();
     await customerView.goto(link);
-    await expect(customerView.getByRole("heading", { name: "Invoice from Green Blade Lawn Care" })).toBeVisible();
+    await expect(customerView.getByRole("heading", { name: "Invoice from Green Blade Lawn & Landscape" })).toBeVisible();
     await expect(customerView.getByText("$45.00 due")).toBeVisible();
+    await expect(customerView.getByTestId("doc-business")).toContainText("Green Blade Lawn & Landscape");
+    await expect(customerView.getByTestId("doc-signature")).toContainText("Marcus Lee, Owner");
+    if (process.env.BRAND_SHOT) await customerView.screenshot({ path: `${process.env.BRAND_SHOT}-invoice.png`, fullPage: true });
     await anon.close();
 
     // 7. Record cash, then Venmo for the rest.

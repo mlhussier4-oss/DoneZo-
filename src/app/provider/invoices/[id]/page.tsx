@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { StepHint } from "@/components/ui/step-hint";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { DocumentView } from "@/components/crm/document-view";
+import { DocumentView, type DocumentBranding } from "@/components/crm/document-view";
 import { ShareLink } from "@/components/crm/share-link";
 import { InvoiceStatusBadge, VerificationBadge } from "@/components/crm/status-badges";
 import { Badge } from "@/components/ui/badge";
@@ -26,6 +26,7 @@ export default async function InvoicePage({ params }: PageProps<"/provider/invoi
   const { id } = await params;
   if (!uuid.safeParse(id).success) notFound();
   const supabase = await createClient();
+  const { data: branding } = await supabase.rpc("document_branding", { p_business_id: business.id });
   const { data: inv } = await supabase
     .from("invoices")
     .select("*, crm_customers(id, full_name), invoice_line_items(description, quantity, unit_price_cents, amount_cents, position), jobs(id, title)")
@@ -82,7 +83,7 @@ export default async function InvoicePage({ params }: PageProps<"/provider/invoi
                 tax_cents: inv.tax_cents,
                 total_cents: inv.total_cents,
                 amount_paid_cents: inv.amount_paid_cents,
-                business: { name: business.name, email: business.email, phone: business.phone },
+                business: { name: business.name, email: business.email, phone: business.phone, branding: branding as DocumentBranding },
                 customer_name: inv.crm_customers?.full_name ?? "",
                 line_items: lines,
               }}
