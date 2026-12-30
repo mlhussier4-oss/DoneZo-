@@ -34,7 +34,7 @@ h1 span{color:#f5c21b}
  <div class="foot"><span class="paid">✓ Paid</span><div class="sig"><p>Your Name</p><small>Your Name, Owner</small></div></div>
 </div>
 <div class="note">Sample invoice. Branding is included with HomeHire Pro and Priority.</div>
-<div class="cta"><b>HomeHire Pro · $19.99/mo</b><span>homehire.us/for-providers</span></div>
+<div class="cta"><b>Included with HomeHire Pro</b><span>homehire.us/for-providers</span></div>
 </body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 } });
