@@ -259,3 +259,12 @@ Owner request: show providers and homeowners logged in today and over all time, 
 - Visitors who are not signed in are not counted (they cannot be told apart).
 - Past days were back-filled from each account's most recent sign-in only; full counting starts 2026-12-29.
 - Admins and App Store review accounts are left out; homeowners are counted only with a real login (email), matching the dashboard's customer count. "Providers" counts provider accounts (owners and team members).
+
+## 2026-12-30 — Homeowner bid board: clean line-up with bid speed
+
+Owner request: a clean, easy-to-read line-up of bids; the pro's picture in a bubble that pops up their profile on hover; how many minutes each bid has been in, so homeowners can weigh who bid fastest.
+
+- Bids are listed earliest first; the earliest gets a "First bid" tag (only when there are 2+ bids).
+- Each row: picture, business name, rating, when they can do it, "Sent X min ago · Y min after you posted", price and Choose button. Ticks every 30 seconds.
+- Hover the picture on a computer, or tap it on a phone, for the pop-up profile (rating, jobs done, years, badges, about, work photos, 2 latest reviews, payment methods, link to full profile).
+- Bids stay sealed: each homeowner only sees bids on their own job (unchanged).
