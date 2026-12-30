@@ -99,7 +99,7 @@ test.describe("CRM-only provider runs their business without the marketplace", (
     await expect(page.getByRole("cell", { name: "Venmo" })).toBeVisible();
     await expect(page.getByRole("cell", { name: "Cash", exact: true })).toBeVisible();
     await page.goto("/provider/reports");
-    await expect(page.getByText("Lawn mowing").or(page.getByText("Uncategorized")).first()).toBeVisible();
+    await expect(page.getByText("Landscaping").or(page.getByText("Uncategorized")).first()).toBeVisible();
   });
 
   test("estimate is accepted and turned into an invoice with the same lines", async ({ page }) => {

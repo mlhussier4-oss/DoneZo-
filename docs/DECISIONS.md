@@ -276,3 +276,11 @@ Owner request: a notification in the admin dashboard, also pushed to the owner's
 ## 2026-12-30 — Artificial turf removed
 
 Owner request: the Artificial turf category was deleted from the live site (no jobs had used it; one pro had it ticked). The in-person quote feature stays in the code but no current category uses it.
+
+## 2026-12-30 — Landscaping (was Lawn mowing)
+
+Owner request: the category is now "Landscaping". Homeowners pick from the common jobs (mowing, edging, hedges, leaf cleanup, flower beds, mulch or rock, tree trimming, sod, sprinklers, planting, design), then describe the specific job in a box right under the list. Same category behind the scenes, so pros who offered lawn mowing now offer landscaping.
+
+## 2026-12-30 — Automatic paid receipt
+
+Owner request: when a marketplace job's invoice becomes fully paid (Stripe-verified card payment, or the pro recording cash/Venmo/Cash App/check), the homeowner gets a "Payment received … Thank you!" message in the job chat with a tappable link to the paid invoice, and one "Paid, thank you!" notification (phone alert if on). Partial payments don't send one. Card and pro-recorded payments are worded differently.

@@ -103,7 +103,7 @@ export function MessageThread({
                   // eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL from private storage
                   <img src={m.photo_url} alt="Shared photo" className="mb-1 max-h-60 rounded-lg" />
                 ) : null}
-                {m.body ? <p className="whitespace-pre-wrap">{m.body}</p> : null}
+                {m.body ? <p className="whitespace-pre-wrap break-words">{withSiteLinks(m.body)}</p> : null}
                 <p className={cn("mt-1 text-[11px]", mine ? "text-primary-foreground/70" : "text-muted-foreground")}>
                   {new Date(m.created_at).toLocaleString("en-US", { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}
                 </p>
@@ -137,4 +137,17 @@ export function MessageThread({
       {error ? <Alert tone="error">{error}</Alert> : null}
     </div>
   );
+}
+
+/**
+ * Invoice and receipt links HomeHire posts in the chat (e.g. "Your paid receipt: https://homehire.us/i/…") become
+ * tappable. Only links to HomeHire's own invoice and estimate pages are made clickable; anything else stays text.
+ */
+const SITE_LINK = /(https?:\/\/(?:www\.)?(?:homehire\.us|donezo\.org|localhost:\d+|127\.0\.0\.1:\d+)\/(?:i|e)\/[A-Za-z0-9_-]+|(?<![\w/])\/(?:i|e)\/[A-Za-z0-9_-]+)/g;
+function withSiteLinks(body: string): React.ReactNode[] {
+  return body.split(SITE_LINK).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const path = part.replace(/^https?:\/\/[^/]+/, "");
+    return <a key={i} href={path} className="font-semibold underline underline-offset-2">{path.startsWith("/e/") ? "Open estimate" : "Open invoice"}</a>;
+  });
 }

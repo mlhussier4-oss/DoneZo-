@@ -24,7 +24,10 @@ export type CategoryQuestion = {
 /** One or two optional quick-pick questions per service. Keys are stored in service_requests.details. */
 export const categoryQuestions: Record<string, CategoryQuestion[]> = {
   "junk-removal": [{ key: "volume", label: "About how much?", short: "Amount", options: ["A few items", "Pickup-truck load", "Trailer load or more"] }],
+  // Landscaping (owner request 2026-12-30; the code name stays "lawn-mowing" so history carries over).
   "lawn-mowing": [
+    { key: "services", label: "What do you need? (pick all that apply)", short: "Services", multiple: true,
+      options: ["Lawn mowing", "Edging and trimming", "Hedge and shrub trimming", "Leaf cleanup", "Weeding and flower beds", "Mulch or rock", "Tree trimming", "Sod or new grass", "Sprinkler repair", "Planting", "Landscape design"] },
     { key: "yard_size", label: "Yard size (mowed area)", short: "Yard", options: ["Small: under 3,000 sq ft", "Medium: 3,000–8,000 sq ft", "Large: 8,000–15,000 sq ft", "Extra large: over 15,000 sq ft (⅓ acre+)"] },
     { key: "dimensions", label: "Yard dimensions in feet, if you know them", short: "Dimensions", options: [], text: { placeholder: "e.g. 40 x 60", maxLength: 60 } },
     { key: "frequency", label: "How often?", short: "How often", options: ["One time", "Weekly", "Every 2 weeks"] },
@@ -89,6 +92,7 @@ export const categoryQuestions: Record<string, CategoryQuestion[]> = {
 /** "Bathrooms: 2" style labels for a job's answers (older jobs may use keys no longer asked; those show the answer alone). */
 /** Small grey example text shown under a service tile (owner request: show what "Misc / other" covers). */
 export const categoryExamples: Record<string, string> = {
+  "lawn-mowing": "Mowing, hedges, mulch, leaf cleanup, flower beds, sod, tree trimming and more",
   "turf-installation": "Backyards, pet areas, putting greens and replacing old grass",
   painting: "Rooms, ceilings, trim, cabinets, exterior, fences and decks",
   misc: "Snow removal, window cleaning, gutter cleaning, furniture assembly, TV mounting, holiday lights and more",

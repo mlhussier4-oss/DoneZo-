@@ -13,7 +13,7 @@ async function marketplaceProvider(browser: Browser, name: string, zip = "78704"
   await page.goto("/provider/marketplace/profile");
   await page.getByLabel("Home ZIP code").fill(zip);
   await page.getByLabel("Service radius (miles)").fill("20");
-  await page.getByLabel("Lawn mowing").check();
+  await page.getByLabel("Landscaping").check();
   await expect(page.getByRole("checkbox", { name: /Misc \/ other/ })).toBeChecked(); // on for everyone by default
   const card = page.getByRole("checkbox", { name: /Card \(through HomeHire\)/ });
   await expect(card).toBeChecked();
@@ -35,7 +35,7 @@ async function postJobAsNewCustomer(page: Page, description: string) {
   await page.getByTestId("request-photos").setInputFiles({ name: "yard.png", mimeType: "image/png", buffer: PNG });
   await expect(page.getByRole("img", { name: "Photo 1" })).toBeVisible();
   await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByLabel("What needs to be done?").fill(description);
+  await page.getByLabel(/^(What needs to be done\?|Describe the specific job)/).fill(description);
   await page.getByRole("button", { name: /^Medium:/ }).click();
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("radio", { name: "Later this week" }).click();
@@ -299,7 +299,7 @@ test.describe("marketplace: post → bid → accept → message → change → c
     await page.waitForLoadState("networkidle");
     await page.getByTestId("request-photos").setInputFiles({ name: "room.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "Continue" }).click();
-    await page.getByLabel("What needs to be done?").fill("Two-bedroom apartment, regular clean");
+    await page.getByLabel(/^(What needs to be done\?|Describe the specific job)/).fill("Two-bedroom apartment, regular clean");
     await page.getByRole("button", { name: "Apartment" }).click();
     await page.getByRole("button", { name: "1,000–1,500 sq ft" }).click();
     await page.getByRole("group", { name: /^Bathrooms/ }).getByRole("button", { name: "2", exact: true }).click();
@@ -343,7 +343,12 @@ test.describe("marketplace: post → bid → accept → message → change → c
     await page.waitForLoadState("networkidle");
     await page.getByTestId("request-photos").setInputFiles({ name: "yard.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "Continue" }).click();
-    await page.getByLabel("What needs to be done?").fill("Mow the back yard");
+    // Landscaping (owner request 2026-12-30): common jobs to pick from, then a box for the specific job.
+    await page.getByRole("button", { name: "Lawn mowing", exact: true }).click();
+    await page.getByRole("button", { name: "Hedge and shrub trimming" }).click();
+    await expect(page.getByRole("button", { name: "Hedge and shrub trimming" })).toHaveAttribute("aria-pressed", "true");
+    await page.getByLabel("Describe the specific job").fill("Mow the back yard, trim the hedges by the fence");
+    if (process.env.LANDSCAPE_SHOT) await page.screenshot({ path: process.env.LANDSCAPE_SHOT, fullPage: true });
     await page.getByRole("button", { name: "Small: under 3,000 sq ft" }).click();
     await page.getByLabel("Yard dimensions in feet, if you know them (optional)").fill("40x60");
     await expect(page.getByText("≈ 2,400 sq ft")).toBeVisible();
@@ -358,7 +363,7 @@ test.describe("marketplace: post → bid → accept → message → change → c
     await page.waitForLoadState("networkidle");
     await page.getByTestId("request-photos").setInputFiles({ name: "car.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "Continue" }).click();
-    await page.getByLabel("What needs to be done?").fill("Full detail on the family SUV");
+    await page.getByLabel(/^(What needs to be done\?|Describe the specific job)/).fill("Full detail on the family SUV");
     await page.getByRole("button", { name: "SUV or crossover" }).click();
     await page.getByRole("button", { name: "Both", exact: true }).click();
     await page.getByRole("button", { name: "Water and power" }).click();
@@ -376,7 +381,7 @@ test.describe("marketplace: post → bid → accept → message → change → c
     await page.waitForLoadState("networkidle");
     await page.getByTestId("request-photos").setInputFiles({ name: "boxes.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "Continue" }).click();
-    await page.getByLabel("What needs to be done?").fill("Move a 2-bedroom apartment");
+    await page.getByLabel(/^(What needs to be done\?|Describe the specific job)/).fill("Move a 2-bedroom apartment");
     await page.getByRole("button", { name: "16–30 items" }).click();
     await page.getByRole("group", { name: "Stairs at pickup" }).getByRole("button", { name: "2 flights" }).click();
     await page.getByRole("group", { name: "Stairs at delivery" }).getByRole("button", { name: "Ground floor or elevator" }).click();
@@ -401,7 +406,7 @@ test.describe("marketplace: post → bid → accept → message → change → c
     await expect(page.getByRole("button", { name: "Add a photo to continue" })).toBeDisabled();
     await page.getByTestId("request-photos").setInputFiles({ name: "yard.png", mimeType: "image/png", buffer: PNG });
     await page.getByRole("button", { name: "Continue" }).click();
-    await page.getByLabel("What needs to be done?").fill("Mow the lawn");
+    await page.getByLabel(/^(What needs to be done\?|Describe the specific job)/).fill("Mow the lawn");
     await page.getByRole("button", { name: "Continue" }).click();
     await page.getByRole("radio", { name: "As soon as possible" }).click();
     await page.getByRole("button", { name: "Continue" }).click();
@@ -426,8 +431,8 @@ test.describe("posting a job on a phone @mobile", () => {
     await signedInCustomer(page);
     await page.goto("/post-job");
     await expect(page.getByRole("heading", { name: "What do you need done?" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Lawn mowing" })).toBeVisible();
-    const box = await page.getByRole("button", { name: "Lawn mowing" }).boundingBox();
+    await expect(page.getByRole("button", { name: "Landscaping" })).toBeVisible();
+    const box = await page.getByRole("button", { name: "Landscaping" }).boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(44);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);

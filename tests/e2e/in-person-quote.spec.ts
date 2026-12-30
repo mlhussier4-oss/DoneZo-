@@ -51,7 +51,7 @@ test("in-person quote: banner for pros, visit offer, homeowner invite, private c
   await home.getByTestId("request-photos").setInputFiles({ name: "room.png", mimeType: "image/png", buffer: PNG });
   await expect(home.getByRole("button", { name: "Continue" })).toBeEnabled({ timeout: 20_000 });
   await home.getByRole("button", { name: "Continue" }).click();
-  await home.getByLabel("What needs to be done?").fill(description);
+  await home.getByLabel(/^(What needs to be done\?|Describe the specific job)/).fill(description);
   await home.getByRole("button", { name: "Over 1,500 sq ft" }).click();
   await home.getByRole("button", { name: "Grass", exact: true }).click();
   await home.getByRole("radio", { name: "Request an in-person quote" }).click();
@@ -145,7 +145,7 @@ test("painting takes regular bids only: no in-person quote option", async ({ pag
   await page.getByRole("button", { name: "1,500–2,500 sq ft" }).click();
   await page.getByRole("button", { name: "1 story" }).click();
   await page.getByRole("button", { name: "Painter supplies paint" }).click();
-  await page.getByLabel("What needs to be done?").fill("Repaint the main living areas and three bedrooms");
+  await page.getByLabel(/^(What needs to be done\?|Describe the specific job)/).fill("Repaint the main living areas and three bedrooms");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("radio", { name: "Later this week" }).click();
   await page.getByRole("button", { name: "Continue" }).click();

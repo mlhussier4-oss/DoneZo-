@@ -23,7 +23,7 @@ test("homeowners can post an artificial turf job with a few taps", async ({ page
   await expect(page.getByRole("button", { name: "Continue" })).toBeEnabled({ timeout: 20_000 });
   await page.getByRole("button", { name: "Continue" }).click();
 
-  await page.getByLabel("What needs to be done?").fill("Replace the backyard grass with pet-friendly turf.");
+  await page.getByLabel(/^(What needs to be done\?|Describe the specific job)/).fill("Replace the backyard grass with pet-friendly turf.");
   await page.getByRole("button", { name: "300–800 sq ft" }).click();
   await page.getByRole("button", { name: "Grass", exact: true }).click();
   await page.getByRole("button", { name: "Pets" }).click();
