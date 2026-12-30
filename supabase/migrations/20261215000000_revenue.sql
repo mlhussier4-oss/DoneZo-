@@ -39,7 +39,7 @@ revoke all on function public.record_subscription_refund(text, integer) from pub
 grant execute on function public.record_subscription_refund(text, integer) to service_role;
 
 -- Admin only: income for a period, in Central time. p_range: 'today' (by hour), '7d' and '30d' (by day), 'year' (by month).
--- Subscriptions are net of refunds; card fees are HomeHire's 10% of Stripe-verified card payments.
+-- Subscriptions are net of refunds; card fees are HomeHire's fee (3%) on Stripe-verified card payments.
 create function public.admin_revenue(p_range text default '30d')
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare

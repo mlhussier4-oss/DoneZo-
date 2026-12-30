@@ -235,6 +235,12 @@ test.describe("administrators", () => {
     await expect(page.getByTestId("activity-today")).toContainText("Providers logged in");
     await expect(page.getByTestId("activity-all-time")).toContainText("Homeowners who have logged in");
     await expect(page.getByTestId("activity-feed").locator("li")).toHaveCount(30);
+    // Admin notifications (owner request 2026-12-30): new pro sign-ups show up here and on the admin's phone.
+    await page.getByRole("link", { name: "Notifications" }).first().click();
+    await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
+    await expect(page.getByText(/New subscriber:/).first()).toBeVisible();
+    if (process.env.ALERT_SHOT) await page.screenshot({ path: process.env.ALERT_SHOT });
+    await page.goto("/admin");
     if (process.env.ACTIVITY_SHOT) await page.getByTestId("activity").screenshot({ path: process.env.ACTIVITY_SHOT });
 
     const name = `Gutter cleaning ${Date.now()}`;

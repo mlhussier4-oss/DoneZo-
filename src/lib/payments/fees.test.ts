@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { applicationFeeCents, formatFeePercent } from "./fees";
 
 describe("HomeHire card fee", () => {
-  it("is 10% of the payment, to the cent", () => {
+  it("is the set percentage of the payment, to the cent (3% today; 10% checks the math)", () => {
     expect(applicationFeeCents(6500, 1000)).toBe(650);
     expect(applicationFeeCents(999, 1000)).toBe(100); // 99.9 rounds to 100
     expect(applicationFeeCents(1, 1000)).toBe(0);

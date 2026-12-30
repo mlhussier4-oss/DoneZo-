@@ -3,7 +3,7 @@
 --
 -- Owner decisions (docs/DECISIONS.md, 2026-11-11):
 --   * Providers need an active $9.99/month subscription to use DoneZo (CRM and marketplace).
---   * DoneZo takes 10% of every card payment made through DoneZo, via Stripe Connect
+--   * DoneZo takes a card fee (10% at the time; 3% since 2026-12-29, see 20261222000000) of every card payment made through DoneZo, via Stripe Connect
 --     direct charges (provider is the seller of record). No fee on cash/Venmo/Cash App/check.
 --   * Refunds return DoneZo's fee too.
 -- Payment status changes only come from verified Stripe webhooks, written by the server

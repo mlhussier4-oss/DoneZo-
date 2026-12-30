@@ -23,7 +23,7 @@ Decisions the owner has approved, and questions still open. Newest at the top of
   - **DoneZo Basic, $9.99/month:** marketplace only. Includes the profile, job board, sealed bids, the jobs they win (scheduling, messages, photos, completion), card payments for marketplace jobs with payouts, and a simple calendar of marketplace jobs.
   - **DoneZo Pro, $19.99/month:** marketplace plus all business tools: customer database, recurring services, estimates and invoices for their own customers, recorded cash/Venmo/check payments, reports and CSV, route planning, and team members.
   - Providers who only want business tools buy Pro and can keep the marketplace switched off; marketplace participation is still never forced.
-  - The 10% card fee is the same on both plans. No trial.
+  - The card fee is the same on every plan (3% since 2026-12-29; it was 10%). No trial.
   - Upgrading takes effect immediately, with Stripe charging the prorated difference. Downgrading takes effect at the next billing date.
   - After a downgrade, business records are kept but hidden until the provider upgrades again.
 - **2026-11-11 — Employees see job prices** on jobs assigned to them (no change for now).
@@ -113,7 +113,7 @@ Live private test now runs at https://homehire.us (Vercel env NEXT_PUBLIC_SITE_U
 Each provider business has a referral link (`/signup/provider?ref=CODE`, shown on **Refer & earn**). Every 2 referred providers whose **first subscription payment** Stripe confirms (`invoice.paid` on the platform account) = **1 free month of the referrer's current plan**, added as a credit to their Stripe customer balance (used automatically on the next bill). No limit. A referral whose first payment is refunded before it's used doesn't count. Credits have no cash value; Terms have a short "Provider referral program" section. **Publishing needs `invoice.paid` added to the Stripe platform webhook.**
 
 ## 2026-11-14 — Admin business dashboard and Marketplace live
-- **Dashboard** (/admin): customers with logins, subscribed providers (Pro/Basic), monthly subscription total, provider sign-ups, jobs posted today/week/total, open jobs, in progress, jobs done, card payments and HomeHire's 10% fees (30 days), bids, open support reports; daily charts (jobs posted, jobs completed, new customers, new providers) for 30 days; jobs by service; latest activity. Refreshes every 15 seconds.
+- **Dashboard** (/admin): customers with logins, subscribed providers (Pro/Basic), monthly subscription total, provider sign-ups, jobs posted today/week/total, open jobs, in progress, jobs done, card payments and HomeHire's 3% card fees (30 days), bids, open support reports; daily charts (jobs posted, jobs completed, new customers, new providers) for 30 days; jobs by service; latest activity. Refreshes every 15 seconds.
 - **Marketplace live** (/admin/marketplace): every job nationwide with every bid (provider, price, status), booking state and customer first name; filters by status, service and ZIP; refreshes every 10 seconds. Admin-only, enforced in the database.
 - Businesses list shows each provider's subscription status.
 
@@ -268,3 +268,11 @@ Owner request: a clean, easy-to-read line-up of bids; the pro's picture in a bub
 - Each row: picture, business name, rating, when they can do it, "Sent X min ago · Y min after you posted", price and Choose button. Ticks every 30 seconds.
 - Hover the picture on a computer, or tap it on a phone, for the pop-up profile (rating, jobs done, years, badges, about, work photos, 2 latest reviews, payment methods, link to full profile).
 - Bids stay sealed: each homeowner only sees bids on their own job (unchanged).
+
+## 2026-12-30 — Admin alert for each new subscriber
+
+Owner request: a notification in the admin dashboard, also pushed to the owner's phone, every time a pro subscribes (free month or paid, including coming back after cancelling). Duplicate Stripe webhooks and a free month turning paid do not alert again. Admin area now has Notifications and a "Turn on notifications" switch.
+
+## 2026-12-30 — Artificial turf removed
+
+Owner request: the Artificial turf category was deleted from the live site (no jobs had used it; one pro had it ticked). The in-person quote feature stays in the code but no current category uses it.

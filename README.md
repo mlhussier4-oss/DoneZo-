@@ -81,7 +81,7 @@ npm run db:types         # regenerate TypeScript types after changing the databa
 DoneZo uses Stripe in **test mode** (pretend money) until the owner approves going live.
 
 - **$9.99/month subscription** (Stripe Billing on DoneZo's own account). Providers can't use the CRM or marketplace without it; this is enforced in the database too.
-- **Card payments** go straight to each provider's own Stripe account (Stripe Connect **direct charges**, created with Stripe's Accounts v2). DoneZo's **10% fee** is taken automatically as an application fee and is refunded with refunds.
+- **Card payments** go straight to each provider's own Stripe account (Stripe Connect **direct charges**, created with Stripe's Accounts v2). HomeHire's **3% fee** is taken automatically as an application fee and is refunded with refunds.
 - **Payments are only marked paid when Stripe's signed webhook confirms them.** Duplicate webhooks are ignored.
 
 ### Setting up Stripe locally
