@@ -61,3 +61,31 @@ export async function setMarketplaceEnabled(_prev: SettingsState, formData: Form
     message: enabled ? "Marketplace access is on." : "Marketplace access is off. Your customers, jobs and invoices are unchanged.",
   };
 }
+
+const brandingSchema = z.object({
+  displayName: z.string().trim().max(80, "Keep it under 80 characters."),
+  signerName: z.string().trim().max(80, "Keep it under 80 characters."),
+  signerTitle: z.string().trim().max(60, "Keep it under 60 characters."),
+});
+
+/** Pro invoice & estimate branding (owner request 2026-12-30). The database also refuses it on Basic. */
+export async function updateDocumentBranding(_prev: SettingsState, formData: FormData): Promise<SettingsState> {
+  const { business } = await requireManager();
+  if (business.memberRole === "employee") return { status: "error", message: "Only the owner or a manager can change this." };
+  if (!business.hasCrm) return { status: "error", message: "Invoice branding is part of HomeHire Pro." };
+  const parsed = brandingSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) fieldErrors[String(issue.path[0])] ??= issue.message;
+    return { status: "error", fieldErrors };
+  }
+  const v = parsed.data;
+  const { error } = await (await createClient()).from("businesses").update({
+    doc_display_name: v.displayName && v.displayName !== business.name ? v.displayName : null,
+    doc_signer_name: v.signerName || null,
+    doc_signer_title: v.signerName && v.signerTitle ? v.signerTitle : null,
+  }).eq("id", business.id);
+  if (error) return { status: "error", message: error.message.includes("HomeHire Pro") ? "Invoice branding is part of HomeHire Pro." : "Could not save. Please try again." };
+  refresh();
+  return { status: "success", message: "Saved. Your invoices and estimates now show this." };
+}

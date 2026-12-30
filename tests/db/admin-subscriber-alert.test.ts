@@ -9,14 +9,15 @@ describe("admin alert when a pro subscribes", () => {
     const pro = await createUser({ role: "provider", business_name: name, full_name: "Jordan Pro" }, { subscribed: false });
     const businessId = await businessIdFor(pro.id);
     const db = adminClient();
+    const tag = Date.now().toString(36);
     const alerts = async () => (await admin.client.from("notifications").select("title, body, link").eq("kind", "admin_new_subscriber").eq("title", `New subscriber: ${name}`)).data ?? [];
 
     expect(await alerts()).toHaveLength(0); // signing up alone isn't subscribing
 
-    await db.from("business_subscriptions").upsert({ business_id: businessId, stripe_customer_id: "cus_alert", status: "incomplete" });
+    await db.from("business_subscriptions").upsert({ business_id: businessId, stripe_customer_id: `cus_alert_${tag}`, status: "incomplete" });
     expect(await alerts()).toHaveLength(0); // checkout started, not finished
 
-    await db.from("business_subscriptions").update({ status: "trialing", stripe_subscription_id: "sub_alert_1" }).eq("business_id", businessId);
+    await db.from("business_subscriptions").update({ status: "trialing", stripe_subscription_id: `sub_alert_1_${tag}` }).eq("business_id", businessId);
     let got = await alerts();
     expect(got).toHaveLength(1);
     expect(got[0].body).toContain("Jordan Pro");
@@ -29,7 +30,7 @@ describe("admin alert when a pro subscribes", () => {
 
     // Cancels, then comes back with a new subscription: a new alert.
     await db.from("business_subscriptions").update({ status: "canceled" }).eq("business_id", businessId);
-    await db.from("business_subscriptions").update({ status: "active", stripe_subscription_id: "sub_alert_2" }).eq("business_id", businessId);
+    await db.from("business_subscriptions").update({ status: "active", stripe_subscription_id: `sub_alert_2_${tag}` }).eq("business_id", businessId);
     got = await alerts();
     expect(got).toHaveLength(2);
 

@@ -189,6 +189,18 @@ describe("sealed bids", () => {
     // Another customer can't read them.
     const other = await customer();
     expect((await other.client.rpc("request_bids", { p_request_id: r.id })).data).toEqual([]);
+
+    // Owner request 2026-12-30: a pro learns nothing about who else bid. Their job board shows only their own bid,
+    // they can't open the customer's bid list, and when another pro is chosen they aren't told who.
+    const { data: feedB } = await b.client.rpc("marketplace_feed");
+    const row = (feedB as { id: string; my_bid_cents: number }[]).find((x) => x.id === r.id)!;
+    expect(row.my_bid_cents).toBe(5500);
+    expect(JSON.stringify(row)).not.toContain("Alpha");
+    expect((await b.client.rpc("request_bids", { p_request_id: r.id })).data ?? []).toEqual([]);
+    await hire(c, a, bidA.id);
+    const { data: told } = await b.client.from("notifications").select("title, body").eq("kind", "bid_closed");
+    expect(told!.length).toBeGreaterThan(0);
+    expect(JSON.stringify(told)).not.toContain("Alpha");
   });
 
   it("one bid per provider per job; a provider can edit or withdraw its own bid while the job is open", async () => {

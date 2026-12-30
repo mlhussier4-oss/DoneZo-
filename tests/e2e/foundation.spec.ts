@@ -96,7 +96,7 @@ test.describe("provider accounts", () => {
     const { password } = await signUpProvider(page, { usage: "crm", businessName: "Old Name LLC", email });
 
     await page.goto("/provider/settings");
-    await page.getByLabel("Business name").fill("New Name LLC");
+    await page.getByLabel("Business name", { exact: true }).fill("New Name LLC");
     await page.getByLabel("Business phone").fill("555-0142");
     await page.getByRole("button", { name: "Save changes" }).click();
     await expect(page.getByText("Saved.")).toBeVisible();

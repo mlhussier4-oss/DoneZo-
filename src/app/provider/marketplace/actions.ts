@@ -85,7 +85,8 @@ export async function saveMarketplaceProfile(_prev: ActionState, fd: FormData): 
 }
 
 export async function registerBusinessMedia(kind: "logo" | "portfolio", path: string, caption: string): Promise<Result> {
-  const { business } = await requireMarketplace();
+  // A logo is also used on Pro invoices, so Pro pros with the marketplace off can upload one too.
+  const { business } = kind === "logo" ? await requireManager() : await requireMarketplace();
   if (!path.startsWith(`${business.id}/${kind}-`)) return { error: "Invalid file." };
   const supabase = await createClient();
   if (kind === "logo") {

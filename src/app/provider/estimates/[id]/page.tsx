@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { StepHint } from "@/components/ui/step-hint";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DocumentView } from "@/components/crm/document-view";
+import { DocumentView, type DocumentBranding } from "@/components/crm/document-view";
 import { ShareLink } from "@/components/crm/share-link";
 import { EstimateStatusBadge } from "@/components/crm/status-badges";
 import { buttonVariants } from "@/components/ui/button";
@@ -20,6 +20,7 @@ export default async function EstimatePage({ params }: PageProps<"/provider/esti
   const { id } = await params;
   if (!uuid.safeParse(id).success) notFound();
   const supabase = await createClient();
+  const { data: branding } = await supabase.rpc("document_branding", { p_business_id: business.id });
   const { data: est } = await supabase
     .from("estimates")
     .select("*, crm_customers(id, full_name), estimate_line_items(description, quantity, unit_price_cents, amount_cents, position)")
@@ -59,7 +60,7 @@ export default async function EstimatePage({ params }: PageProps<"/provider/esti
                 tax_rate_bps: est.tax_rate_bps,
                 tax_cents: est.tax_cents,
                 total_cents: est.total_cents,
-                business: { name: business.name, email: business.email, phone: business.phone },
+                business: { name: business.name, email: business.email, phone: business.phone, branding: branding as DocumentBranding },
                 customer_name: est.crm_customers?.full_name ?? "",
                 line_items: [...est.estimate_line_items].sort((a, b) => a.position - b.position).map((l) => ({ ...l, amount_cents: l.amount_cents ?? 0 })),
               }}
